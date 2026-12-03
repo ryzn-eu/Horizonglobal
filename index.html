@@ -4,10 +4,10 @@
     <meta charset="UTF-8">
     <script>
     /* Language detection: ?lang= > saved choice > browser language (it -> Italian, anything else -> English) */
-    (function(){var l=null;try{l=new URLSearchParams(location.search).get('lang')||localStorage.getItem('hz_lang')}catch(e){}
+    (function(){var l=null;try{l=new URLSearchParams(location.search).get('lang');localStorage.removeItem('hz_lang')}catch(e){}
     var OK='en,it,ro,de,fr,es,pt,pl,hu,nl,sv,da,ru,tr,ar,ur,hi,pa,bn,zh,ja,ko,th,vi,id,sw,sq,he,el,cs,bg,sl,uk,sr,hr,fi,no,ms,tl'.split(',');
     window.HZ_EXPL=!!l&&OK.indexOf(l)>-1;
-    if(OK.indexOf(l)<0)l='it';window.HZ_LANG=l;window.HZ_LOCALE=(l==='it')?'it-IT':(l==='en')?'en-GB':l;if(['ar','ur','he'].indexOf(l)>-1)document.documentElement.dir='rtl';document.documentElement.lang=l;})();
+    if(OK.indexOf(l)<0){l=null;try{(navigator.languages||[navigator.language]).some(function(x){x=String(x||'').toLowerCase().split('-')[0];if(OK.indexOf(x)>-1){l=x;return true}})}catch(e){}if(!l)l='en'}window.HZ_LANG=l;window.HZ_LOCALE=(l==='it')?'it-IT':(l==='en')?'en-GB':l;if(['ar','ur','he'].indexOf(l)>-1)document.documentElement.dir='rtl';document.documentElement.lang=l;})();
     </script>
     <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
     <title>Horizon™ Global — Horizon Group</title>
@@ -463,11 +463,11 @@
                 </div>
             </section>
 
-            <section class="px-5 pt-10 pb-2" id="avviso-dismissione" data-hz-local="1" lang="it"><div class="hz-wrap"><div class="hz-ban" role="region" aria-label="Comunicazione ufficiale: dismissione sede operativa">
+            <section class="px-5 pt-10 pb-2" id="avviso-dismissione" data-hz-local="1" lang="it"><div class="hz-wrap"><div class="hz-ban" role="region" aria-labelledby="avvisoTitolo">
                 <div class="hz-ban-top"><img src="https://raw.githubusercontent.com/ryzn-eu/hrzsvs/main/624E0170-9417-4758-A685-C36E38D4A78E.png" alt=""><span class="sep"></span><b class="hz-h">HORIZON™</b></div>
                 <div class="hz-ban-kick hz-mono">Comunicazione ufficiale</div>
                 <div class="hz-ban-line"></div>
-                <h2 class="hz-h font-extrabold">DISMISSIONE<span>SEDE OPERATIVA</span></h2>
+                <h2 id="avvisoTitolo" class="hz-h font-extrabold">DISMISSIONE<span>SEDE OPERATIVA</span></h2>
                 <p class="lead">Si comunica che, a partire dalle ore <b>16:00 del 3 dicembre 2026</b>, la sede di <b>Alfianello (BS)</b> è ufficialmente dismessa. Tutte le attività sono trasferite presso la sede di <b>San Gervasio Bresciano (BS)</b>.</p>
                 <p class="sub">L'intervento non comporterà alcuna interruzione dei servizi e delle operatività digitali. Tuttavia, durante la fase di transizione, potrebbero verificarsi temporanei e significativi rallentamenti delle prestazioni e della velocità di elaborazione dei sistemi, con una durata stimata fino a <b class="text-white">24 ore</b>.</p>
                 <div class="hz-ban-grid">
@@ -547,7 +547,7 @@
                         <div class="hz-node"><div class="hz-dot soon"></div><b class="text-[#c4b5fd] text-sm">Las Vegas</b><div class="text-[10px] text-slate-500">15 feb 2027</div></div>
                     </div></div>
                 <div class="mt-16 text-left reveal"><span class="hz-eyebrow">// Sedi</span></div>
-                <div id="hzSedi" class="grid sm:grid-cols-2 gap-4 text-left reveal">
+                <div id="hzSedi" class="grid sm:grid-cols-2 lg:grid-cols-3 gap-4 text-left reveal">
                     <div class="hz-card"><i data-lucide="landmark" class="w-5 h-5 text-[#5eead4] mb-3"></i><h4 class="font-bold text-white text-sm">Stănești, Giurgiu (Romania)</h4><p class="text-xs text-slate-400 mt-1">Sede legale di S.B. Horizon e di S. Brotto Holding.</p></div>
                     <div class="hz-card"><i data-lucide="building-2" class="w-5 h-5 text-[#8ab4ff] mb-3"></i><h4 class="font-bold text-white text-sm">San Gervasio Bresciano (BS)</h4><p class="text-xs text-slate-400 mt-1">Sede operativa in Italia di S.B. Horizon e di S. Brotto Holding, dove sono state trasferite tutte le attività.</p></div>
                 </div>
@@ -2425,6 +2425,8 @@
   var DICT = {
     en: {
       exact: {
+"// Architettura serverless":"// Serverless architecture","// Rispetto ambientale":"// Environmental commitment","// Sicurezza e privacy":"// Security and privacy","// Organizzazione e regole":"// Organization and rules","// Licenze e distribuzione":"// Licenses and distribution","// Contratti e operatività internazionale":"// Contracts and international operations",
+"Durata minima 12 mesi, installazione una tantum e SLA definito per ogni piano Corporate.":"Minimum term of 12 months, one-time installation and a defined SLA for every Corporate plan.","Rapporti infragruppo tra Italia e Romania e con i futuri hub, nel rispetto delle norme dei singoli Paesi.":"Intra-group relations between Italy and Romania and with future hubs, in compliance with the rules of each country.","Fatturazione":"Invoicing","Fatturazione elettronica (SDI) per i clienti italiani, IVA esclusa nei listini.":"Electronic invoicing (SDI) for Italian customers, VAT excluded from price lists.","Licenze software":"Software licenses","Prossimamente":"Coming soon","Apertura Las Vegas Hub.":"Las Vegas Hub opening.","The Last Mohican su Ryzn Engine.":"The Last Mohican on Ryzn Engine.","Distribuzione diretta":"Direct distribution","Partner e rivenditori":"Partners and resellers",
 "Horizon™ Italy — Gruppo Horizon":"Horizon™ Global — Horizon Group",
 "Horizon™ Italy: la sede italiana del Gruppo Horizon. Energia, telecomunicazioni, media, software e difesa digitale. Servizi e hosting nello Shop.":"Horizon™ Global: the international gateway of Horizon Group. Energy, telecommunications, media, software and digital defense. Services and hosting in the Shop.",
 "PORTALE INTEGRATO · GRUPPO HORIZON":"INTEGRATED PORTAL · HORIZON GROUP",
@@ -2622,7 +2624,7 @@
   sv:['Koncernen','Divisioner','Försvar','Närvaro','Teknik','Kontor','Karriär','Till butiken','Logga in','/mån'],
   da:['Koncernen','Divisioner','Forsvar','Tilstedeværelse','Teknologi','Kontorer','Karriere','Til butikken','Log ind','/md.'],
   ru:['Группа','Подразделения','Оборона','Присутствие','Технологии','Офисы','Карьера','В магазин','Войти','/мес.']};
-  Object.keys(X).forEach(function(l){var e={};K.forEach(function(k,i){if(X[l][i])e[k]=X[l][i]});DICT[l]={exact:e,part:[],num:null}});['ro', 'de', 'fr', 'es', 'pt', 'pl', 'hu', 'nl', 'sv', 'da', 'ru', 'tr', 'ar', 'ur', 'hi', 'pa', 'bn', 'zh', 'ja', 'ko', 'th', 'vi', 'id', 'sw','sq','he','el','cs','bg','sl','uk','sr','hr','fi','no','ms','tl'].forEach(function(l){if(!DICT[l])DICT[l]={exact:{},part:[],num:null}});})();
+  Object.assign(X,{"nl": ["De groep", "Divisies", "Defensie", "Aanwezigheid", "Technologie", "Locaties", "Werken bij ons", "Naar de shop", "Inloggen", "/maand"], "tr": ["Grup", "Bölümler", "Savunma", "Varlık", "Teknoloji", "Ofisler", "Bizimle çalış", "Mağazaya git", "Giriş yap", "/ay"], "ur": ["گروپ", "ڈویژنز", "دفاع", "موجودگی", "ٹیکنالوجی", "دفاتر", "ہمارے ساتھ کام کریں", "شاپ پر جائیں", "لاگ اِن", "/ماہ"], "hi": ["समूह", "प्रभाग", "रक्षा", "उपस्थिति", "प्रौद्योगिकी", "कार्यालय", "हमारे साथ काम करें", "शॉप पर जाएँ", "साइन इन", "/माह"], "pa": ["ਸਮੂਹ", "ਵਿਭਾਗ", "ਰੱਖਿਆ", "ਮੌਜੂਦਗੀ", "ਤਕਨਾਲੋਜੀ", "ਦਫ਼ਤਰ", "ਸਾਡੇ ਨਾਲ ਕੰਮ ਕਰੋ", "ਸ਼ੌਪ ਤੇ ਜਾਓ", "ਸਾਈਨ ਇਨ", "/ਮਹੀਨਾ"], "bn": ["গ্রুপ", "বিভাগ", "প্রতিরক্ষা", "উপস্থিতি", "প্রযুক্তি", "কার্যালয়", "আমাদের সাথে কাজ করুন", "শপে যান", "সাইন ইন", "/মাস"], "zh": ["集团", "业务部门", "国防", "业务布局", "技术", "办事处", "加入我们", "前往商店", "登录", "/月"], "ja": ["グループ", "事業部門", "防衛", "拠点", "テクノロジー", "オフィス", "採用情報", "ショップへ", "ログイン", "/月"], "ko": ["그룹", "사업부", "국방", "진출 현황", "기술", "사무소", "채용", "쇼핑몰로 이동", "로그인", "/월"], "th": ["กลุ่มบริษัท", "ฝ่ายธุรกิจ", "กลาโหม", "การดำเนินงาน", "เทคโนโลยี", "สำนักงาน", "ร่วมงานกับเรา", "ไปที่ร้านค้า", "เข้าสู่ระบบ", "/เดือน"], "vi": ["Tập đoàn", "Các bộ phận", "Quốc phòng", "Hiện diện", "Công nghệ", "Văn phòng", "Tuyển dụng", "Đến cửa hàng", "Đăng nhập", "/tháng"], "id": ["Grup", "Divisi", "Pertahanan", "Kehadiran", "Teknologi", "Kantor", "Karier", "Ke toko", "Masuk", "/bulan"], "sw": ["Kundi", "Idara", "Ulinzi", "Uwepo", "Teknolojia", "Ofisi", "Kazi nasi", "Nenda dukani", "Ingia", "/mwezi"], "sq": ["Grupi", "Divizionet", "Mbrojtja", "Prania", "Teknologjia", "Zyrat", "Punoni me ne", "Shko te dyqani", "Hyr", "/muaj"], "he": ["הקבוצה", "חטיבות", "ביטחון", "נוכחות", "טכנולוגיה", "משרדים", "הצטרפו אלינו", "לחנות", "התחברות", "/חודש"], "el": ["Ο Όμιλος", "Τμήματα", "Άμυνα", "Παρουσία", "Τεχνολογία", "Γραφεία", "Καριέρα", "Μετάβαση στο κατάστημα", "Σύνδεση", "/μήνα"], "cs": ["Skupina", "Divize", "Obrana", "Působení", "Technologie", "Pobočky", "Kariéra", "Do obchodu", "Přihlásit se", "/měsíc"], "bg": ["Групата", "Подразделения", "Отбрана", "Присъствие", "Технологии", "Офиси", "Кариери", "Към магазина", "Вход", "/месец"], "sl": ["Skupina", "Divizije", "Obramba", "Prisotnost", "Tehnologija", "Sedeži", "Kariera", "V trgovino", "Prijava", "/mesec"], "uk": ["Група", "Підрозділи", "Оборона", "Присутність", "Технології", "Офіси", "Кар'єра", "До магазину", "Увійти", "/міс."], "sr": ["Grupa", "Divizije", "Odbrana", "Prisustvo", "Tehnologija", "Kancelarije", "Karijera", "U prodavnicu", "Prijava", "/mesec"], "hr": ["Grupa", "Divizije", "Obrana", "Prisutnost", "Tehnologija", "Uredi", "Karijera", "U trgovinu", "Prijava", "/mjesečno"], "fi": ["Konserni", "Divisioonat", "Puolustus", "Läsnäolo", "Teknologia", "Toimipisteet", "Ura", "Kauppaan", "Kirjaudu", "/kk"], "no": ["Konsernet", "Divisjoner", "Forsvar", "Tilstedeværelse", "Teknologi", "Kontorer", "Karriere", "Til butikken", "Logg inn", "/mnd"], "ms": ["Kumpulan", "Bahagian", "Pertahanan", "Kehadiran", "Teknologi", "Pejabat", "Kerjaya", "Ke kedai", "Log masuk", "/bulan"], "tl": ["Ang Grupo", "Mga Dibisyon", "Depensa", "Presensya", "Teknolohiya", "Mga Opisina", "Magtrabaho sa amin", "Pumunta sa Shop", "Mag-sign in", "/buwan"]});Object.keys(X).forEach(function(l){var e={};K.forEach(function(k,i){if(X[l][i])e[k]=X[l][i]});DICT[l]={exact:e,part:[],num:null}});['ro', 'de', 'fr', 'es', 'pt', 'pl', 'hu', 'nl', 'sv', 'da', 'ru', 'tr', 'ar', 'ur', 'hi', 'pa', 'bn', 'zh', 'ja', 'ko', 'th', 'vi', 'id', 'sw','sq','he','el','cs','bg','sl','uk','sr','hr','fi','no','ms','tl'].forEach(function(l){if(!DICT[l])DICT[l]={exact:{},part:[],num:null}});})();
   /* ===== built-in automatic translation (no external widget) =====
      Languages in GT are translated on the fly from the Italian source: every text node / placeholder that has no exact dictionary entry
      is queued, translated (Chrome on-device Translator API when available, otherwise a free web endpoint), cached in localStorage
@@ -2636,18 +2638,21 @@
   async function mtOne(k, l) {
     var v, e = encodeURIComponent(k);
     var tm = function (ms) { return new Promise(function (_, no) { setTimeout(function () { no(new Error('timeout')); }, ms); }); };
-    try { if (typeof Translator !== 'undefined' && MTR[l] !== false) {
-        if (!MTR[l]) { var av = await Promise.race([Translator.availability({ sourceLanguage: 'it', targetLanguage: l }), tm(2000)]);
-          if (av !== 'available') { MTR[l] = false; } else MTR[l] = await Promise.race([Translator.create({ sourceLanguage: 'it', targetLanguage: l }), tm(4000)]); }
-        if (MTR[l]) { v = await Promise.race([MTR[l].translate(k), tm(5000)]); if (v) return v; } } } catch (x) { MTR[l] = false; }
-    try { var r = await Promise.race([fetch('https://translate.googleapis.com/translate_a/single?client=gtx&sl=it&tl=' + gl(l) + '&dt=t&q=' + e), tm(8000)]); var j = await r.json(); v = j[0].map(function (p) { return p[0]; }).join(''); if (v) return v; } catch (x) { }
-    var r2 = await Promise.race([fetch('https://api.mymemory.translated.net/get?q=' + e + '&langpair=it|' + (l === 'zh' ? 'zh-CN' : l)), tm(8000)]); var j2 = await r2.json();
-    v = j2 && j2.responseData && j2.responseData.translatedText; if (!v || /MYMEMORY WARNING|QUERY LENGTH/i.test(v)) throw new Error('mt'); return v;
+    try { var r = await Promise.race([fetch('https://translate.googleapis.com/translate_a/single?client=gtx&sl=auto&tl=' + gl(l) + '&dt=t&q=' + e), tm(8000)]); var j = await r.json(); v = j[0].map(function (p) { return p[0]; }).join(''); if (v) return v; } catch (x) { }
+    try { var r3 = await Promise.race([fetch('https://clients5.google.com/translate_a/t?client=dict-chrome-ex&sl=auto&tl=' + gl(l) + '&q=' + e), tm(8000)]); var j3 = await r3.json(); v = Array.isArray(j3) ? (Array.isArray(j3[0]) ? j3[0][0] : j3[0]) : (j3 && j3.sentences && j3.sentences.map(function (x) { return x.trans; }).join('')); if (v) return v; } catch (x) { }
+    try { var r2 = await Promise.race([fetch('https://api.mymemory.translated.net/get?q=' + e + '&langpair=Autodetect|' + (l === 'zh' ? 'zh-CN' : l)), tm(8000)]); var j2 = await r2.json();
+      v = j2 && j2.responseData && j2.responseData.translatedText; if (v && !/MYMEMORY WARNING|QUERY LENGTH/i.test(v)) return v; } catch (x) { }
+    var r4 = await Promise.race([fetch('https://lingva.ml/api/v1/auto/' + gl(l) + '/' + e), tm(8000)]); var j4 = await r4.json(); v = j4 && j4.translation; if (!v) throw new Error('mt'); return v;
   }
   function mtTm(ms) { return new Promise(function (_, no) { setTimeout(function () { no(new Error('timeout')); }, ms); }); }
   /* many texts per request (one per line) -> ~20 requests instead of ~470, avoids rate limits */
   async function mtWeb(keys, l) {
-    var r = await Promise.race([fetch('https://translate.googleapis.com/translate_a/single?client=gtx&sl=it&tl=' + gl(l) + '&dt=t', { method: 'POST', headers: { 'Content-Type': 'application/x-www-form-urlencoded' }, body: 'q=' + encodeURIComponent(keys.join('\n')) }), mtTm(12000)]);
+    try {
+      var r0 = await Promise.race([fetch('https://translate.googleapis.com/translate_a/t?client=gtx&sl=auto&tl=' + gl(l) + '&dt=t', { method: 'POST', headers: { 'Content-Type': 'application/x-www-form-urlencoded' }, body: keys.map(function (k) { return 'q=' + encodeURIComponent(k); }).join('&') }), mtTm(12000)]);
+      var j0 = await r0.json(), a0 = keys.length === 1 ? [Array.isArray(j0) ? (Array.isArray(j0[0]) ? j0[0][0] : j0[0]) : j0] : j0.map(function (x) { return Array.isArray(x) ? x[0] : x; });
+      if (a0.length === keys.length && a0.every(function (x) { return typeof x === 'string' && x; })) return a0;
+    } catch (e) { }
+    var r = await Promise.race([fetch('https://translate.googleapis.com/translate_a/single?client=gtx&sl=auto&tl=' + gl(l) + '&dt=t', { method: 'POST', headers: { 'Content-Type': 'application/x-www-form-urlencoded' }, body: 'q=' + encodeURIComponent(keys.join('\n')) }), mtTm(12000)]);
     var j = await r.json(), a = j[0].map(function (p) { return p[0]; }).join('').replace(/\n+$/, '').split('\n');
     if (a.length !== keys.length) throw new Error('align'); return a;
   }
@@ -2655,7 +2660,7 @@
   async function mtSplit(bt, l, depth, bad) {
     try { var out = await mtWeb(bt, l); bt.forEach(function (k, x) { MT[l][k] = out[x]; }); return; } catch (e) { }
     if (bt.length > 1 && depth < 2) { var h = Math.ceil(bt.length / 2); await mtSplit(bt.slice(0, h), l, depth + 1, bad); await mtSplit(bt.slice(h), l, depth + 1, bad); return; }
-    for (var i = 0; i < bt.length; i += 6) await Promise.all(bt.slice(i, i + 6).map(function (k) { return mtOne(k, l).then(function (v) { MT[l][k] = v; }, function () { bad(k); }); }));
+    for (var i = 0; i < bt.length; i += 3) { await Promise.all(bt.slice(i, i + 3).map(function (k) { return mtOne(k, l).then(function (v) { MT[l][k] = v; }, function () { bad(k); }); })); await mtTm(0).catch(function () { }); await new Promise(function (z) { setTimeout(z, 120); }); }
   }
   function mtState(t) { var e = document.getElementById('hzMtState');
     if (!t) { if (e) e.remove(); return; }
@@ -2772,7 +2777,7 @@
     var keys = Object.keys(LANGS);
     var host = document.querySelector('#hzNav .flex.items-center.gap-3');
     if (host && !document.getElementById('hzLang')) {
-      var w = document.createElement('div'); w.className = 'hz-lang'; w.id = 'hzLang';
+      var w = document.createElement('div'); w.className = 'hz-lang'; w.id = 'hzLang'; w.setAttribute('data-hz-local', '1');
       w.innerHTML = '<button class="hz-lang-btn" type="button" aria-label="Language"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><path d="M2 12h20M12 2a15 15 0 0 1 0 20M12 2a15 15 0 0 0 0 20"/></svg><span id="hzLangCur"></span></button><div class="hz-lang-menu">' +
         keys.map(function (k) { return '<button class="hz-lang-opt" type="button" data-l="' + k + '"><span>' + LANGS[k].label + '</span><span>' + LANGS[k].short + '</span></button>'; }).join('') + '</div>';
       host.insertBefore(w, host.firstChild);
@@ -2791,7 +2796,7 @@
   function setLang(l, auto) {
     if (!LANGS[l]) return;
     lang = l; window.HZ_LANG = l; window.HZ_LOCALE = LANGS[l].locale;
-    if (!auto) { try { localStorage.setItem('hz_lang', l); } catch (e) { } }
+    
     document.documentElement.lang = l;
     walk(document.documentElement); showSvc(); mark();
     try { document.dispatchEvent(new CustomEvent('hz:lang', { detail: l })); } catch (e) { }
@@ -2816,7 +2821,7 @@ var RG={EU:'Europa · Europe',AM:'Americas',AS:'Asia',AF:'Africa',OC:'Oceania',S
 var M=[
 ['RO','România','ro','RON',.8,'EU',[['Stănești (Giurgiu)','TSEMF'],['Slatina','ET'],['Reșița','ES'],['Piatra Neamț','EM']],'Cu sediul la Stănești, Horizon aduce în România apă, energie, fibră optică și software din orașele industriale ale țării.'],
 ['IT','Italia','it','EUR',1,'EU',[['Brescia (ex Edison)','TSEDMFV'],['Breno (Valcamonica)','E'],['Edolo','ET'],['Domodossola','ES']],"Dalla ex Edison di Brescia alla Valcamonica: acqua, nuovo idroelettrico, fibra e software per i territori italiani."],
-['GB','United Kingdom','en','GBP',1.05,'EU',[['Stoke-on-Trent','ETS'],['Barnsley','ET'],['Motherwell','EM']],"Horizon brings water, hydropower, fibre and software to Britain's industrial towns, giving disused waterworks a second life."],
+['GB','UK','en','GBP',1.05,'EU',[['Stoke-on-Trent (Staffordshire)','ETS'],['Barnsley (South Yorkshire)','ET'],['Preston (Lancashire)','ETS'],['Coventry (West Midlands)','EM'],['Newcastle upon Tyne (Tyne and Wear)','ET'],['Derby (Derbyshire)','ES']],"Horizon brings hydropower, fibre and software to England's industrial counties, from Staffordshire and Lancashire to South Yorkshire and Tyne and Wear, giving disused waterworks a second life."],
 ['DE','Deutschland','de','EUR',1.05,'EU',[['Salzgitter','ETS'],['Zwickau','ET'],['Görlitz','EM']],"Horizon belebt stillgelegte Wasserwerke in deutschen Industriestädten neu – mit Strom, Glasfaser und Software für den Mittelstand."],
 ['FR','France','fr','EUR',1.05,'EU',[['Saint-Étienne','ETS'],['Le Creusot','ET'],['Mulhouse','EM']],'Horizon redonne vie aux anciennes installations hydrauliques des villes industrielles françaises : énergie, fibre optique et logiciels.'],
 ['ES','España','es','EUR',.95,'EU',[['Ponferrada','ETS'],['Reinosa','ET'],['Alcoy','EM']],'Horizon recupera antiguas instalaciones hidráulicas en ciudades industriales españolas: energía, fibra óptica y software para las pymes.'],
@@ -2926,15 +2931,15 @@ var DEF={it:'IT',en:'GB',ro:'RO',de:'DE',fr:'FR',es:'ES',pt:'PT',pl:'PL',hu:'HU'
 var AREA={"ML": "ARF", "BF": "ARF", "NE": "ARF", "TG": "ARF", "BJ": "ARF", "GN": "ARF", "MG": "ARF", "CF": "ARF", "TD": "ARF", "CG": "ARF", "BI": "ARF", "RW": "ARF", "DJ": "ARF", "KM": "ARF", "MR": "ARF", "SC": "ARF", "HT": "ARF", "UG": "AFE", "ZM": "AFE", "ZW": "AFE", "BW": "AFE", "MW": "AFE", "SL": "AFE", "LR": "AFE", "GM": "AFE", "SS": "AFE", "SO": "AFE", "ER": "AFE", "LS": "AFE", "SZ": "AFE", "MU": "AFE", "CV": "AFL", "GW": "AFL", "ST": "AFL", "TL": "AFL", "IQ": "MEA", "JO": "MEA", "LB": "MEA", "SY": "MEA", "YE": "MEA", "OM": "MEA", "KW": "MEA", "QA": "MEA", "BH": "MEA", "LY": "MEA", "SD": "MEA", "PS": "MEA", "VE": "LAT", "EC": "LAT", "BO": "LAT", "UY": "LAT", "PY": "LAT", "GT": "LAT", "HN": "LAT", "SV": "LAT", "NI": "LAT", "CR": "LAT", "PA": "LAT", "CU": "LAT", "DO": "LAT", "PR": "LAT", "NZ": "OCE", "FJ": "OCE", "PG": "OCE", "WS": "OCE", "TO": "OCE", "VU": "OCE", "SB": "OCE", "LK": "SAS", "NP": "SAS", "BT": "SAS", "MV": "SAS", "AF": "SAS", "IR": "SAS", "MN": "SAS", "KH": "SEA", "LA": "SEA", "MM": "SEA", "BN": "SEA", "SG": "SEA", "UZ": "CAS", "KG": "CAS", "TJ": "CAS", "TM": "CAS", "BY": "CAS", "MK": "EUR", "SK": "EUR", "IE": "EUR", "IS": "EUR", "MT": "EUR", "AM": "EUR", "GE": "EUR", "AZ": "EUR", "LT": "EUR", "LV": "EUR", "EE": "EUR", "TW": "EAS", "HK": "EAS", "MO": "EAS", "BA": "HR", "ME": "RS", "XK": "AL", "CY": "GR", "LU": "BE"};
 function byId(c){c=(c||'').toUpperCase();return M.some(function(x){return x[0]===c})?c:(XC[c]||AREA[c]||'')}
 document.addEventListener('hz:lang',function(e){if(BUSY)return;document.documentElement.dir=(['ar','ur','he'].indexOf(e.detail)>-1)?'rtl':'ltr';
- if(!cur||LS(cur).indexOf(e.detail)<0)apply(DEF[e.detail]||'');else apply(cur[0],{keepLang:1})});
+ if(!cur||cur[2]!==e.detail)apply(DEF[e.detail]||'');else apply(cur[0],{keepLang:1})});
 function sel(){var s=document.createElement('select');s.className='hzMktSel';s.setAttribute('aria-label','Country');
  s.style.cssText='max-width:150px;padding:7px 8px;border-radius:999px;font-size:11px;font-weight:800;color:#e2e8f0;background:#0b1120;border:1px solid rgba(255,255,255,.12)';
  var o='<option value="">Horizon™ Global</option>';Object.keys(RG).forEach(function(r){o+='<optgroup label="'+RG[r]+'">'+M.filter(function(x){return x[5]===r}).map(function(x){return '<option value="'+x[0]+'">Horizon™ '+x[1]+'</option>'}).join('')+'</optgroup>'});
  s.innerHTML=o;s.onchange=function(){apply(s.value,{save:1})};return s}
 
 /* ===== CONTENUTI PER NAZIONE: paragrafi, divisioni operative, sedi. Sede centrale: Stănești, Giurgiu (S. Brotto Holding) ===== */
-var NI={RO:'Romania',GB:'Regno Unito',DE:'Germania',FR:'Francia',ES:'Spagna',PL:'Polonia',HU:'Ungheria',PT:'Portogallo',SE:'Svezia',DK:'Danimarca',LP:'Sápmi (Lapponia)',US:'Stati Uniti',CA:'Canada',BR:'Brasile',AR:'Argentina',SG:'Singapore',JP:'Giappone',IN:'India',AE:'Emirati Arabi Uniti',EG:'Egitto',MA:'Marocco',CM:'Camerun',ZA:'Sudafrica',IT:'Italia',SI:'Slovenia',BG:'Bulgaria',MX:'Messico',CO:'Colombia',CL:'Cile',PE:'Perù',CN:'Cina',PB:'Punjab (India)',AU:'Australia',DZ:'Algeria',TN:'Tunisia',CD:'RD Congo',GA:'Gabon',AO:'Angola',NA:'Namibia',NG:'Nigeria',KE:'Kenya',KR:"Corea del Sud",TR:"Turchia",ID:"Indonesia",VN:"Vietnam",TH:"Thailandia",BD:"Bangladesh",PK:"Pakistan",SA:"Arabia Saudita",KZ:"Kazakistan",TZ:"Tanzania",ET:"Etiopia",SN:"Senegal",CI:"Costa d'Avorio",MZ:"Mozambico",GH:"Ghana",NL:"Paesi Bassi",BE:"Belgio",AT:"Austria",CH:"Svizzera",GR:"Grecia",CZ:"Cechia",BG:"Bulgaria",SI:"Slovenia",ARF:"Africa francofona",AFE:"Africa anglofona",AFL:"Africa lusofona",MEA:"Mondo arabo (MENA)",LAT:"America Latina ispanofona",OCE:"Oceania e Pacifico",SAS:"Asia meridionale",SEA:"Sud-est asiatico",CAS:"Asia centrale e Caucaso",EUR:"Europa · altri mercati",EAS:"Aree sinofone",AL:"Albania",IL:"Israele",UA:"Ucraina",RS:"Serbia",HR:"Croazia",FI:"Finlandia",NO:"Norvegia",MD:"Moldavia",MY:"Malesia",PH:"Filippine"},
-NE={RO:'Romania',GB:'United Kingdom',DE:'Germany',FR:'France',ES:'Spain',PL:'Poland',HU:'Hungary',PT:'Portugal',SE:'Sweden',DK:'Denmark',LP:'Sápmi (Lapland)',US:'USA',CA:'Canada',BR:'Brazil',AR:'Argentina',SG:'Singapore',JP:'Japan',IN:'India',AE:'UAE',EG:'Egypt',MA:'Morocco',CM:'Cameroon',ZA:'South Africa',IT:'Italy',SI:'Slovenia',BG:'Bulgaria',MX:'Mexico',CO:'Colombia',CL:'Chile',PE:'Peru',CN:'China',PB:'Punjab (India)',AU:'Australia',DZ:'Algeria',TN:'Tunisia',CD:'DR Congo',GA:'Gabon',AO:'Angola',NA:'Namibia',NG:'Nigeria',KE:'Kenya',KR:"South Korea",TR:"Türkiye",ID:"Indonesia",VN:"Vietnam",TH:"Thailand",BD:"Bangladesh",PK:"Pakistan",SA:"Saudi Arabia",KZ:"Kazakhstan",TZ:"Tanzania",ET:"Ethiopia",SN:"Senegal",CI:"Côte d'Ivoire",MZ:"Mozambique",GH:"Ghana",NL:"Netherlands",BE:"Belgium",AT:"Austria",CH:"Switzerland",GR:"Greece",CZ:"Czechia",BG:"Bulgaria",SI:"Slovenia",ARF:"Francophone Africa",AFE:"Anglophone Africa",AFL:"Lusophone Africa",MEA:"Arab world (MENA)",LAT:"Spanish-speaking Latin America",OCE:"Oceania & Pacific",SAS:"South Asia",SEA:"Southeast Asia",CAS:"Central Asia & Caucasus",EUR:"Europe · other markets",EAS:"Chinese-speaking regions",AL:"Albania",IL:"Israel",UA:"Ukraine",RS:"Serbia",HR:"Croatia",FI:"Finland",NO:"Norway",MD:"Moldova",MY:"Malaysia",PH:"Philippines"},
+var NI={RO:'Romania',GB:'UK',DE:'Germania',FR:'Francia',ES:'Spagna',PL:'Polonia',HU:'Ungheria',PT:'Portogallo',SE:'Svezia',DK:'Danimarca',LP:'Sápmi (Lapponia)',US:'Stati Uniti',CA:'Canada',BR:'Brasile',AR:'Argentina',SG:'Singapore',JP:'Giappone',IN:'India',AE:'Emirati Arabi Uniti',EG:'Egitto',MA:'Marocco',CM:'Camerun',ZA:'Sudafrica',IT:'Italia',SI:'Slovenia',BG:'Bulgaria',MX:'Messico',CO:'Colombia',CL:'Cile',PE:'Perù',CN:'Cina',PB:'Punjab (India)',AU:'Australia',DZ:'Algeria',TN:'Tunisia',CD:'RD Congo',GA:'Gabon',AO:'Angola',NA:'Namibia',NG:'Nigeria',KE:'Kenya',KR:"Corea del Sud",TR:"Turchia",ID:"Indonesia",VN:"Vietnam",TH:"Thailandia",BD:"Bangladesh",PK:"Pakistan",SA:"Arabia Saudita",KZ:"Kazakistan",TZ:"Tanzania",ET:"Etiopia",SN:"Senegal",CI:"Costa d'Avorio",MZ:"Mozambico",GH:"Ghana",NL:"Paesi Bassi",BE:"Belgio",AT:"Austria",CH:"Svizzera",GR:"Grecia",CZ:"Cechia",BG:"Bulgaria",SI:"Slovenia",ARF:"Africa francofona",AFE:"Africa anglofona",AFL:"Africa lusofona",MEA:"Mondo arabo (MENA)",LAT:"America Latina ispanofona",OCE:"Oceania e Pacifico",SAS:"Asia meridionale",SEA:"Sud-est asiatico",CAS:"Asia centrale e Caucaso",EUR:"Europa · altri mercati",EAS:"Aree sinofone",AL:"Albania",IL:"Israele",UA:"Ucraina",RS:"Serbia",HR:"Croazia",FI:"Finlandia",NO:"Norvegia",MD:"Moldavia",MY:"Malesia",PH:"Filippine"},
+NE={RO:'Romania',GB:'UK',DE:'Germany',FR:'France',ES:'Spain',PL:'Poland',HU:'Hungary',PT:'Portugal',SE:'Sweden',DK:'Denmark',LP:'Sápmi (Lapland)',US:'USA',CA:'Canada',BR:'Brazil',AR:'Argentina',SG:'Singapore',JP:'Japan',IN:'India',AE:'UAE',EG:'Egypt',MA:'Morocco',CM:'Cameroon',ZA:'South Africa',IT:'Italy',SI:'Slovenia',BG:'Bulgaria',MX:'Mexico',CO:'Colombia',CL:'Chile',PE:'Peru',CN:'China',PB:'Punjab (India)',AU:'Australia',DZ:'Algeria',TN:'Tunisia',CD:'DR Congo',GA:'Gabon',AO:'Angola',NA:'Namibia',NG:'Nigeria',KE:'Kenya',KR:"South Korea",TR:"Türkiye",ID:"Indonesia",VN:"Vietnam",TH:"Thailand",BD:"Bangladesh",PK:"Pakistan",SA:"Saudi Arabia",KZ:"Kazakhstan",TZ:"Tanzania",ET:"Ethiopia",SN:"Senegal",CI:"Côte d'Ivoire",MZ:"Mozambique",GH:"Ghana",NL:"Netherlands",BE:"Belgium",AT:"Austria",CH:"Switzerland",GR:"Greece",CZ:"Czechia",BG:"Bulgaria",SI:"Slovenia",ARF:"Francophone Africa",AFE:"Anglophone Africa",AFL:"Lusophone Africa",MEA:"Arab world (MENA)",LAT:"Spanish-speaking Latin America",OCE:"Oceania & Pacific",SAS:"South Asia",SEA:"Southeast Asia",CAS:"Central Asia & Caucasus",EUR:"Europe · other markets",EAS:"Chinese-speaking regions",AL:"Albania",IL:"Israel",UA:"Ukraine",RS:"Serbia",HR:"Croatia",FI:"Finland",NO:"Norway",MD:"Moldova",MY:"Malaysia",PH:"Philippines"},
 TZ={IT:'Europe/Rome',RO:'Europe/Bucharest',GB:'Europe/London',DE:'Europe/Berlin',FR:'Europe/Paris',ES:'Europe/Madrid',PL:'Europe/Warsaw',HU:'Europe/Budapest',PT:'Europe/Lisbon',SE:'Europe/Stockholm',DK:'Europe/Copenhagen',LP:'Europe/Stockholm',US:'America/New_York',CA:'America/Toronto',BR:'America/Sao_Paulo',AR:'America/Argentina/Buenos_Aires',SG:'Asia/Singapore',JP:'Asia/Tokyo',IN:'Asia/Kolkata',AE:'Asia/Dubai',EG:'Africa/Cairo',MA:'Africa/Casablanca',CM:'Africa/Douala',ZA:'Africa/Johannesburg',MX:'America/Mexico_City',CO:'America/Bogota',CL:'America/Santiago',PE:'America/Lima',CN:'Asia/Shanghai',PB:'Asia/Kolkata',AU:'Australia/Sydney',DZ:'Africa/Algiers',TN:'Africa/Tunis',CD:'Africa/Kinshasa',GA:'Africa/Libreville',AO:'Africa/Luanda',NA:'Africa/Windhoek',NG:'Africa/Lagos',KE:'Africa/Nairobi',KR:"Asia/Seoul",TR:"Europe/Istanbul",ID:"Asia/Jakarta",VN:"Asia/Ho_Chi_Minh",TH:"Asia/Bangkok",BD:"Asia/Dhaka",PK:"Asia/Karachi",SA:"Asia/Riyadh",KZ:"Asia/Almaty",TZ:"Africa/Dar_es_Salaam",ET:"Africa/Addis_Ababa",SN:"Africa/Dakar",CI:"Africa/Abidjan",MZ:"Africa/Maputo",GH:"Africa/Accra",NL:"Europe/Amsterdam",BE:"Europe/Brussels",AT:"Europe/Vienna",CH:"Europe/Zurich",GR:"Europe/Athens",CZ:"Europe/Prague",BG:"Europe/Sofia",SI:"Europe/Ljubljana",ARF:"Africa/Dakar",AFE:"Africa/Kampala",AFL:"Africa/Maputo",MEA:"Asia/Riyadh",LAT:"America/Guayaquil",OCE:"Pacific/Auckland",SAS:"Asia/Colombo",SEA:"Asia/Kuala_Lumpur",CAS:"Asia/Tashkent",EUR:"Europe/Dublin",EAS:"Asia/Taipei",AL:"Europe/Tirane",IL:"Asia/Jerusalem",UA:"Europe/Kyiv",RS:"Europe/Belgrade",HR:"Europe/Zagreb",FI:"Europe/Helsinki",NO:"Europe/Oslo",MD:"Europe/Chisinau",MY:"Asia/Kuala_Lumpur",PH:"Asia/Manila"},
 DNN={T:'NET ORION™',S:'Dev.Ryzn',E:'IREO',M:'Aura · Ryzn Music',D:'Horizon Defense',F:'HC Institute',V:'Horizon Services'},
 LOC_IDS=['hzBadge','hzGp2','hzCntL','hzDivT','hzStrH','hzStr1','hzStr2','hzStr3','hzPresP','hzNodes','hzSedi','hzFtL','hzFtC'],ORIG=null;
@@ -2989,7 +2994,7 @@ window.hzLocalize=function(m,L){
  if(!ORIG){ORIG={};LOC_IDS.forEach(function(i){var e=g(i);if(e)ORIG[i]=e.innerHTML});ORIG.cnt=g('hzCntN')?g('hzCntN').textContent:'12';ORIG.cl=(window.HZ_CL||[]).map(function(a){return a.slice()})}
  var CLa=window.HZ_CL,dv=g('hzDivS'),tk=document.querySelectorAll('#hzTick span');
  var id=m?m[0]:'',hq=id==='RO',key,loc;
- if(L==='it'||L==='en'||(L==='ro'&&hq)){key=L;loc=1}else if(L==='se'){key='en';loc=1}else{key='it';loc=0}
+ if(L==='it'||L==='en'||(L==='ro'&&hq)){key=L;loc=1}else{key='en';loc=0}
  var setHero=function(S){var h=g('hzHero');if(!h||!S.hzHero)return;h.textContent=S.hzHero;if(loc)h.setAttribute('data-hz-local','1');else h.removeAttribute('data-hz-local')};
  var build=function(){var nm=key==='ro'?m[1]:((key==='en'?NE[id]:NI[id])||m[1]),seen={};m[6].forEach(function(o){for(var i=0;i<o[1].length;i++)seen[o[1][i]]=1});
   var ds=Object.keys(DNN).filter(function(x){return seen[x]}).map(function(x){return DNN[x]});
@@ -3017,17 +3022,30 @@ window.hzLocalize=function(m,L){
  var nd=g('hzNodes');if(nd){nd.innerHTML=nh;nd.removeAttribute('data-hz-local')}
  var cards='<div class="hz-card"><i data-lucide="landmark" class="w-5 h-5 text-[#5eead4] mb-3"></i><h4 class="font-bold text-white text-sm">Stănești, Giurgiu (România)</h4><p'+flag+' class="text-xs text-slate-400 mt-1">'+S.hq+'</p></div>';
  var ic=['building-2','building'],cl=['#8ab4ff','#c4b5fd'];
- m[6].filter(function(o){return o[0].indexOf('Stănești')<0}).slice(0,3).forEach(function(o,i){
+ m[6].filter(function(o){return o[0].indexOf('Stănești')<0}).slice(0,6).forEach(function(o,i){
   var nn=o[1].split('').filter(function(x){return DNN[x]}).map(function(x){return DNN[x]}).join(', ');
   cards+='<div class="hz-card"><i data-lucide="'+ic[i%2]+'" class="w-5 h-5 mb-3" style="color:'+cl[i%2]+'"></i><h4 class="font-bold text-white text-sm">'+o[0]+'</h4><p'+flag+' class="text-xs text-slate-400 mt-1">'+S.off(nn)+'</p></div>'});
  var sd=g('hzSedi');if(sd){sd.innerHTML=cards;sd.removeAttribute('data-hz-local')}
  if(window.lucide&&lucide.createIcons)try{lucide.createIcons()}catch(e){}
  if(CLa){CLa.length=0;CLa.push(['Stănești','Europe/Bucharest']);if(!hq&&TZ[id])CLa.push([m[1],TZ[id]]);CLa.push(['Las Vegas','America/Los_Angeles'])}
  tk.forEach(function(x){x.style.display=/Defense/.test(x.textContent)?'none':''})};
-function init(){ try{localStorage.removeItem('hz_mkt')}catch(e){}
- var rg=(navigator.language||'').split('-')[1],done=function(cc){apply(byId(cc)||DEF[window.HZ_LANG]||'',{keepLang:!!window.HZ_EXPL})};
- try{var ac=new AbortController();setTimeout(function(){ac.abort()},2500);
-  fetch('https://ipapi.co/json/',{signal:ac.signal}).then(function(r){return r.json()}).then(function(j){done(j.country_code)}).catch(function(){done()})}catch(e){done()}}
+function geo(){
+ var tm=function(p,ms){return Promise.race([p,new Promise(function(_,n){setTimeout(function(){n(new Error('t'))},ms)})])};
+ var J=function(u){return fetch(u,{cache:'no-store'}).then(function(r){return r.json()})};
+ var P=[function(){return J('https://ipwho.is/').then(function(j){return j&&j.country_code})},
+  function(){return J('https://api.country.is/').then(function(j){return j&&j.country})},
+  function(){return J('https://get.geojs.io/v1/ip/country.json').then(function(j){return j&&j.country})},
+  function(){return J('https://ipapi.co/json/').then(function(j){return j&&j.country_code})},
+  function(){return fetch('https://www.cloudflare.com/cdn-cgi/trace',{cache:'no-store'}).then(function(r){return r.text()}).then(function(t){var m=/loc=([A-Z]{2})/.exec(t);return m&&m[1]})}];
+ return new Promise(function(res){var left=P.length,ok=0;P.forEach(function(f){var q;try{q=tm(f(),4000)}catch(e){q=Promise.reject(e)}
+  q.then(function(c){if(!ok&&/^[A-Za-z]{2}$/.test(c||'')){ok=1;res(c)}}).catch(function(){}).then(function(){if(--left===0&&!ok)res('')})})})}
+function localCountry(){var tz='';try{tz=Intl.DateTimeFormat().resolvedOptions().timeZone||''}catch(e){}
+ var c='';Object.keys(TZ).some(function(k){if(TZ[k]===tz){c=k;return true}});if(c&&byId(c))return c;
+ var r='';try{r=((navigator.languages&&navigator.languages[0])||navigator.language||'').split('-')[1]||''}catch(e){}
+ return r&&byId(r)?r:''}
+function init(){ try{localStorage.removeItem('hz_mkt');localStorage.removeItem('hz_lang')}catch(e){}
+ var done=function(cc){apply(byId(cc)||byId(localCountry())||DEF[window.HZ_LANG]||'',{keepLang:!!window.HZ_EXPL})};
+ geo().then(done,function(){done('')})}
 if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',function(){setTimeout(init,0)});else setTimeout(init,0);
 })();
 </script>
