@@ -1270,4 +1270,4 @@ new MutationObserver(()=>trDom($('#horizon-adv-card'))).observe($('#horizon-adv-
 window.addEventListener('languagechange',()=>location.reload());
 let profile={};try{profile=JSON.parse(ST.g("guest-profile")||"{}")}catch{};Object.assign(window,{userGuest:true,userId:"local-guest",userNick:"Ospite",userNation:"Locale",userScore:profile.score||0,userDone:profile.done||{}});window.onAuthed();
 applyLang();renderFeed();setInterval(upd,1000);
-</script><script src="desktop-ui.js"></script><script src="journey-data.js"></script><script src="journey-live.js"></script><script src="journey-integration.js"></script><script src="mobile-adapter.js"></script></body></html>
+</script><script src="desktop-ui.js"></script><script src="journey-data.js"></script><script src="journey-live.js?v=fast1"></script><script src="journey-integration.js"></script><script src="mobile-adapter.js"></script></body></html>

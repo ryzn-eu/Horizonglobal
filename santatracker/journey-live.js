@@ -71,7 +71,7 @@ function panelAt(x) {
 
 const flight=[['Betlemme',31.66,35.27],['Ebron',31.5326,35.0998],['Be’er Sheva',31.252,34.7915],['Negev occidentale',31.17,34.42],['Rafah',31.2969,34.2437],['El Arish',31.1316,33.7984],['Sinai',30.95,32.55],['Rifugio in Egitto',30.80,32.27]];
 const extra=[['Natività',D.NATX],['Attesa dei Magi','La famiglia rimane a Betlemme in attesa dei Magi.'],['Epifania','I Magi offrono oro, incenso e mirra al bambino Gesù.'],['Fuga in Egitto','Avvertito in sogno, Giuseppe parte con Maria e il bambino.']];
-const names={};function load(n,path){return new Promise((ok,no)=>{const a=new Image();a.onload=()=>{names[n]=a;ok()};a.onerror=()=>no(new Error(path));a.src=path.replace(/^assets\//,"journey-assets/")})}
+const names={};function load(n,path){return new Promise((ok,no)=>{const a=new Image();a.onload=()=>{names[n]=a;ok()};a.onerror=()=>{a.onerror=()=>no(new Error(path));a.src="journey-assets/"+n+".webp"};a.src="journey-fast/sprites/"+n+".webp"})}
 let cam=0,targetCam=0,live=0,follow=true,ready=false,frames=0,state=null,dir=0,t0=0,loading=false,running=false,drag=null,visible=0,scale=1,limit=0,lastUi="";const view=$("vi"),active=()=>view.classList.contains("on");
 let season=null;function clock(){const J=jT();if(!season||season.year!==J.y||season.tz!==J.tz)season={year:J.y,tz:J.tz,swap:zT(J.tz,J.y,11,27,0),magis:zT(J.tz,J.y+1,0,6,0),flight:zT(J.tz,J.y+1,0,7,0),end:zT(J.tz,J.y+1,0,16,0)};return {...season,ms:J.ms,start:J.s,arrival:J.e,birth:J.n}}
 function stage(s){let m=s.ms;if(m<s.arrival)return cl((m-s.start)/(s.arrival-s.start),0,1)*7;if(m<s.birth)return 7;if(m<s.swap)return 8;if(m<s.magis)return 9;if(m<s.flight)return 10;if(m<s.end)return 11+7*cl((m-s.flight)/(s.end-s.flight),0,1);return 18}
@@ -133,7 +133,16 @@ function requestImage(path, keep) {
     failures.set(path,Date.now()+1500);
     console.error('Risorsa grafica non caricata',path);
   };
-  image.src = integrated+path;
+  if (path.startsWith('overlays/')) {
+    image.src = integrated+path;
+  } else {
+    const failed = image.onerror;
+    image.onerror = () => {
+      image.onerror = failed;
+      image.src = integrated+path;
+    };
+    image.src = 'journey-fast/'+path;
+  }
   return null;
 }
 function tileKey(tile, light) {
@@ -189,7 +198,7 @@ function preload(next, span, occ, frame, lights) {
 }
 function drawTile(tile, image) {
   if (tile.panel) {
-    const unit = tile.panel.h / HT;
+    const unit = image.height / HT;
     g.drawImage(image,tile.opening*unit,0,image.width-(tile.opening+tile.closing)*unit,
       image.height,tile.x,0,tile.width,HT);
   } else {
@@ -301,8 +310,17 @@ function initialize() {
   loading = true;
   const sprites = ['mary-donkey','joseph','mary-body','joseph-body','mary-leg0',
     'mary-leg1','mary-leg2','mary-leg3','joseph-leg0','joseph-leg1','comet-star','child'];
+  if (!tiles.length) initWorld();
+  const initial = clock();
+  const t = stage(initial);
+  const center = worldX(occupancy(t)?.x ?? xat(t));
+  const rect = C.getBoundingClientRect();
+  if (rect.height && rect.width) {
+    const span = rect.width * HT / rect.height;
+    light(initial.ms);
+    preload(cl(center-span*.46,0,Math.max(0,WLD-span)),span,occupancy(t),0,currentLight());
+  }
   Promise.all(sprites.map(name => load(name,`assets/${name}.webp`))).then(() => {
-    initWorld();
     ready = true;
     loading = false;
     activate();
