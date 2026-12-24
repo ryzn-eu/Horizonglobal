@@ -1,0 +1,211 @@
+[
+  {
+    "title": "Nazaret",
+    "file": "route-hd/01",
+    "source": "day",
+    "start": 0,
+    "end": 740,
+    "ground": 0.79,
+    "w": 1672,
+    "h": 941,
+    "legacy": false
+  },
+  {
+    "title": "Galilea",
+    "file": "route-hd/02",
+    "source": "day",
+    "start": 740,
+    "end": 1480,
+    "ground": 0.79,
+    "w": 1536,
+    "h": 1024,
+    "legacy": false
+  },
+  {
+    "title": "Valle di Esdrelon",
+    "file": "route-hd/03",
+    "source": "day",
+    "start": 1480,
+    "end": 2200,
+    "ground": 0.78,
+    "w": 1672,
+    "h": 941,
+    "legacy": false
+  },
+  {
+    "title": "Sentiero tra i villaggi",
+    "file": "route-hd/04",
+    "source": "dusk",
+    "start": 2200,
+    "end": 2880,
+    "ground": 0.87,
+    "w": 2172,
+    "h": 724,
+    "legacy": false
+  },
+  {
+    "title": "Alture di Samaria",
+    "file": "route-hd/05",
+    "source": "night",
+    "start": 2880,
+    "end": 3220,
+    "ground": 0.85,
+    "w": 2172,
+    "h": 724,
+    "legacy": false
+  },
+  {
+    "title": "Strada sotto le stelle",
+    "file": "route-hd/06",
+    "source": "night",
+    "start": 3220,
+    "end": 3550,
+    "ground": 0.85,
+    "w": 2172,
+    "h": 724,
+    "legacy": false
+  },
+  {
+    "title": "Ponte nella valle",
+    "file": "route-hd/07",
+    "source": "night",
+    "start": 3550,
+    "end": 4200,
+    "ground": 0.88,
+    "w": 2172,
+    "h": 724,
+    "legacy": false
+  },
+  {
+    "title": "Ripari lungo il cammino",
+    "file": "route-hd/08",
+    "source": "dusk",
+    "start": 4200,
+    "end": 4850,
+    "ground": 0.85,
+    "w": 2172,
+    "h": 724,
+    "legacy": false
+  },
+  {
+    "title": "Colline della Giudea",
+    "file": "route-hd/09",
+    "source": "dusk",
+    "start": 4850,
+    "end": 5500,
+    "ground": 0.87,
+    "w": 2172,
+    "h": 724,
+    "legacy": false
+  },
+  {
+    "title": "Passaggio tra le rocce",
+    "file": "route-hd/10",
+    "source": "night",
+    "start": 5500,
+    "end": 5810,
+    "ground": 0.88,
+    "w": 2172,
+    "h": 724,
+    "legacy": false
+  },
+  {
+    "title": "Campi della Giudea di notte",
+    "file": "route-hd/11",
+    "source": "night",
+    "start": 5810,
+    "end": 6120,
+    "ground": 0.79,
+    "w": 1672,
+    "h": 941,
+    "legacy": false
+  },
+  {
+    "title": "Ingresso a Betlemme",
+    "file": "route-hd/12",
+    "source": "day",
+    "start": 6120,
+    "end": 6750,
+    "ground": 0.84,
+    "w": 2172,
+    "h": 724,
+    "legacy": false
+  },
+  {
+    "title": "Locanda e periferia",
+    "file": "route-hd/13",
+    "source": "night",
+    "start": 6750,
+    "end": 7000,
+    "ground": 0.85,
+    "w": 2172,
+    "h": 724,
+    "legacy": false
+  },
+  {
+    "title": "Betlemme e la Natività",
+    "file": "route-hd/14",
+    "source": "dusk",
+    "start": 7000,
+    "end": 7700,
+    "ground": 0.85,
+    "w": 2172,
+    "h": 724,
+    "legacy": false
+  },
+  {
+    "title": "Case di Betlemme",
+    "file": "route-hd/15",
+    "source": "day",
+    "start": 7700,
+    "end": 8600,
+    "ground": 0.85,
+    "w": 2172,
+    "h": 724,
+    "legacy": false
+  },
+  {
+    "title": "Gola verso il deserto",
+    "file": "route-hd/16",
+    "source": "dusk",
+    "start": 8600,
+    "end": 9550,
+    "ground": 0.79,
+    "w": 2172,
+    "h": 724,
+    "legacy": false
+  },
+  {
+    "title": "Attraversamento del deserto",
+    "file": "route-hd/17",
+    "source": "day",
+    "start": 9550,
+    "end": 10248,
+    "ground": 0.84375,
+    "w": 732,
+    "h": 512,
+    "legacy": true
+  },
+  {
+    "title": "Oasi verso l’Egitto",
+    "file": "route-hd/18",
+    "source": "day",
+    "start": 10248,
+    "end": 10980,
+    "ground": 0.84375,
+    "w": 732,
+    "h": 512,
+    "legacy": true
+  },
+  {
+    "title": "Rifugio in Egitto",
+    "file": "route-hd/19",
+    "source": "day",
+    "start": 10980,
+    "end": 11712,
+    "ground": 0.84375,
+    "w": 732,
+    "h": 512,
+    "legacy": true
+  }
+]

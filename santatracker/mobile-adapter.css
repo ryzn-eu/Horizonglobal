@@ -1,0 +1,124 @@
+/* Aura WebView: layout only. Original 1.8.0 RC1 scene, calendar and image assets remain unchanged. */
+html,body{width:100%;height:100%;height:100dvh;overflow:hidden;overscroll-behavior:none}
+body{font-family:system-ui,-apple-system,"Roboto","Noto Sans",sans-serif;background-attachment:scroll}
+#desktop-close{display:none!important}
+#top{flex-shrink:0;min-width:0}#main{min-height:0;min-width:0}.view{overscroll-behavior-y:contain;-webkit-overflow-scrolling:touch;max-width:100%}#scene{touch-action:pan-y}#world{touch-action:pan-y}
+@media (max-width:1000px) and (pointer:coarse), (max-width:800px){
+ #top{height:auto;min-height:58px;padding:8px 12px;padding-top:max(8px,env(safe-area-inset-top));gap:7px;flex-wrap:nowrap}
+ #top .brand-box{min-width:0;flex:1;gap:8px}#top .brand-box>div{min-width:0}#top .brand-logo{width:35px;height:35px;flex:none}#top .logo{font-size:clamp(.85rem,3.8vw,1.05rem);white-space:normal;line-height:1.2}.brand-sub{display:none}#local-clock{font-size:.77rem;white-space:nowrap}#utc,#flag{display:none}#top>span[style]{display:none}
+ #app{flex-direction:column-reverse;gap:7px;padding:0 7px max(5px,env(safe-area-inset-bottom));min-height:0;overflow:hidden}#main{flex:1;width:100%;min-height:0}
+ #rail{display:flex;flex-direction:row;width:100%;height:60px;min-height:60px;flex:0 0 60px;padding:4px;gap:2px;border-radius:14px;overflow:hidden;align-items:stretch}
+ #rail button{flex:1;min-width:0;height:100%;gap:3px;padding:3px 1px;flex-direction:column;justify-content:center;align-items:center;font-size:clamp(9px,2.4vw,12px);white-space:nowrap;border-radius:10px;overflow:hidden;text-align:center}#rail button span{max-width:100%;overflow:hidden;text-overflow:ellipsis}#rail .orion-icon{width:21px;height:21px;flex:none}
+ .view .pad{padding:9px 0 16px;max-width:100%}.view h2{font-size:1.13rem;margin:0 0 9px;overflow-wrap:anywhere}.card{padding:12px;border-radius:13px}
+ #tr.on{display:block;overflow:auto}#gl{height:clamp(300px,48vh,460px);min-height:0;border-radius:16px}#hud{left:8px;right:8px;bottom:56px;gap:5px;grid-template-columns:repeat(2,minmax(0,1fr))}#hud .tl{padding:5px 7px;min-width:0}#hud .tl b{font-size:.8rem;overflow-wrap:anywhere}#hud .tl small{font-size:.58rem}#gc{left:8px;bottom:8px}#side{padding:0;margin-top:8px;border:0;background:transparent;overflow:visible}
+ #vi .livecard{border-radius:14px}#vi .sceneheader{padding:9px;gap:8px;min-height:52px}#vi .sceneheader img{width:29px;height:29px}#vi .sceneheader strong{font-size:12px;line-height:1.35}#vi .sceneheader small{display:none}#vi .sceneheader .sp{min-width:0}#vi .livebadge{font-size:10px;gap:4px;white-space:nowrap}
+ #vi #scene{height:clamp(290px,43vh,460px);min-height:0;touch-action:pan-y}#vi .sceneinfo{top:8px;left:8px;padding:7px 9px;max-width:85%;border-radius:9px}#vi .sceneinfo strong{font-size:17px;line-height:1.2}#vi .sceneinfo span,#vi .sceneinfo small{font-size:10px}#vi #return{right:8px;bottom:8px;padding:10px;min-height:44px;font-size:11px;gap:5px;max-width:95%}
+ #vi .scenefooter{padding:8px 9px;gap:5px;flex-wrap:wrap;font-size:10px}#vi .journey-now{grid-template-columns:1fr;padding:12px;gap:10px}#vi .journey-now aside{border-left:0;border-top:1px solid #b89a6266;padding:10px 0 0}#vi .journey-now h3,#vi .journey-route h3,#vi .journey-log h3{font-size:20px}#vi .chronicle p{font-size:13px;line-height:1.55}#vi .journey-route,#vi .journey-log{padding:12px}#vi #journey-timeline{grid-template-columns:repeat(4,minmax(0,1fr));gap:10px 5px}#vi #journey-timeline img{height:52px}#vi #journey-timeline strong{font-size:10px}#vi #journey-timeline small{font-size:9px}#vi #journey-chronicle{grid-template-columns:1fr}
+ .advent-layout{grid-template-columns:1fr}.grid#doors{grid-template-columns:repeat(4,minmax(0,1fr));gap:7px}#doors>*{min-width:0}#bp{grid-template-columns:1fr}#bp .card:first-child{grid-column:auto}#bp .card .bimg,#bp .card:first-child .bimg{height:180px}.book-box{padding:4px}.book-spread{grid-template-columns:1fr}.book-art{border-radius:8px 8px 0 0;padding:16px}.book-art img{height:180px;max-height:180px;object-fit:cover}.book-paper{padding:18px;border-radius:0 0 8px 8px}.book-paper #bk-text{font-size:1rem!important}.book-box .row{gap:7px;flex-wrap:wrap}
+ #gate,#modal{max-width:100%;overflow:auto}#mbox{max-width:calc(100vw - 22px);max-height:85dvh;overflow:auto}.btn{min-height:40px}#tz{max-width:100%}
+}
+@media (max-height:550px) and (orientation:landscape) and (pointer:coarse){#vi #scene{height:clamp(225px,65vh,420px)}#rail{height:48px;min-height:48px;flex-basis:48px}#rail button{flex-direction:row;gap:5px}#top{min-height:42px;padding:4px 10px}}
+
+/* The globe and its information panel occupy separate rows. */
+#tr.on {
+  display: grid;
+  grid-template: minmax(0, 1fr) auto / minmax(0, 1fr);
+  overflow: hidden;
+  gap: 0;
+}
+#tr #gl { width: 100%; height: auto; min-height: 0; overflow: hidden; }
+#gl canvas { touch-action: none; }
+#tracker-panel {
+  background: #100d25;
+  border-top: 1px solid var(--bd);
+  padding: 5px max(6px, env(safe-area-inset-right)) 5px max(6px, env(safe-area-inset-left));
+}
+#tracker-status {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  align-items: center;
+  gap: 2px 6px;
+}
+#tracker-status > .tl {
+  grid-column: 1;
+  grid-row: 1;
+  min-width: 0;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  padding: 4px 8px;
+  gap: 0 7px;
+  overflow-wrap: anywhere;
+}
+#tracker-status > .tl b { font-size: .9rem; }
+#tracker-status #gc { position: static; grid-column: 2; grid-row: 1; }
+#tracker-status #fo { min-height: 40px; }
+#tracker-details { grid-column: 1 / -1; }
+#tracker-details summary {
+  cursor: pointer;
+  width: fit-content;
+  min-height: 24px;
+  padding: 2px 8px;
+  color: var(--cy);
+  font-size: .8rem;
+}
+#tracker-details .tracker-data {
+  max-height: min(34dvh, 24rem);
+  overflow-y: auto;
+  overscroll-behavior: contain;
+  padding: 4px;
+}
+#tracker-panel #hud {
+  position: static;
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(126px, 100%), 1fr));
+  gap: 5px;
+  margin-block: 4px 7px;
+}
+#tracker-panel #hud .tl { grid-column: auto; min-width: 0; overflow-wrap: anywhere; }
+#tracker-panel #side {
+  position: static;
+  padding: 0;
+  margin: 0;
+  border: 0;
+  background: none;
+  overflow: visible;
+}
+#tracker-panel #toast {
+  position: static;
+  display: none;
+  width: auto;
+  max-width: 100%;
+  transform: none;
+  margin-top: 4px;
+  padding: 3px 8px;
+  font-size: .8rem;
+}
+#tracker-panel #toast.on { display: block; transform: none; }
+@media (pointer: coarse), (max-width: 800px) {
+  #app:has(#tr.on) {
+    flex-direction: column-reverse;
+    padding: 0 0 max(5px, env(safe-area-inset-bottom));
+    gap: 4px;
+  }
+  #app:has(#tr.on) #rail {
+    width: 100%;
+    height: auto;
+    min-height: 46px;
+    flex: none;
+    flex-direction: row;
+    padding: 2px max(4px, env(safe-area-inset-right)) 2px max(4px, env(safe-area-inset-left));
+  }
+  #app:has(#tr.on) #rail button {
+    flex: 1;
+    min-width: 0;
+    padding: 3px 1px;
+    font-size: clamp(.58rem, 2vw, .8rem);
+  }
+  #app:has(#tr.on) #rail button span {
+    max-width: 100%;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+  }
+}

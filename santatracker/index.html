@@ -1,0 +1,1273 @@
+<!DOCTYPE html>
+<html lang="it"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Horizon Santa Tracker - Definitive Edition</title>
+<link rel="manifest" href="manifest.json"><link rel="icon" href="icon.svg"><meta name="theme-color" content="#03091e">
+<style>
+:root{
+  --bg:#030714;
+  --p:rgba(10, 25, 50, 0.78);
+  --bd:rgba(180, 230, 255, 0.25);
+  --gold:#ffc857;
+  --cy:#70d6ff;
+  --tx:#e8eeff;
+  --mu:#8fa0cc;
+  --glass-glow:rgba(112, 214, 255, 0.2);
+  --ice-bg:linear-gradient(135deg, rgba(16, 37, 77, 0.8), rgba(6, 16, 38, 0.95));
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html,body{height:100%}
+body{font-family:Inter,system-ui,-apple-system,Segoe UI,sans-serif;background:radial-gradient(circle at 50% 20%, #0c1a38 0%, var(--bg) 100%);color:var(--tx);display:flex;flex-direction:column;height:100dvh;overflow:hidden}
+
+#top{display:flex;align-items:center;gap:12px;padding:8px 14px;padding-top:calc(8px + env(safe-area-inset-top));background:rgba(4, 10, 28, 0.85);backdrop-filter:blur(16px);-webkit-backdrop-filter:blur(16px);border-bottom:1px solid var(--bd);z-index:10}
+.brand-box{display:flex;align-items:center;gap:8px}
+.brand-logo{height:28px;width:auto;object-fit:contain}
+.logo{font-weight:900;letter-spacing:.08em;color:var(--tx);font-size:.9rem;background:linear-gradient(135deg, #ffffff 0%, var(--cy) 100%);-webkit-background-clip:text;-webkit-text-fill-color:transparent}
+.chip{font:600 .72rem ui-monospace,Menlo,monospace;padding:4px 10px;border:1px solid var(--bd);border-radius:20px;color:var(--cy);background:rgba(11, 21, 56, 0.6);backdrop-filter:blur(8px);white-space:nowrap;box-shadow:0 0 10px var(--glass-glow)}
+.live::before{content:"";display:inline-block;width:7px;height:7px;border-radius:50%;background:#2ee66b;margin-right:6px;animation:pu 1.2s infinite}
+@keyframes pu{50%{opacity:.25}}
+select,input,button{font:inherit}
+select{background:rgba(11, 21, 56, 0.8);color:#fff;border:1px solid var(--bd);border-radius:10px;padding:5px 8px;max-width:100%}
+
+#app{flex:1;display:flex;min-height:0}
+#rail{display:flex;flex-direction:column;gap:6px;width:82px;padding:10px 6px;background:rgba(4, 9, 24, 0.85);backdrop-filter:blur(16px);border-right:1px solid var(--bd)}
+#rail button{background:none;border:1px solid transparent;color:var(--mu);padding:10px 2px;border-radius:14px;cursor:pointer;display:flex;flex-direction:column;align-items:center;gap:4px;font-size:.68rem;transition:all 0.2s ease}
+#rail button i{font-style:normal;font-size:1.3rem}
+#rail button.on, #rail button:hover{background:var(--p);border-color:var(--bd);color:var(--cy);box-shadow:0 4px 12px var(--glass-glow)}
+
+#main{flex:1;min-width:0;display:flex;min-height:0}
+.view{display:none;flex:1;min-height:0;min-width:0;overflow:auto}
+.view.on{display:block}
+#tr.on{display:grid;grid-template-columns:minmax(0,1fr) 340px;overflow:hidden}
+#gl{position:relative;min-height:0;background:radial-gradient(circle at 50% 50%,#0b1a4a,#02050f)}
+#gl canvas{position:absolute;inset:0;width:100%;height:100%}
+#hud{position:absolute;left:10px;top:10px;display:flex;flex-direction:column;gap:6px;pointer-events:none}
+.tl{background:var(--p);border:1px solid var(--bd);border-radius:14px;padding:6px 12px;backdrop-filter:blur(12px);min-width:140px;box-shadow:0 4px 16px rgba(0,0,0,0.3)}
+.tl small{display:block;color:var(--mu);font-size:.65rem;text-transform:uppercase;letter-spacing:.08em}
+.tl b{font:700 .95rem ui-monospace,Menlo,monospace;color:var(--gold)}
+#gc{position:absolute;left:10px;bottom:10px;display:flex;gap:6px}
+.btn{background:var(--p);color:var(--tx);border:1px solid var(--bd);border-radius:12px;padding:8px 14px;cursor:pointer;backdrop-filter:blur(10px);transition:all .2s ease}
+.btn.on,.btn:hover{background:linear-gradient(135deg, var(--cy), #3b82f6);color:#000;font-weight:600}
+#toast{position:absolute;top:10px;left:50%;transform:translate(-50%,-80px);background:linear-gradient(90deg,#1e3a8a,#0284c7);border:1px solid var(--cy);border-radius:14px;padding:8px 16px;transition:transform .5s;max-width:90%;text-align:center;font-weight:600;box-shadow:0 0 15px var(--glass-glow)}
+#toast.on{transform:translate(-50%,0)}
+#side{overflow:auto;padding:12px;border-left:1px solid var(--bd);background:rgba(4, 9, 24, 0.85);backdrop-filter:blur(16px)}
+.card{background:var(--ice-bg);border:1px solid var(--bd);border-radius:16px;padding:14px;margin-bottom:12px;box-shadow:0 8px 24px rgba(0,0,0,0.4);backdrop-filter:blur(12px)}
+.card h3{font-size:.75rem;text-transform:uppercase;letter-spacing:.1em;color:var(--cy);margin-bottom:6px}
+.big{font-size:1.5rem;font-weight:800;color:var(--gold)}
+.mut{color:var(--mu);font-size:.82rem}
+.fd{display:grid;grid-template-columns:1fr auto;gap:0 8px;padding:6px 0;border-bottom:1px solid rgba(255,255,255,0.06);font-size:.85rem;opacity:.55}
+.fd.ok{opacity:1}.fd.ok b::before{content:"✓ ";color:#2ee66b}
+.fd em{grid-column:1/3;font-style:normal;color:var(--gold)}
+.fd span{font:.75rem ui-monospace,monospace;color:var(--cy)}
+#fl{max-height:240px;overflow:auto}
+.pad{padding:16px;max-width:1000px;margin:auto}
+h2{color:var(--gold);margin:4px 0 12px;display:flex;align-items:center;gap:8px}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(78px,1fr));gap:10px}
+.door{aspect-ratio:1;perspective:400px;cursor:pointer}
+.door div{width:100%;height:100%;border-radius:14px;display:flex;align-items:center;justify-content:center;font-size:1.4rem;font-weight:700;background:linear-gradient(145deg,rgba(16, 42, 87, 0.9),rgba(7, 18, 43, 0.9));border:1px solid var(--bd);transition:transform .6s;transform-origin:left;box-shadow:0 4px 12px rgba(0,0,0,0.5)}
+.door:hover div{transform:rotateY(-35deg);border-color:var(--cy)}
+.door.open div{background:linear-gradient(145deg,rgba(13, 110, 80, 0.9),rgba(4, 50, 35, 0.9));border-color:#2ee66b}
+.door.sn div{background:linear-gradient(145deg,rgba(120, 40, 200, 0.9),rgba(40, 10, 80, 0.9));border-color:#a855f7}
+.door.lock{opacity:.45}.door.lock:hover div{transform:none}
+.shake{animation:sh .4s}@keyframes sh{25%{transform:translateX(-5px)}75%{transform:translateX(5px)}}
+
+#modal{position:fixed;inset:0;background:rgba(2, 6, 18, 0.88);backdrop-filter:blur(14px);display:none;align-items:center;justify-content:center;z-index:9999;padding:12px}
+#modal.on{display:flex}
+#mbox{background:rgba(10, 24, 52, 0.95);border:1px solid var(--cy);border-radius:20px;padding:22px;max-width:500px;width:100%;max-height:92vh;overflow:auto;text-align:center;box-shadow:0 0 35px var(--glass-glow)}
+.mg{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;margin:10px 0}
+.mg button{aspect-ratio:1;font-size:1.8rem;border-radius:12px;border:1px solid var(--bd);background:rgba(36, 50, 119, 0.6);color:#fff;cursor:pointer;transition:all 0.2s}
+.mg button:hover{background:var(--cy)}
+
+#mapscroll{overflow-x:auto;overflow-y:hidden;border-radius:16px;border:2px solid #8a6a3a;box-shadow:0 8px 30px rgba(0,0,0,.5);background:#e6d8ad;-webkit-overflow-scrolling:touch}
+#static-map-container{position:relative;background:#e6d8ad}
+#vi .pad{max-width:1500px}
+#jstr{display:flex;gap:6px;overflow-x:auto;padding:4px 0 10px;margin-top:10px}
+.stn{flex:0 0 auto;min-width:92px;text-align:center;padding:6px 8px;border:1px solid var(--bd);border-radius:12px;background:rgba(0,0,0,.25);font-size:.72rem;color:var(--mu)}
+.stn b{display:block;color:var(--tx);font-size:.78rem}.stn span{font:600 .68rem ui-monospace,monospace;color:var(--cy)}
+.stn.ok{border-color:#2ee66b}.stn.ok b::before{content:"✓ ";color:#2ee66b}.stn.cur{border-color:var(--gold);box-shadow:0 0 10px rgba(255,200,87,.35)}
+#flag{font-size:1.15rem;padding:2px 10px;line-height:1.4;cursor:default;user-select:none}
+#utc{min-width:0;overflow:hidden;text-overflow:ellipsis}
+.row{display:flex;gap:8px;flex-wrap:wrap;align-items:center}
+#main{position:relative}
+#gate{display:none;position:absolute;inset:0;z-index:50;background:rgba(2,6,18,.92);backdrop-filter:blur(10px);align-items:center;justify-content:center;padding:14px}
+#gate.on{display:flex}
+.gbox{background:rgba(10,24,52,.97);border:1px solid var(--cy);border-radius:20px;padding:24px;max-width:420px;width:100%;text-align:center;display:grid;gap:10px;box-shadow:0 0 35px var(--glass-glow)}
+.gbox input{background:rgba(0,0,0,.4);color:#fff;border:1px solid var(--bd);border-radius:12px;padding:10px 12px;text-align:center}
+#gerr{color:#ff8a8a;font-size:.85rem;min-height:1.1em}
+#jfeed{margin-top:12px}.fe{border-left:3px solid var(--cy);padding:8px 12px;margin:0 0 8px;background:rgba(0,0,0,.25);border-radius:0 12px 12px 0}
+.fe small{color:var(--gold);font:600 .7rem ui-monospace,monospace}.fe p{line-height:1.5;font-size:.9rem;margin-top:2px}
+#jfd{max-height:340px;overflow:auto}
+.bimg{width:100%;height:190px;object-fit:cover;border-radius:12px;margin-bottom:12px;background:#10254d}
+#map-canvas{display:block}
+
+.book-box{background:var(--ice-bg);border:1px solid var(--bd);border-radius:20px;padding:26px;min-height:440px;display:flex;flex-direction:column;justify-content:space-between;box-shadow:0 10px 30px rgba(0,0,0,0.5)}
+.book-header{display:flex;justify-content:space-between;align-items:center;border-bottom:1px solid var(--bd);padding-bottom:10px;margin-bottom:15px}
+
+@keyframes tw{50%{opacity:.4;transform:scale(.9)}}
+.star{transform-origin:200px 52px;animation:tw 2s infinite}
+@media(max-width:800px){
+#app{flex-direction:column-reverse}
+#rail{flex-direction:row;width:auto;justify-content:space-around;gap:2px;border-right:0;border-top:1px solid var(--bd);padding:4px 4px calc(4px + env(safe-area-inset-bottom))}
+#rail button{flex:1;min-width:0;padding:6px 0;font-size:.58rem;border-radius:12px}
+#rail button i{font-size:1.15rem}
+#rail button span{max-width:100%;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+#top{gap:8px;padding:6px 10px;padding-top:calc(6px + env(safe-area-inset-top))}
+.brand-logo{height:24px}.logo{font-size:.68rem}.chip{font-size:.64rem;padding:3px 8px}
+#tr.on{display:block;overflow:auto}
+#gl{height:56dvh;min-height:340px}
+#hud{left:8px;right:8px;top:8px;flex-direction:row;flex-wrap:wrap;gap:4px}
+.tl{min-width:0;flex:1 1 calc(33% - 4px);padding:4px 8px;border-radius:10px}
+.tl:nth-child(1),.tl:nth-child(2){flex-basis:calc(50% - 4px)}
+.tl small{font-size:.55rem}.tl b{display:block;font-size:.76rem;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+#gc{left:8px;bottom:8px}
+#toast{top:auto;bottom:56px;width:calc(100% - 20px);font-size:.85rem;transform:translate(-50%,170px)}#toast.on{transform:translate(-50%,0)}
+#side{border-left:0;border-top:1px solid var(--bd);padding:10px;overflow:visible}
+.card{padding:12px;overflow-wrap:anywhere}.big{font-size:1.25rem}#fl{max-height:200px}
+.pad{padding:12px}h2{font-size:1.15rem;flex-wrap:wrap}
+.grid{grid-template-columns:repeat(auto-fill,minmax(64px,1fr));gap:8px}
+.book-box{padding:16px;min-height:360px}.book-header{flex-wrap:wrap;gap:4px}
+#jst{white-space:normal;line-height:1.35}
+#mbox{padding:16px}
+.row{gap:6px}
+}
+
+/* Orion desktop extension: original features remain accessible. */
+body{background:radial-gradient(ellipse at 70% 0%,#283e66 0%,#0b1532 45%,#030714 100%)}#rail{width:120px;padding:12px 9px;gap:12px}#rail button{font-size:.82rem;padding:13px 5px;border-radius:16px}#rail button i{font-size:1.55rem}#top{padding:10px 20px;gap:14px}.logo{font-size:1.05rem}.view .pad{max-width:1450px;padding:20px 28px}.journey-toolbar{display:flex;align-items:center;gap:10px;padding:12px 15px;background:#10213e;border:1px solid #536e92;border-radius:15px 15px 0 0}.journey-toolbar>div{flex:1}.journey-toolbar small{display:block;color:#a8bedb;font-size:.75rem;margin-top:3px}#journey3d{height:clamp(280px,49vh,600px);position:relative;background:linear-gradient(#1b3454,#ad8453);overflow:hidden;border:1px solid #536e92;border-top:0;border-radius:0 0 18px 18px;box-shadow:0 10px 35px #0008}#journey3d canvas{width:100%;height:100%;display:block;position:absolute;inset:0}#sceneStatus{position:absolute;left:14px;bottom:14px;padding:8px 12px;border-radius:12px;background:#07172bd9;color:#fff4d8;font-size:.78rem;pointer-events:none;z-index:2}#extensionStory{background:linear-gradient(130deg,#2b2643,#14263f);border:1px solid #9a7f69;border-radius:16px;padding:17px;margin:12px 0}#extensionStory h3{color:#ffd69c;font-size:1.15rem;margin-bottom:8px}#extensionStory p{line-height:1.6}#extensionStory small{color:#a7b6cd;display:block;margin-top:10px}#storyProgress{display:flex;gap:7px;flex-wrap:wrap;margin-top:10px}#storyProgress span{border:1px solid #9a7f69;border-radius:20px;padding:5px 9px;font-size:.73rem;color:#c5bdaf}#storyProgress span.current{background:#694d37;color:#fff0d6}#mapscroll.orion-hidden{display:none!important}.journey-toolbar button{white-space:nowrap}#vi .pad>h2{font-size:1.4rem}@media(max-width:850px){#rail{width:75px}.journey-toolbar{flex-wrap:wrap}.journey-toolbar>div{flex-basis:100%}.view .pad{padding:12px}#top .logo{font-size:.85rem}} 
+
+:root{--bg:#09091d;--p:#16132ee8;--bd:#7346ab99;--gold:#f2d89a;--cy:#d7baff;--tx:#f5efff;--mu:#c2b1e3;--glass-glow:#a855f733;--ice-bg:linear-gradient(145deg,#241a43f0,#11112cf5)}
+html,body{height:100%;height:100dvh}body{font-family:"DejaVu Sans",sans-serif,"Noto Color Emoji";background:#09091d url(space.jpg) center/cover no-repeat fixed}#top{background:#0b0a20e8;border-color:#61448a;min-height:64px;flex-shrink:0;gap:12px;flex-wrap:wrap;padding:9px 18px}.brand-logo{height:42px;width:42px}.logo{letter-spacing:0;font-size:1.04rem;white-space:normal}#app{padding:10px 12px 12px;gap:12px}#rail{background:#111026e8;width:clamp(125px,14vw,218px);border:1px solid #5b3b87;border-radius:20px;flex-shrink:0;gap:9px;padding:12px 8px}#rail button{display:flex;flex-direction:row;align-items:center;text-align:left;justify-content:flex-start;gap:11px;padding:14px 10px;font-size:clamp(.8rem,1.3vw,1.06rem);white-space:normal}#rail button.on{background:linear-gradient(125deg,#321851,#8538c4,#351650);box-shadow:0 0 14px #b65bff88,inset 0 0 12px #ad5fff44;border:1px solid #c693ff;color:#fff}.orion-icon{width:24px;height:24px;flex:none;stroke:currentColor;fill:none;stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round;vertical-align:middle}#main{min-width:0;overflow:hidden}#gl{border-radius:20px;border:1px solid #a477df;overflow:hidden;background:radial-gradient(ellipse at 50% 50%,#182b70,#07091a)}#tr.on{grid-template-columns:minmax(0,1fr) minmax(265px,28%);gap:12px}#side{background:transparent;border:0;padding:0 3px 0 0}#hud{max-width:calc(100% - 20px);gap:8px}.tl{min-width:0;max-width:280px;background:#171630e8}.tl b{display:block;white-space:normal;overflow-wrap:anywhere;line-height:1.35}.card,.book-box{border-color:#7950ae;border-radius:18px;box-shadow:0 5px 25px #0b032780;background:var(--ice-bg)}.card h3{line-height:1.45;overflow-wrap:anywhere}.btn{max-width:100%;white-space:normal;overflow-wrap:anywhere;background:linear-gradient(145deg,#32235a,#19152f);border-color:#8860bd;color:#f5efff}.btn:hover,.btn.on{background:linear-gradient(145deg,#7036ad,#402271);color:white}.view .pad{max-width:1500px;padding:14px 16px}.view h2{color:#f6eeff;line-height:1.3;flex-wrap:wrap;font-size:clamp(1.1rem,2vw,1.7rem)}.grid#doors{grid-template-columns:repeat(6,minmax(0,1fr));gap:12px;margin:12px 0}.door div{background:linear-gradient(135deg,#47256c,#15162d);border-color:#9c65dd}.book-box{min-height:460px}#bk-text{overflow-wrap:anywhere;max-width:100%;line-height:1.7!important}.journey-toolbar{background:#201737;border-color:#8157bd;flex-wrap:wrap}.journey-toolbar>div{min-width:180px}.journey-toolbar button{white-space:normal}.journey-toolbar small{color:#ccb9e6}#journey3d{height:clamp(320px,58vh,800px);border-color:#8f64c2}#extensionStory{background:var(--ice-bg);border-color:#7650ae}#sceneStatus{max-width:80%;overflow-wrap:anywhere}.chip{white-space:normal;overflow-wrap:anywhere}.fd{grid-template-columns:minmax(0,1fr) auto}.fd b{min-width:0;overflow-wrap:anywhere}#bk-text img,.card img{max-width:100%;height:auto}.view,.card,.gbox,.fe,#bp{overflow-wrap:anywhere}button:focus-visible,select:focus-visible,input:focus-visible{outline:2px solid #c29aff;outline-offset:2px}#desktop-close{display:flex;align-items:center;gap:7px}.view h2 .orion-icon{width:30px;height:30px}@media(max-width:1050px){#rail{width:125px}#tr.on{grid-template-columns:minmax(0,1fr) minmax(240px,30%)}#rail button{gap:6px;padding:11px 6px}.orion-icon{width:21px;height:21px}.view .pad{padding:10px}.grid#doors{grid-template-columns:repeat(4,minmax(0,1fr))}}@media(max-width:800px){#app{flex-direction:column-reverse}#rail{width:auto;flex-direction:row;justify-content:space-around}#rail button{flex-direction:column;justify-content:center;text-align:center;padding:8px 4px;gap:3px}#tr.on{display:block;overflow:auto}#side{margin-top:12px}#top{min-height:0}#gl{height:56vh}.grid#doors{grid-template-columns:repeat(4,minmax(0,1fr))}}
+</style><link rel="stylesheet" href="desktop-skin.css"><link rel="stylesheet" href="journey-live.css"><link rel="stylesheet" href="mobile-adapter.css"><script src="three-ios.js"></script></head><body>
+
+<div id="top">
+  <div class="brand-box">
+    <img src="orb.png" class="brand-logo" alt="Horizon Logo">
+    <div><span class="logo">Horizon Santa Tracker</span><small class="brand-sub">Il viaggio, il Natale e oltre · Horizon Web</small></div>
+  </div>
+  <span class="chip" id="utc"></span><span id="local-clock" class="clock" data-nt></span>
+  <span style="flex:1"></span>
+  <span class="chip" id="flag" role="img" aria-label="Language"></span><button class="btn" id="desktop-close" hidden aria-hidden="true"><svg class="orion-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2v10M6 5a9 9 0 1 0 12 0"/></svg> Chiudi Santa Tracker</button>
+</div>
+
+<div id="app">
+<nav id="rail">
+  <button data-t="tr" class="on"><svg class="orion-icon" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="8"/><path d="M12 2v5m0 10v5M2 12h5m10 0h5"/><circle cx="12" cy="12" r="2"/></svg><span data-i="tr">Tracker</span></button>
+  <button data-t="av"><svg class="orion-icon" viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="8" width="18" height="13" rx="2"/><path d="M12 8v13M2 8h20v4H2zM12 8C5 8 4 2 8 3c2 0 4 5 4 5s2-5 4-5c4-1 3 5-4 5Z"/></svg><span data-i="av">Avvento</span></button>
+  <button data-t="vi"><svg class="orion-icon" viewBox="0 0 24 24" aria-hidden="true"><circle cx="5" cy="5" r="2.5"/><circle cx="19" cy="19" r="2.5"/><path d="M5 8v7a4 4 0 0 0 4 4h7M19 16V9a4 4 0 0 0-4-4H8"/></svg><span data-i="vi">Viaggio</span></button>
+  <button data-t="bl"><svg class="orion-icon" viewBox="0 0 24 24" aria-hidden="true"><rect x="4" y="3" width="16" height="18" rx="2"/><path d="M8 7h8M8 11h8M8 15h6"/></svg><span data-i="bl">Blog</span></button>
+  <button data-t="st"><svg class="orion-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 5C8 2 3 3 2 4v15c4-2 7-1 10 1 3-2 6-3 10-1V4c-4-2-7-1-10 1Zm0 0v15"/></svg><span data-i="st">Storie</span></button>
+  <button data-t="info"><svg class="orion-icon" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 11v6M12 7h.01"/></svg><span data-i="info">Info</span></button>
+</nav>
+<main id="main">
+<section id="tr" class="view on">
+<div id="gl" aria-label="Globo 3D"></div>
+<div id="tracker-panel">
+  <div id="tracker-status">
+    <div class="tl"><small data-i="pos"></small><b id="s1">–</b></div>
+    <div id="gc"><button class="btn" id="fo">🎯 <span data-i="fo"></span></button></div>
+    <details id="tracker-details">
+      <summary data-i="trackerDetails">Dettagli</summary>
+      <div id="tracker-data" class="tracker-data">
+        <p class="mut" data-i="trackerSimulation">Simulazione narrativa natalizia</p>
+        <div id="hud"><div class="tl"><small data-i="nx"></small><b id="s2">–</b></div><div class="tl"><small data-i="vc"></small><b id="s3">0</b></div><div class="tl"><small data-i="gf"></small><b id="s4">0</b></div><div class="tl"><small>km/h</small><b id="s5">0</b></div><div class="tl"><small data-i="trackerDistance"></small><b id="tracker-distance">–</b></div><div class="tl"><small data-i="trackerProgress"></small><b id="tracker-progress">–</b></div></div>
+        <aside id="side">
+
+<div class="card" style="border-color:var(--cy)">
+  <h3>📢 HORIZON SPECIAL PROMO</h3>
+  <div id="horizon-adv-card">
+    <p class="mut" style="font-size:0.8rem">Nessuna promozione attiva al momento.</p>
+  </div>
+</div>
+
+<div class="card">
+  <h3>🏆 PROGRESSI SU QUESTO DISPOSITIVO</h3>
+  <div id="auth-box" style="margin-bottom:10px">
+  </div>
+  <div style="font-size:0.85rem;line-height:1.6">
+    <div style="display:flex;justify-content:space-between"><span>Giocatore:</span><b id="user-display" style="color:var(--cy)">Ospite</b></div>
+    <div style="display:flex;justify-content:space-between"><span>Punteggio Personale:</span><b id="sc-user" style="color:var(--gold)">0 pt</b></div>
+    <div style="display:flex;justify-content:space-between"><span>Salvataggio:</span><b id="sc-nat" style="color:#2ee66b">Global</b></div>
+  </div>
+</div>
+
+<div class="card"><h3>🎄 Natale / Christmas</h3><div class="big" id="cdn">–</div></div>
+<div class="card"><h3 data-i="tz"></h3><select id="tz" style="width:100%"></select><div class="big" id="tzg" style="font-size:1.1rem;margin-top:8px"></div><p id="tzo" class="mut"></p></div>
+<div class="card"><h3>📡 Live feed</h3><div id="fl"></div></div>
+</aside>
+      </div>
+    </details>
+  </div>
+  <div id="toast" role="status"></div>
+</div></section>
+
+<section id="av" class="view"><div class="pad"><h2><svg class="orion-icon" viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="8" width="18" height="13" rx="2"/><path d="M12 8v13M2 8h20v4H2zM12 8C5 8 4 2 8 3c2 0 4 5 4 5s2-5 4-5c4-1 3 5-4 5Z"/></svg> <span data-i="av"></span></h2>
+<p class="mut">Dec 1–24 · 24 Giochi con Punteggio Reale</p>
+<p class="mut" id="avn"></p><div class="advent-layout"><div class="grid" id="doors"></div><aside class="card advent-summary"><h3>Il tuo Avvento</h3><div class="advent-medal">★</div><b id="advent-score" class="big">0 pt</b><p id="advent-open" class="mut">0 / 24</p><p>Apri le caselle disponibili e completa i minigiochi originali.</p><button class="btn" id="advent-profile">Profilo giocatore</button></aside></div></div></section>
+
+<section id="vi" class="view"><div class="pad" data-nt><h2>Viaggio · Nazaret, Betlemme e l’Egitto</h2><div class="livecard"><div class="sceneheader"><img src="orb.png" alt=""><div><strong>Il viaggio di Maria e Giuseppe</strong><small>Ricostruzione narrativa · dal 1 dicembre al 16 gennaio</small></div><div class="sp"></div><span class="livebadge"><i></i> LIVE</span></div><div id="scene" tabindex="0" aria-label="Panorama del viaggio. Scorri orizzontalmente con il dito o usa le frecce per esplorare."><canvas id="world"></canvas><div class="sceneinfo"><span id="mode">POSIZIONE ATTUALE</span><strong id="place">—</strong><small id="date">—</small><small id="sun-phase">—</small></div><button id="return" title="Ritorna al punto attuale della Sacra Famiglia"><svg width="19" height="19" viewBox="0 0 24 24" stroke="currentColor" fill="none" stroke-width="1.7"><circle cx="12" cy="12" r="7"/><path d="M12 2v5m0 10v5M2 12h5m10 0h5"/><circle cx="12" cy="12" r="2"/></svg>Torna alla posizione attuale</button></div><div class="scenefooter"><span>← → &nbsp; Frecce o trascina il panorama</span><span id="scene-position">—</span><span id="coords">—</span></div></div><div class="chronicle journey-now"><div><span>CRONACA LIVE · LA STORIA DI OGGI</span><h3 id="story-title">—</h3><p id="story">—</p></div><aside><span>RIFERIMENTO AL RACCONTO</span><p id="story-ref">—</p><small>La cronologia e le soste sono una ricostruzione narrativa.</small><div class="journey-next"><span>PROSSIMO EVENTO</span><strong id="journey-next">—</strong><small id="journey-next-date">—</small></div></aside></div><div class="journey-route"><div class="journey-route-head"><h3>Il percorso della Sacra Famiglia</h3><span id="journey-percent">0%</span></div><div class="journey-progress-track"><div id="journey-progress"></div></div><ol id="journey-timeline"><li><img src="journey-assets/buildings/house.webp" alt=""><i></i><strong>Nazaret</strong><small>1 dicembre</small></li><li><img src="journey-assets/route-hd/01-day.webp" alt=""><i></i><strong>Il cammino</strong><small>1–24 dicembre</small></li><li><img src="journey-assets/buildings/inn.webp" alt=""><i></i><strong>Betlemme</strong><small>24 dicembre</small></li><li><img src="journey-assets/events/nativity.webp" alt=""><i></i><strong>Natività</strong><small>25 dicembre</small></li><li><img src="journey-assets/events/shepherds.webp" alt=""><i></i><strong>I pastori</strong><small>25 dicembre</small></li><li><img src="journey-assets/events/epiphany.webp" alt=""><i></i><strong>Epifania</strong><small>6 gennaio</small></li><li><img src="journey-assets/route-hd/16-dusk.webp" alt=""><i></i><strong>Fuga in Egitto</strong><small>7–15 gennaio</small></li><li><img src="journey-assets/events/egypt.webp" alt=""><i></i><strong>Rifugio in Egitto</strong><small>16 gennaio</small></li></ol></div><div class="chronicle journey-log"><span>IL RACCONTO · EVENTI GIÀ VISSUTI</span><h3>Diario del viaggio</h3><div id="journey-chronicle"></div></div><p class="mut previewnote">Itinerario e calendario narrativi, non una rilevazione GPS storica.</p></div><div hidden inert aria-hidden="true"><span id="jst"></span><div id="jstr"></div><button id="nb" tabindex="-1"></button><div id="mapscroll"><div id="static-map-container"><canvas id="map-canvas"></canvas></div></div><div id="jfeed"><div id="jfd"></div></div></div></section>
+
+<section id="bl" class="view"><div class="pad"><h2><svg class="orion-icon" viewBox="0 0 24 24" aria-hidden="true"><rect x="4" y="3" width="16" height="18" rx="2"/><path d="M8 7h8M8 11h8M8 15h6"/></svg> Horizon Live Christmas Blog</h2><p class="mut" id="bdt" style="margin-bottom:10px"></p><div id="bp"></div></div></section>
+
+<section id="st" class="view"><div class="pad"><h2><svg class="orion-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 5C8 2 3 3 2 4v15c4-2 7-1 10 1 3-2 6-3 10-1V4c-4-2-7-1-10 1Zm0 0v15"/></svg> Libro delle Storie di Natale (25 Pagine Piene)</h2>
+<div class="book-box">
+  <div class="book-header"><b id="bk-title" style="color:var(--cy)">Pagina 1 / 25</b><span class="mut" id="bk-date">1 Dicembre</span></div>
+  <div class="book-spread"><div class="book-art"><img id="book-art" src="art/winter.svg" alt="Illustrazione della storia"><span id="book-art-caption"></span></div><div class="book-paper"><div id="bk-text" style="line-height:1.6;font-size:0.95rem;flex:1"></div></div></div>
+  <div class="row" style="justify-content:space-between;margin-top:15px">
+    <button class="btn" id="bk-prev">◄ Precedente</button>
+    <button class="btn" id="bk-next">Successiva ►</button>
+  </div>
+</div></div></section>
+
+<section id="info" class="view"><div class="pad"><h2><svg class="orion-icon" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 11v6M12 7h.01"/></svg> Info App & Note Legali Software</h2>
+<div class="card" style="padding:24px">
+  <div style="text-align:center;margin-bottom:18px">
+    <img src="orb.png" style="height:64px" alt="Horizon Logo">
+    <h3 style="font-size:1.3rem;color:var(--gold);margin-top:8px">Horizon Santa Tracker 2026 - Definitive Edition</h3>
+    <p class="mut">Edizione desktop per Orion OS · WebKitGTK integrato · Tracciamento narrativo e minigiochi</p>
+  </div>
+  <div style="display:grid;gap:12px;background:rgba(0,0,0,0.35);padding:18px;border-radius:14px;border:1px solid var(--bd)">
+    <p>⚡ <strong>Powered by:</strong> Horizon</p>
+    <p>🎮 <strong>Developed by:</strong> Horizon Games Studio</p>
+    <p>🏢 <strong>Società Operativa:</strong> S.B. Horizon & S.Brotto Holding</p>
+    
+    <p style="margin-top:6px"><strong>📍 Sedi Ufficiali del Gruppo:</strong></p>
+    <ul style="padding-left:22px;color:var(--mu);font-size:0.9rem;line-height:1.5">
+      <li><strong>Sede Alfianello:</strong> Alfianello (BS), Italia</li>
+      <li><strong>Sede Stănești:</strong> Stănești, Romania</li>
+      <li><strong>Sede San Gervasio Bresciano:</strong> San Gervasio Bresciano (BS), Italia</li>
+    </ul>
+
+    <hr style="border-color:var(--bd);margin:8px 0">
+    <p style="font-weight:600;color:var(--cy)">⚖️ NOTE LEGALI E LICENZA D'USO</p>
+    <p style="font-size:0.85rem;color:var(--mu);line-height:1.5">
+      Il software <strong>Horizon Santa Tracker 2026</strong> è un'opera d'ingegno informatico protetta dalle leggi internazionali sul diritto d'autore e dalla licenza proprietaria Horizon Games Studio. È severamente vietata la riproduzione, decompilazione, modifica non autorizzata o ridistribuzione anche parziale del codice sorgente o degli asset grafici correlati. Tutti i marchi e i loghi appartengono a S.B. Horizon e S.Brotto Holding.
+    </p>
+    <p style="margin-top:8px;color:var(--gold);font-weight:600">Copyright © 2026 S.Brotto Holding e S.B. Horizon. Tutti i diritti riservati.</p>
+  </div>
+</div></div></section>
+
+<div id="gate"></div></main></div>
+<div id="modal"><div id="mbox"></div></div>
+
+
+<script>
+const $=s=>document.querySelector(s),$$=s=>[...document.querySelectorAll(s)];
+const ST={g(k){try{return localStorage.getItem(window.userGuest&&/^d\d+$/.test(k)?'guest-'+k:k)}catch(e){}},s(k,v){try{localStorage.setItem(window.userGuest&&/^d\d+$/.test(k)?'guest-'+k:k,v)}catch(e){}}};
+let FOLLOW=false,USERSET=false;
+
+/* ---------- LINGUA: rilevata dal sistema, non selezionabile ---------- */
+const DEFC={it:'IT',ro:'RO',en:'GB',de:'DE',es:'ES',ru:'RU',fr:'FR',hu:'HU',pl:'PL',pt:'PT',ja:'JP',zh:'CN',ko:'KR',ar:'SA',tr:'TR',nl:'NL',el:'GR',sv:'SE',uk:'UA',cs:'CZ',bg:'BG',he:'IL',hi:'IN',da:'DK',fi:'FI',no:'NO',nb:'NO',sk:'SK',hr:'HR',sr:'RS',id:'ID',vi:'VN',th:'TH'};
+const SYS=(navigator.languages&&navigator.languages[0])||navigator.language||'en';
+let lg=SYS.split('-')[0].toLowerCase();try{new Intl.DateTimeFormat(lg)}catch(e){lg='en'}
+const REG=(SYS.split('-').slice(1).find(p=>/^[A-Za-z]{2}$/.test(p))||DEFC[lg]||'').toUpperCase();
+const FLAG=REG.length==2?String.fromCodePoint(...[...REG].map(c=>127397+c.charCodeAt(0))):'🌐';
+window.lgx=lg;
+const K0=['tr','av','vi','bl','st','info','pos','nx','vc','gf','fo','sm','tz','ps','pd','cd','cl','pv','nt','pg','tdy'];
+const D=(l,a)=>{const o={};K0.forEach((k,i)=>o[k]=a[i]);I[l]=o};
+const I={};
+D('it',['Tracker','Avvento','Viaggio','Blog','Storie','Info','Posizione','Prossima tappa','Città','Regali','Segui la slitta','Simulazione','Il tuo fuso orario','Babbo Natale passa alle','già passato!','giorni a Natale','Chiudi','Precedente','Successiva','Pagina','Oggi è']);
+D('en',['Tracker','Advent','Journey','Blog','Stories','Info','Position','Next stop','Cities','Gifts','Follow sleigh','Simulation','Your time zone','Santa arrives at','already passed!','days to Christmas','Close','Previous','Next','Page','Today is']);
+D('ro',['Tracker','Advent','Călătorie','Blog','Povești','Info','Poziție','Următoarea oprire','Orașe','Cadouri','Urmărește sania','Simulare','Fusul tău orar','Moș Crăciun ajunge la','a trecut deja!','zile până la Crăciun','Închide','Anterior','Următoarea','Pagina','Astăzi este']);
+D('de',['Tracker','Advent','Reise','Blog','Geschichten','Info','Position','Nächster Halt','Städte','Geschenke','Schlitten folgen','Simulation','Deine Zeitzone','Der Weihnachtsmann kommt um','schon vorbei!','Tage bis Weihnachten','Schließen','Zurück','Weiter','Seite','Heute ist']);
+D('es',['Tracker','Adviento','Viaje','Blog','Historias','Info','Posición','Próxima parada','Ciudades','Regalos','Seguir el trineo','Simulación','Tu zona horaria','Papá Noel pasa a las','¡ya ha pasado!','días para Navidad','Cerrar','Anterior','Siguiente','Página','Hoy es']);
+D('fr',['Tracker','Avent','Voyage','Blog','Histoires','Infos','Position','Prochaine étape','Villes','Cadeaux','Suivre le traîneau','Simulation','Votre fuseau horaire','Le Père Noël passe à','déjà passé !','jours avant Noël','Fermer','Précédent','Suivant','Page','Nous sommes le']);
+D('pt',['Tracker','Advento','Viagem','Blog','Histórias','Info','Posição','Próxima parada','Cidades','Presentes','Seguir o trenó','Simulação','Seu fuso horário','O Papai Noel passa às','já passou!','dias para o Natal','Fechar','Anterior','Próxima','Página','Hoje é']);
+D('ru',['Трекер','Адвент','Путь','Блог','Истории','Инфо','Позиция','Следующая остановка','Города','Подарки','Следить за санями','Симуляция','Ваш часовой пояс','Санта прибывает в','уже прошёл!','дней до Рождества','Закрыть','Назад','Далее','Страница','Сегодня']);
+D('hu',['Tracker','Advent','Utazás','Blog','Történetek','Infó','Pozíció','Következő megálló','Városok','Ajándékok','Kövesd a szánt','Szimuláció','Az időzónád','A Mikulás ekkor érkezik:','már elhaladt!','nap karácsonyig','Bezár','Előző','Következő','Oldal','Ma van']);
+D('pl',['Tracker','Adwent','Podróż','Blog','Opowieści','Info','Pozycja','Następny przystanek','Miasta','Prezenty','Śledź sanie','Symulacja','Twoja strefa czasowa','Święty Mikołaj będzie o','już minął!','dni do Świąt','Zamknij','Wstecz','Dalej','Strona','Dziś jest']);
+
+Object.assign(I.it,{"trackerDetails": "Dettagli", "trackerSimulation": "Simulazione narrativa natalizia", "trackerDistance": "Distanza percorsa", "trackerProgress": "Avanzamento"});
+Object.assign(I.en,{"trackerDetails": "Details", "trackerSimulation": "Christmas story simulation", "trackerDistance": "Distance travelled", "trackerProgress": "Progress"});
+Object.assign(I.ro,{"trackerDetails": "Detalii", "trackerSimulation": "Simulare a poveștii de Crăciun", "trackerDistance": "Distanță parcursă", "trackerProgress": "Progres"});
+Object.assign(I.de,{"trackerDetails": "Details", "trackerSimulation": "Weihnachtssimulation", "trackerDistance": "Zurückgelegte Strecke", "trackerProgress": "Fortschritt"});
+Object.assign(I.es,{"trackerDetails": "Detalles", "trackerSimulation": "Simulación navideña", "trackerDistance": "Distancia recorrida", "trackerProgress": "Progreso"});
+Object.assign(I.fr,{"trackerDetails": "Détails", "trackerSimulation": "Simulation de Noël", "trackerDistance": "Distance parcourue", "trackerProgress": "Progression"});
+Object.assign(I.pt,{"trackerDetails": "Detalhes", "trackerSimulation": "Simulação de Natal", "trackerDistance": "Distância percorrida", "trackerProgress": "Progresso"});
+Object.assign(I.ru,{"trackerDetails": "Подробности", "trackerSimulation": "Рождественская симуляция", "trackerDistance": "Пройденное расстояние", "trackerProgress": "Прогресс"});
+Object.assign(I.hu,{"trackerDetails": "Részletek", "trackerSimulation": "Karácsonyi szimuláció", "trackerDistance": "Megtett távolság", "trackerProgress": "Előrehaladás"});
+Object.assign(I.pl,{"trackerDetails": "Szczegóły", "trackerSimulation": "Symulacja świąteczna", "trackerDistance": "Przebyta odległość", "trackerProgress": "Postęp"});
+
+/* Traduzione automatica di tutto il resto (testi lunghi, mappa, blog, libro, minigiochi):
+   sorgente italiano -> lingua di sistema, con cache locale. Se offline resta l'italiano. */
+const TCK='tc1_'+lg;let TC={};try{TC=JSON.parse(ST.g(TCK)||'{}')}catch(e){}
+const TQ=[],TP=new Set(),TF={};let TB=0,TM=0,TFC=0,TLF=0;
+function mt(s,src){src=src||'it';if(!s||lg===src)return s;const k=src+'|'+s,v=TC[k];if(v!==undefined)return v;
+ if(TFC>=3&&Date.now()-TLF<3e5)return null;
+ if(!TP.has(k)&&!(TF[k]>Date.now()-6e4)){TP.add(k);TQ.push([k,s,src]);pump()}return null}
+const L=s=>lg==='it'?s:(mt(s)||s);
+async function gt(s,src){const c=new AbortController(),h=setTimeout(()=>c.abort(),9000);
+ try{const r=await fetch('https://translate.googleapis.com/translate_a/single?client=gtx&sl='+src+'&tl='+encodeURIComponent(lg)+'&dt=t&q='+encodeURIComponent(s),{signal:c.signal});const j=await r.json();return j[0].map(x=>x[0]).join('')}finally{clearTimeout(h)}}
+function pump(){while(TB<4&&TQ.length){const[k,s,src]=TQ.shift();TB++;
+ gt(s,src).then(r=>{if(r){TC[k]=r;TFC=0}else TF[k]=Date.now()}).catch(()=>{TF[k]=Date.now();TFC++;TLF=Date.now()}).finally(()=>{TB--;TP.delete(k);if(!TM)TM=setTimeout(flushT,500);pump()})}}
+function flushT(){TM=0;try{ST.s(TCK,JSON.stringify(TC))}catch(e){}applyLang()}
+const tr=k=>{const d=I[lg];if(d&&d[k])return d[k];const e=I.en[k]||k;return d?e:(mt(e,'en')||e)};
+
+/* traduce i nodi di testo di un blocco statico (salta [data-nt], [data-i], select, input...) */
+function trDom(root){if(!root)return;
+ const w=document.createTreeWalker(root,NodeFilter.SHOW_TEXT,{acceptNode(n){const p=n.parentElement;return(!p||p.closest('[data-nt],[data-i],script,style,select,option,textarea,input'))?NodeFilter.FILTER_REJECT:NodeFilter.FILTER_ACCEPT}}),ns=[];
+ while(w.nextNode())ns.push(w.currentNode);
+ ns.forEach(n=>{if(n.nodeValue!==n._tv)n._o=n.nodeValue;const o=n._o,k=o.trim();if(!/\p{L}{2,}/u.test(k))return;
+  if(lg==='it'){if(n.nodeValue!==o)n.nodeValue=o;return}
+  const v=mt(k);if(v){n._tv=o.replace(k,()=>v);n.nodeValue=n._tv}})}
+function trAll(){$$('.view').forEach(trDom);trDom($('#gate'));if($('#modal').classList.contains('on'))trDom($('#mbox'))}
+
+function applyLang(){document.documentElement.lang=lg;const f=$('#flag');if(f){f.textContent=FLAG;f.title=SYS}
+ $$('[data-i]').forEach(e=>e.textContent=tr(e.dataset.i));
+ buildDoors();drawStaticMap();buildB();renderBook();feed();upd();trAll()}
+
+const CITIES=[
+["Kiritimati",1.87,-157.4,"Pacific/Kiritimati","Merry Christmas! 🎄"],
+["Auckland",-36.85,174.76,"Pacific/Auckland","Meri Kirihimete! 🥝"],
+["Sydney",-33.87,151.21,"Australia/Sydney","Merry Christmas, mate! 🦘"],
+["Tokyo",35.68,139.69,"Asia/Tokyo","メリークリスマス！🎍"],
+["Seoul",37.57,126.98,"Asia/Seoul","메리 크리스마스! ✨"],
+["Beijing",39.9,116.4,"Asia/Shanghai","圣诞快乐！🏮"],
+["Singapore",1.35,103.82,"Asia/Singapore","Merry Christmas! 🇸🇬"],
+["Bangkok",13.75,100.5,"Asia/Bangkok","สุขสันต์วันคริสต์มาส 🐘"],
+["Delhi",28.61,77.21,"Asia/Kolkata","क्रिसमस की शुभकामनाएँ! 🪔"],
+["Dubai",25.2,55.27,"Asia/Dubai","عيد ميلاد مجيد 🌙"],
+["Moskva",55.75,37.62,"Europe/Moscow","С Рождеством! ❄️"],
+["Nairobi",-1.29,36.82,"Africa/Nairobi","Krismasi njema! 🦒"],
+["Bethlehem",31.7,35.2,"Asia/Jerusalem","عيد ميلاد مجيد ⭐"],
+["Cairo",30.04,31.24,"Africa/Cairo","عيد ميلاد مجيد 🏺"],["Johannesburg",-26.2,28.05,"Africa/Johannesburg","Geseënde Kersfees! 🌍"],
+["București",44.43,26.1,"Europe/Bucharest","Crăciun fericit! 🎄"],["Budapest",47.5,19.04,"Europe/Budapest","Boldog karácsonyt! 🔔"],
+["Warszawa",52.23,21.01,"Europe/Warsaw","Wesołych Świąt! 🥟"],["Berlin",52.52,13.4,"Europe/Berlin","Frohe Weihnachten! 🎅"],
+["Roma",41.9,12.5,"Europe/Rome","Buon Natale! 🍝"],["Paris",48.86,2.35,"Europe/Paris","Joyeux Noël ! 🥐"],
+["Madrid",40.42,-3.7,"Europe/Madrid","¡Feliz Navidad! 🎶"],["Lagos",6.52,3.38,"Africa/Lagos","Merry Christmas! 🥁"],
+["Lisboa",38.72,-9.14,"Europe/Lisbon","Feliz Natal! 🐟"],["London",51.5,-0.12,"Europe/London","Merry Christmas! 🫖"],
+["Rio de Janeiro",-22.9,-43.17,"America/Sao_Paulo","Feliz Natal! 🌴"],["Buenos Aires",-34.6,-58.38,"America/Argentina/Buenos_Aires","¡Feliz Navidad! 🎆"],
+["New York",40.71,-74,"America/New_York","Merry Christmas! 🗽"],["Chicago",41.88,-87.63,"America/Chicago","Merry Christmas! 🌬️"],
+["Ciudad de México",19.43,-99.13,"America/Mexico_City","¡Feliz Navidad! 🪅"],["Los Angeles",34.05,-118.24,"America/Los_Angeles","Merry Christmas! 🌴"],
+["Anchorage",61.2,-149.9,"America/Anchorage","Merry Christmas! 🐻‍❄️"],["Honolulu",21.3,-157.86,"Pacific/Honolulu","Mele Kalikimaka! 🌺"],
+/* ---- una tappa per ogni paese del mondo + città extra nei paesi con più fusi orari ---- */
+["Waitangi (Chatham)",-43.95,-176.56,"Pacific/Chatham","Meri Kirihimete! 🥝"],
+["Apia",-13.83,-171.76,"Pacific/Apia","Manuia le Kerisimasi! 🌺"],
+["Nukuʻalofa",-21.14,-175.2,"Pacific/Tongatapu","Merry Christmas! 🎄"],
+["Wellington",-41.29,174.78,"Pacific/Auckland","Meri Kirihimete! 🥝"],
+["McMurdo (Antartide)",-77.85,166.67,"Antarctica/McMurdo","Merry Christmas! 🎄"],
+["Funafuti",-8.52,179.2,"Pacific/Funafuti","Merry Christmas! 🎄"],
+["Suva",-18.14,178.44,"Pacific/Fiji","Merry Christmas! 🎄"],
+["Tarawa",1.33,172.98,"Pacific/Tarawa","Merry Christmas! 🎄"],
+["Majuro",7.09,171.38,"Pacific/Majuro","Merry Christmas! 🎄"],
+["Yaren",-0.55,166.92,"Pacific/Nauru","Merry Christmas! 🎄"],
+["Port Vila",-17.73,168.32,"Pacific/Efate","Merry Christmas! 🎄"],
+["Honiara",-9.43,159.95,"Pacific/Guadalcanal","Merry Christmas! 🎄"],
+["Nouméa",-22.28,166.46,"Pacific/Noumea","Joyeux Noël ! 🎄"],
+["Palikir",6.92,158.16,"Pacific/Pohnpei","Merry Christmas! 🎄"],
+["Lord Howe Island",-31.55,159.08,"Australia/Lord_Howe","Merry Christmas! 🎄"],
+["Melbourne",-37.81,144.96,"Australia/Melbourne","Merry Christmas! 🎄"],
+["Brisbane",-27.47,153.03,"Australia/Brisbane","Merry Christmas! 🎄"],
+["Adelaide",-34.93,138.6,"Australia/Adelaide","Merry Christmas! 🎄"],
+["Darwin",-12.46,130.84,"Australia/Darwin","Merry Christmas! 🎄"],
+["Perth",-31.95,115.86,"Australia/Perth","Merry Christmas! 🎄"],
+["Port Moresby",-9.44,147.18,"Pacific/Port_Moresby","Merry Christmas! 🎄"],
+["Hagåtña (Guam)",13.48,144.75,"Pacific/Guam","Merry Christmas! 🎄"],
+["Ngerulmud (Palau)",7.5,134.62,"Pacific/Palau","Merry Christmas! 🎄"],
+["Papeete (Tahiti)",-17.54,-149.57,"Pacific/Tahiti","Joyeux Noël ! 🎄"],
+["Avarua (Isole Cook)",-21.21,-159.78,"Pacific/Rarotonga","Merry Christmas! 🎄"],
+["Taiohae (Marchesi)",-8.91,-140.1,"Pacific/Marquesas","Joyeux Noël ! 🎄"],
+["Adamstown (Pitcairn)",-25.07,-130.1,"Pacific/Pitcairn","Merry Christmas! 🎄"],
+["Hanga Roa (Rapa Nui)",-27.15,-109.43,"Pacific/Easter","¡Feliz Navidad! 🎄"],
+["Puerto Ayora (Galápagos)",-0.74,-90.31,"Pacific/Galapagos","¡Feliz Navidad! 🎄"],
+["Pago Pago",-14.28,-170.7,"Pacific/Pago_Pago","Manuia le Kerisimasi! 🌺"],
+["Alofi (Niue)",-19.06,-169.92,"Pacific/Niue","Merry Christmas! 🎄"],
+["Pyongyang",39.04,125.76,"Asia/Pyongyang","메리 크리스마스! ✨"],
+["Taipei",25.03,121.57,"Asia/Taipei","圣诞快乐！🏮"],
+["Hong Kong",22.32,114.17,"Asia/Hong_Kong","圣诞快乐！🏮"],
+["Shanghai",31.23,121.47,"Asia/Shanghai","圣诞快乐！🏮"],
+["Guangzhou",23.13,113.26,"Asia/Shanghai","圣诞快乐！🏮"],
+["Ürümqi",43.83,87.62,"Asia/Urumqi","圣诞快乐！🏮"],
+["Ulaanbaatar",47.92,106.92,"Asia/Ulaanbaatar","Merry Christmas! 🎄"],
+["Khovd",48.0,91.64,"Asia/Hovd","Merry Christmas! 🎄"],
+["Manila",14.6,120.98,"Asia/Manila","Maligayang Pasko! 🌟"],
+["Kuala Lumpur",3.14,101.69,"Asia/Kuala_Lumpur","Selamat Hari Krismas! 🎄"],
+["Bandar Seri Begawan",4.89,114.94,"Asia/Brunei","Selamat Hari Krismas! 🎄"],
+["Jakarta",-6.2,106.85,"Asia/Jakarta","Selamat Natal! 🎄"],
+["Makassar",-5.15,119.43,"Asia/Makassar","Selamat Natal! 🎄"],
+["Jayapura",-2.53,140.72,"Asia/Jayapura","Selamat Natal! 🎄"],
+["Dili",-8.56,125.57,"Asia/Dili","Feliz Natal! 🎄"],
+["Hanoi",21.03,105.85,"Asia/Ho_Chi_Minh","Giáng sinh vui vẻ! 🎄"],
+["Ho Chi Minh City",10.82,106.63,"Asia/Ho_Chi_Minh","Giáng sinh vui vẻ! 🎄"],
+["Phnom Penh",11.56,104.93,"Asia/Phnom_Penh","Merry Christmas! 🎄"],
+["Vientiane",17.97,102.63,"Asia/Vientiane","Merry Christmas! 🎄"],
+["Naypyidaw",19.76,96.08,"Asia/Yangon","Merry Christmas! 🎄"],
+["Yangon",16.87,96.2,"Asia/Yangon","Merry Christmas! 🎄"],
+["Dhaka",23.81,90.41,"Asia/Dhaka","শুভ বড়দিন! 🎄"],
+["Thimphu",27.47,89.64,"Asia/Thimphu","Merry Christmas! 🎄"],
+["Kathmandu",27.72,85.32,"Asia/Kathmandu","क्रिसमसको शुभकामना! 🏔️"],
+["Mumbai",19.08,72.88,"Asia/Kolkata","क्रिसमस की शुभकामनाएँ! 🪔"],
+["Kolkata",22.57,88.36,"Asia/Kolkata","क्रिसमस की शुभकामनाएँ! 🪔"],
+["Chennai",13.08,80.27,"Asia/Kolkata","क्रिसमस की शुभकामनाएँ! 🪔"],
+["Colombo",6.93,79.86,"Asia/Colombo","Merry Christmas! 🎄"],
+["Malé",4.18,73.51,"Indian/Maldives","Merry Christmas! 🎄"],
+["Islamabad",33.68,73.05,"Asia/Karachi","Merry Christmas! 🎄"],
+["Karachi",24.86,67.0,"Asia/Karachi","Merry Christmas! 🎄"],
+["Kabul",34.53,69.17,"Asia/Kabul","Merry Christmas! 🎄"],
+["Tashkent",41.3,69.24,"Asia/Tashkent","С Рождеством! ❄️"],
+["Dushanbe",38.56,68.77,"Asia/Dushanbe","С Рождеством! ❄️"],
+["Ashgabat",37.96,58.33,"Asia/Ashgabat","С Рождеством! ❄️"],
+["Bishkek",42.87,74.59,"Asia/Bishkek","С Рождеством! ❄️"],
+["Astana",51.17,71.43,"Asia/Almaty","С Рождеством! ❄️"],
+["Almaty",43.24,76.89,"Asia/Almaty","С Рождеством! ❄️"],
+["Anadyr",64.73,177.51,"Asia/Anadyr","С Рождеством! ❄️"],
+["Petropavlovsk-Kamčatskij",53.04,158.65,"Asia/Kamchatka","С Рождеством! ❄️"],
+["Magadan",59.56,150.8,"Asia/Magadan","С Рождеством! ❄️"],
+["Vladivostok",43.12,131.89,"Asia/Vladivostok","С Рождеством! ❄️"],
+["Yakutsk",62.03,129.73,"Asia/Yakutsk","С Рождеством! ❄️"],
+["Irkutsk",52.29,104.28,"Asia/Irkutsk","С Рождеством! ❄️"],
+["Krasnoyarsk",56.02,92.87,"Asia/Krasnoyarsk","С Рождеством! ❄️"],
+["Novosibirsk",55.03,82.92,"Asia/Novosibirsk","С Рождеством! ❄️"],
+["Omsk",54.99,73.37,"Asia/Omsk","С Рождеством! ❄️"],
+["Yekaterinburg",56.84,60.6,"Asia/Yekaterinburg","С Рождеством! ❄️"],
+["Samara",53.2,50.15,"Europe/Samara","С Рождеством! ❄️"],
+["Sankt-Peterburg",59.93,30.34,"Europe/Moscow","С Рождеством! ❄️"],
+["Kaliningrad",54.71,20.51,"Europe/Kaliningrad","С Рождеством! ❄️"],
+["Baku",40.41,49.87,"Asia/Baku","Merry Christmas! 🎄"],
+["Tbilisi",41.72,44.79,"Asia/Tbilisi","გილოცავთ შობას! 🎄"],
+["Yerevan",40.18,44.51,"Asia/Yerevan","Շնորհավոր Ծնունդ! 🎄"],
+["Tehran",35.69,51.39,"Asia/Tehran","Merry Christmas! 🎄"],
+["Baghdad",33.31,44.37,"Asia/Baghdad","عيد ميلاد مجيد 🌙"],
+["Damascus",33.51,36.29,"Asia/Damascus","عيد ميلاد مجيد 🌙"],
+["Beirut",33.89,35.5,"Asia/Beirut","عيد ميلاد مجيد 🌙"],
+["Amman",31.95,35.93,"Asia/Amman","عيد ميلاد مجيد 🌙"],
+["Tel Aviv",32.08,34.78,"Asia/Jerusalem","חג מולד שמח 🕯️"],
+["Kuwait City",29.38,47.99,"Asia/Kuwait","عيد ميلاد مجيد 🌙"],
+["Riyadh",24.71,46.68,"Asia/Riyadh","عيد ميلاد مجيد 🌙"],
+["Manama",26.23,50.59,"Asia/Bahrain","عيد ميلاد مجيد 🌙"],
+["Doha",25.29,51.53,"Asia/Qatar","عيد ميلاد مجيد 🌙"],
+["Muscat",23.59,58.41,"Asia/Muscat","عيد ميلاد مجيد 🌙"],
+["Abu Dhabi",24.45,54.38,"Asia/Dubai","عيد ميلاد مجيد 🌙"],
+["Sana'a",15.37,44.19,"Asia/Aden","عيد ميلاد مجيد 🌙"],
+["Nicosia",35.19,33.38,"Asia/Nicosia","Καλά Χριστούγεννα! 🎄"],
+["Ankara",39.93,32.86,"Europe/Istanbul","Mutlu Noeller! 🎄"],
+["Istanbul",41.01,28.98,"Europe/Istanbul","Mutlu Noeller! 🎄"],
+["Reykjavík",64.15,-21.94,"Atlantic/Reykjavik","Gleðileg jól! ❄️"],
+["Dublin",53.35,-6.26,"Europe/Dublin","Nollaig Shona! 🍀"],
+["Edinburgh",55.95,-3.19,"Europe/London","Merry Christmas! 🎄"],
+["Tórshavn",62.01,-6.77,"Atlantic/Faroe","Glædelig jul! 🎄"],
+["Oslo",59.91,10.75,"Europe/Oslo","God jul! 🎄"],
+["Stockholm",59.33,18.07,"Europe/Stockholm","God Jul! 🎄"],
+["Helsinki",60.17,24.94,"Europe/Helsinki","Hyvää joulua! 🎄"],
+["København",55.68,12.57,"Europe/Copenhagen","Glædelig jul! 🎄"],
+["Tallinn",59.44,24.75,"Europe/Tallinn","Rõõmsaid jõule! 🎄"],
+["Riga",56.95,24.11,"Europe/Riga","Priecīgus Ziemassvētkus! 🎄"],
+["Vilnius",54.69,25.28,"Europe/Vilnius","Linksmų Kalėdų! 🎄"],
+["Minsk",53.9,27.57,"Europe/Minsk","З Калядамі! ⭐"],
+["Kyiv",50.45,30.52,"Europe/Kiev","З Різдвом! ⭐"],
+["Chișinău",47.01,28.86,"Europe/Chisinau","Crăciun fericit! 🎄"],
+["Praha",50.08,14.44,"Europe/Prague","Veselé Vánoce! 🎄"],
+["Bratislava",48.15,17.11,"Europe/Bratislava","Veselé Vianoce! 🎄"],
+["Wien",48.21,16.37,"Europe/Vienna","Frohe Weihnachten! 🎅"],
+["Ljubljana",46.06,14.51,"Europe/Ljubljana","Vesel božič! 🎄"],
+["Zagreb",45.81,15.98,"Europe/Zagreb","Sretan Božić! 🎄"],
+["Sarajevo",43.86,18.41,"Europe/Sarajevo","Sretan Božić! 🎄"],
+["Beograd",44.79,20.45,"Europe/Belgrade","Срећан Божић! 🎄"],
+["Podgorica",42.44,19.26,"Europe/Podgorica","Срећан Божић! 🎄"],
+["Skopje",42.0,21.43,"Europe/Skopje","Среќен Божиќ! 🎄"],
+["Tirana",41.33,19.82,"Europe/Tirane","Gëzuar Krishtlindjet! 🎄"],
+["Pristina",42.66,21.17,"Europe/Belgrade","Gëzuar Krishtlindjet! 🎄"],
+["Sofia",42.7,23.32,"Europe/Sofia","Весела Коледа! 🎄"],
+["Athína",37.98,23.73,"Europe/Athens","Καλά Χριστούγεννα! 🎄"],
+["Valletta",35.9,14.51,"Europe/Malta","Il-Milied it-Tajjeb! 🎄"],
+["Bern",46.95,7.45,"Europe/Zurich","Frohe Weihnachten! 🎅"],
+["Vaduz",47.14,9.52,"Europe/Vaduz","Frohe Weihnachten! 🎅"],
+["Luxembourg",49.61,6.13,"Europe/Luxembourg","Joyeux Noël ! 🎄"],
+["Bruxelles",50.85,4.35,"Europe/Brussels","Vrolijk Kerstfeest! 🎄"],
+["Amsterdam",52.37,4.9,"Europe/Amsterdam","Vrolijk Kerstfeest! 🎄"],
+["Monaco",43.74,7.42,"Europe/Monaco","Joyeux Noël ! 🎄"],
+["Andorra la Vella",42.51,1.52,"Europe/Andorra","¡Feliz Navidad! 🎄"],
+["San Marino",43.94,12.45,"Europe/San_Marino","Buon Natale! 🎄"],
+["Città del Vaticano",41.9,12.45,"Europe/Vatican","Buon Natale! 🎄"],
+["Milano",45.46,9.19,"Europe/Rome","Buon Natale! 🎄"],
+["Napoli",40.85,14.27,"Europe/Rome","Buon Natale! 🎄"],
+["Palermo",38.12,13.36,"Europe/Rome","Buon Natale! 🎄"],
+["Barcelona",41.39,2.17,"Europe/Madrid","¡Feliz Navidad! 🎄"],
+["München",48.14,11.58,"Europe/Berlin","Frohe Weihnachten! 🎅"],
+["Ponta Delgada (Azzorre)",37.74,-25.67,"Atlantic/Azores","Feliz Natal! 🎄"],
+["Funchal (Madeira)",32.65,-16.91,"Atlantic/Madeira","Feliz Natal! 🎄"],
+["Las Palmas (Canarie)",28.12,-15.43,"Atlantic/Canary","¡Feliz Navidad! 🎄"],
+["Rabat",34.02,-6.84,"Africa/Casablanca","عيد ميلاد مجيد 🌙"],
+["Casablanca",33.57,-7.59,"Africa/Casablanca","عيد ميلاد مجيد 🌙"],
+["El Aaiún",27.15,-13.2,"Africa/El_Aaiun","عيد ميلاد مجيد 🌙"],
+["Algiers",36.75,3.06,"Africa/Algiers","عيد ميلاد مجيد 🌙"],
+["Tunis",36.81,10.18,"Africa/Tunis","عيد ميلاد مجيد 🌙"],
+["Tripoli",32.89,13.19,"Africa/Tripoli","عيد ميلاد مجيد 🌙"],
+["Alexandria",31.2,29.92,"Africa/Cairo","عيد ميلاد مجيد 🌙"],
+["Khartoum",15.5,32.56,"Africa/Khartoum","عيد ميلاد مجيد 🌙"],
+["Juba",4.85,31.58,"Africa/Juba","Merry Christmas! 🎄"],
+["Nouakchott",18.08,-15.98,"Africa/Nouakchott","عيد ميلاد مجيد 🌙"],
+["Dakar",14.72,-17.47,"Africa/Dakar","Joyeux Noël ! 🎄"],
+["Banjul",13.45,-16.58,"Africa/Banjul","Merry Christmas! 🎄"],
+["Bissau",11.86,-15.6,"Africa/Bissau","Feliz Natal! 🎄"],
+["Conakry",9.64,-13.58,"Africa/Conakry","Joyeux Noël ! 🎄"],
+["Freetown",8.48,-13.23,"Africa/Freetown","Merry Christmas! 🎄"],
+["Monrovia",6.3,-10.8,"Africa/Monrovia","Merry Christmas! 🎄"],
+["Yamoussoukro",6.83,-5.29,"Africa/Abidjan","Joyeux Noël ! 🎄"],
+["Abidjan",5.36,-4.01,"Africa/Abidjan","Joyeux Noël ! 🎄"],
+["Accra",5.6,-0.19,"Africa/Accra","Merry Christmas! 🎄"],
+["Lomé",6.13,1.22,"Africa/Lome","Joyeux Noël ! 🎄"],
+["Porto-Novo",6.5,2.63,"Africa/Porto-Novo","Joyeux Noël ! 🎄"],
+["Cotonou",6.37,2.39,"Africa/Porto-Novo","Joyeux Noël ! 🎄"],
+["Abuja",9.08,7.4,"Africa/Lagos","Merry Christmas! 🎄"],
+["Kano",12.0,8.52,"Africa/Lagos","Merry Christmas! 🎄"],
+["Niamey",13.51,2.11,"Africa/Niamey","Joyeux Noël ! 🎄"],
+["Ouagadougou",12.37,-1.52,"Africa/Ouagadougou","Joyeux Noël ! 🎄"],
+["Bamako",12.64,-8.0,"Africa/Bamako","Joyeux Noël ! 🎄"],
+["Praia",14.93,-23.51,"Atlantic/Cape_Verde","Feliz Natal! 🎄"],
+["N'Djamena",12.13,15.06,"Africa/Ndjamena","Joyeux Noël ! 🎄"],
+["Yaoundé",3.85,11.5,"Africa/Douala","Joyeux Noël ! 🎄"],
+["Douala",4.05,9.77,"Africa/Douala","Joyeux Noël ! 🎄"],
+["Libreville",0.42,9.47,"Africa/Libreville","Joyeux Noël ! 🎄"],
+["Malabo",3.75,8.78,"Africa/Malabo","¡Feliz Navidad! 🎄"],
+["São Tomé",0.34,6.73,"Africa/Sao_Tome","Feliz Natal! 🎄"],
+["Bangui",4.36,18.56,"Africa/Bangui","Joyeux Noël ! 🎄"],
+["Brazzaville",-4.27,15.28,"Africa/Brazzaville","Joyeux Noël ! 🎄"],
+["Kinshasa",-4.44,15.27,"Africa/Kinshasa","Joyeux Noël ! 🎄"],
+["Lubumbashi",-11.66,27.48,"Africa/Lubumbashi","Joyeux Noël ! 🎄"],
+["Luanda",-8.84,13.23,"Africa/Luanda","Feliz Natal! 🎄"],
+["Addis Ababa",9.03,38.74,"Africa/Addis_Ababa","መልካም ገና! 🎄"],
+["Asmara",15.34,38.93,"Africa/Asmara","Merry Christmas! 🎄"],
+["Djibouti",11.59,43.15,"Africa/Djibouti","Joyeux Noël ! 🎄"],
+["Mogadishu",2.05,45.32,"Africa/Mogadishu","Merry Christmas! 🎄"],
+["Kampala",0.35,32.58,"Africa/Kampala","Krismasi njema! 🦒"],
+["Kigali",-1.95,30.06,"Africa/Kigali","Joyeux Noël ! 🎄"],
+["Bujumbura",-3.38,29.36,"Africa/Bujumbura","Joyeux Noël ! 🎄"],
+["Dar es Salaam",-6.79,39.21,"Africa/Dar_es_Salaam","Krismasi njema! 🦒"],
+["Dodoma",-6.16,35.75,"Africa/Dar_es_Salaam","Krismasi njema! 🦒"],
+["Mombasa",-4.04,39.67,"Africa/Nairobi","Krismasi njema! 🦒"],
+["Lusaka",-15.39,28.32,"Africa/Lusaka","Merry Christmas! 🎄"],
+["Harare",-17.83,31.05,"Africa/Harare","Merry Christmas! 🎄"],
+["Lilongwe",-13.96,33.77,"Africa/Blantyre","Merry Christmas! 🎄"],
+["Maputo",-25.97,32.57,"Africa/Maputo","Feliz Natal! 🎄"],
+["Gaborone",-24.65,25.91,"Africa/Gaborone","Merry Christmas! 🎄"],
+["Windhoek",-22.56,17.08,"Africa/Windhoek","Merry Christmas! 🎄"],
+["Pretoria",-25.75,28.19,"Africa/Johannesburg","Geseënde Kersfees! 🌍"],
+["Cape Town",-33.92,18.42,"Africa/Johannesburg","Geseënde Kersfees! 🌍"],
+["Durban",-29.86,31.02,"Africa/Johannesburg","Ukhisimusi omuhle! 🎄"],
+["Maseru",-29.31,27.48,"Africa/Maseru","Merry Christmas! 🎄"],
+["Mbabane",-26.31,31.14,"Africa/Mbabane","Merry Christmas! 🎄"],
+["Antananarivo",-18.88,47.51,"Indian/Antananarivo","Joyeux Noël ! 🎄"],
+["Moroni",-11.7,43.26,"Indian/Comoro","Joyeux Noël ! 🎄"],
+["Port Louis",-20.16,57.5,"Indian/Mauritius","Joyeux Noël ! 🎄"],
+["Victoria (Seychelles)",-4.62,55.45,"Indian/Mahe","Joyeux Noël ! 🎄"],
+["St. John's (Terranova)",47.56,-52.71,"America/St_Johns","Merry Christmas! 🎄"],
+["Halifax",44.65,-63.57,"America/Halifax","Merry Christmas! 🎄"],
+["Montréal",45.5,-73.57,"America/Toronto","Joyeux Noël ! 🎄"],
+["Ottawa",45.42,-75.7,"America/Toronto","Merry Christmas! 🎄"],
+["Toronto",43.65,-79.38,"America/Toronto","Merry Christmas! 🎄"],
+["Winnipeg",49.9,-97.14,"America/Winnipeg","Merry Christmas! 🎄"],
+["Calgary",51.05,-114.07,"America/Edmonton","Merry Christmas! 🎄"],
+["Vancouver",49.28,-123.12,"America/Vancouver","Merry Christmas! 🎄"],
+["Nuuk",64.18,-51.72,"America/Godthab","Glædelig jul! 🎄"],
+["Washington D.C.",38.9,-77.04,"America/New_York","Merry Christmas! 🎄"],
+["Miami",25.76,-80.19,"America/New_York","¡Feliz Navidad! 🎄"],
+["Houston",29.76,-95.37,"America/Chicago","Merry Christmas! 🎄"],
+["Denver",39.74,-104.99,"America/Denver","Merry Christmas! 🎄"],
+["Phoenix",33.45,-112.07,"America/Phoenix","Merry Christmas! 🎄"],
+["Seattle",47.61,-122.33,"America/Los_Angeles","Merry Christmas! 🎄"],
+["Tijuana",32.51,-117.04,"America/Tijuana","¡Feliz Navidad! 🎄"],
+["Hamilton (Bermuda)",32.29,-64.78,"Atlantic/Bermuda","Merry Christmas! 🎄"],
+["Guatemala City",14.63,-90.51,"America/Guatemala","¡Feliz Navidad! 🎄"],
+["San Salvador",13.69,-89.19,"America/El_Salvador","¡Feliz Navidad! 🎄"],
+["Tegucigalpa",14.07,-87.19,"America/Tegucigalpa","¡Feliz Navidad! 🎄"],
+["Managua",12.13,-86.25,"America/Managua","¡Feliz Navidad! 🎄"],
+["San José",9.93,-84.08,"America/Costa_Rica","¡Feliz Navidad! 🎄"],
+["Panamá",8.98,-79.52,"America/Panama","¡Feliz Navidad! 🎄"],
+["Belmopan",17.25,-88.76,"America/Belize","Merry Christmas! 🎄"],
+["La Habana",23.13,-82.38,"America/Havana","¡Feliz Navidad! 🎄"],
+["Kingston",17.97,-76.79,"America/Jamaica","Merry Christmas! 🎄"],
+["Port-au-Prince",18.59,-72.31,"America/Port-au-Prince","Joyeux Noël ! 🎄"],
+["Santo Domingo",18.49,-69.93,"America/Santo_Domingo","¡Feliz Navidad! 🎄"],
+["Nassau",25.05,-77.36,"America/Nassau","Merry Christmas! 🎄"],
+["Bridgetown",13.1,-59.61,"America/Barbados","Merry Christmas! 🎄"],
+["Port of Spain",10.66,-61.51,"America/Port_of_Spain","Merry Christmas! 🎄"],
+["Castries",14.01,-60.99,"America/St_Lucia","Merry Christmas! 🎄"],
+["Kingstown",13.16,-61.22,"America/St_Vincent","Merry Christmas! 🎄"],
+["St. George's",12.06,-61.75,"America/Grenada","Merry Christmas! 🎄"],
+["Roseau",15.3,-61.39,"America/Dominica","Merry Christmas! 🎄"],
+["Basseterre",17.3,-62.72,"America/St_Kitts","Merry Christmas! 🎄"],
+["St. John's (Antigua)",17.12,-61.85,"America/Antigua","Merry Christmas! 🎄"],
+["Bogotá",4.71,-74.07,"America/Bogota","¡Feliz Navidad! 🎄"],
+["Quito",-0.18,-78.47,"America/Guayaquil","¡Feliz Navidad! 🎄"],
+["Lima",-12.05,-77.04,"America/Lima","¡Feliz Navidad! 🎄"],
+["La Paz",-16.5,-68.15,"America/La_Paz","¡Feliz Navidad! 🎄"],
+["Santiago",-33.45,-70.67,"America/Santiago","¡Feliz Navidad! 🎄"],
+["Asunción",-25.26,-57.58,"America/Asuncion","¡Feliz Navidad! 🎄"],
+["Montevideo",-34.9,-56.16,"America/Montevideo","¡Feliz Navidad! 🎄"],
+["Caracas",10.48,-66.9,"America/Caracas","¡Feliz Navidad! 🎄"],
+["Georgetown",6.8,-58.16,"America/Guyana","Merry Christmas! 🎄"],
+["Paramaribo",5.85,-55.2,"America/Paramaribo","Vrolijk Kerstfeest! 🎄"],
+["Cayenne",4.92,-52.31,"America/Cayenne","Joyeux Noël ! 🎄"],
+["Brasília",-15.79,-47.88,"America/Sao_Paulo","Feliz Natal! 🎄"],
+["São Paulo",-23.55,-46.63,"America/Sao_Paulo","Feliz Natal! 🎄"],
+["Salvador",-12.97,-38.5,"America/Bahia","Feliz Natal! 🎄"],
+["Fortaleza",-3.73,-38.53,"America/Fortaleza","Feliz Natal! 🎄"],
+["Manaus",-3.12,-60.02,"America/Manaus","Feliz Natal! 🎄"],
+["Rio Branco",-9.97,-67.81,"America/Rio_Branco","Feliz Natal! 🎄"],
+["Ushuaia",-54.8,-68.3,"America/Argentina/Ushuaia","¡Feliz Navidad! 🎄"],
+["Stanley (Falkland)",-51.7,-57.85,"Atlantic/Stanley","Merry Christmas! 🎄"]
+];
+
+const OFF_F={};
+function off(tz,ts){const p={},f=OFF_F[tz]||(OFF_F[tz]=new Intl.DateTimeFormat('en-US',{timeZone:tz,hourCycle:'h23',year:'numeric',month:'numeric',day:'numeric',hour:'numeric',minute:'numeric',second:'numeric'}));f.formatToParts(ts).forEach(x=>p[x.type]=+x.value);return Date.UTC(p.year,p.month-1,p.day,p.hour,p.minute,p.second)-Math.floor(ts/1000)*1000}
+function arr(tz,Y){const g=Date.UTC(Y,11,25);const a=g-off(tz,g);return g-off(tz,a)}
+const n0=new Date(),Y=n0.getUTCFullYear()+((n0.getUTCMonth()==11&&n0.getUTCDate()>=27)?1:0);
+/* Ordine di visita: ogni città riceve Babbo Natale a mezzanotte del proprio fuso. Le città dello stesso istante
+   (stesso fuso o fusi uguali) vengono visitate una dopo l'altra, sempre alla più vicina, scaglionate nei minuti successivi
+   alla mezzanotte, così la slitta non "salta" da un punto all'altro. Fusi non supportati dal dispositivo vengono saltati. */
+const MAIN=33; /* le prime 33 città dell'elenco sono le tappe principali: in ogni fuso vengono visitate per prime, a ridosso della mezzanotte */
+const C=(()=>{
+  const A=[];CITIES.forEach((c,o)=>{try{A.push({n:c[0],la:c[1],lo:c[2],tz:c[3],g:c[4],o,t:arr(c[3],Y)})}catch(e){}});
+  const GR=new Map();A.forEach(c=>{if(!GR.has(c.t))GR.set(c.t,[]);GR.get(c.t).push(c)});
+  const ks=[...GR.keys()].sort((a,b)=>a-b),out=[],R=Math.PI/180;let pl=89,po=-157;
+  const dd=(a,b,c,e)=>Math.asin(Math.sqrt(Math.sin((c-a)*R/2)**2+Math.cos(a*R)*Math.cos(c*R)*Math.sin((e-b)*R/2)**2));
+  ks.forEach((k,gi)=>{const g=GR.get(k),n=g.length,gap=gi<ks.length-1?ks[gi+1]-k:36e5,sp=n>1?Math.min(.8*gap,50*6e4):0,rest=g.slice();let i=0;
+    while(rest.length){const pri=rest.some(c=>c.o<MAIN);let bi=-1,bd=1e9;rest.forEach((c,j)=>{if(pri&&c.o>=MAIN)return;const x=dd(pl,po,c.la,c.lo);if(x<bd){bd=x;bi=j}});
+      const c=rest.splice(bi,1)[0];c.t=k+Math.round(sp*i/n);out.push(c);pl=c.la;po=c.lo;i++}});
+  return out})();
+const t0=C[0].t,t1=C[C.length-1].t,now=()=>Date.now()+(window.hzSrvOff||0);
+const fmt=ms=>{ms=Math.max(0,ms)/1000|0;const d=ms/86400|0,h=ms%86400/3600|0,m=ms%3600/60|0,s=ms%60;return(d?d+'d ':'')+[h,m,s].map(v=>String(v).padStart(2,'0')).join(':')};
+const rad=Math.PI/180,hv=(a,b)=>{const x=Math.sin((b.la-a.la)*rad/2)**2+Math.cos(a.la*rad)*Math.cos(b.la*rad)*Math.sin((b.lo-a.lo)*rad/2)**2;return 12742*Math.asin(Math.sqrt(x))};
+
+const PD=3*36e5,PT=[{n:'🧊 Pole',la:89,lo:-157,t:t0-PD},...C,{n:'🧊 Pole',la:89,lo:-157,t:t1+PD}],DEP=PT[0].t,PE=PT[PT.length-1].t;
+const cumulativeKm=[0];
+for(let i=1;i<PT.length;i++)cumulativeKm.push(cumulativeKm[i-1]+hv(PT[i-1],PT[i]));
+const trackerKmFormat=new Intl.NumberFormat(lg,{maximumFractionDigits:0});
+const trackerPctFormat=new Intl.NumberFormat(lg,{style:'percent',maximumFractionDigits:1});
+function segP(t){if(t<=DEP||t>=PE)return{i:-1};let i=0;while(i<PT.length-2&&t>=PT[i+1].t)i++;return{i,f:(t-PT[i].t)/(PT[i+1].t-PT[i].t)}}
+
+let lastV=-1;
+function toast(m){const e=$('#toast');e.textContent=m;e.classList.add('on');clearTimeout(toast.h);toast.h=setTimeout(()=>e.classList.remove('on'),4500)}
+function feed(){const t=now(),row=(c,ok)=>`<div class="fd ${ok?'ok':''}"><b>${c.n}</b><span>${new Date(c.t).toLocaleTimeString([],{timeZone:c.tz,hour:'2-digit',minute:'2-digit'})}</span>${ok?'<em>'+c.g+'</em>':''}</div>`;
+  const nx=C.filter(c=>c.t>t).slice(0,3).reverse(),vs=C.filter(c=>c.t<=t).reverse().slice(0,80);
+  $('#fl').innerHTML=nx.map(c=>row(c,false)).join('')+vs.map(c=>row(c,true)).join('')}
+function upd(){const t=now(),v=C.filter(k=>k.t<=t),nx=C.find(k=>k.t>t),s=segP(t);
+{const iso=new Date(now()).toISOString();$('#utc').textContent='UTC '+iso.slice(11,19)}
+$('#s1').textContent=s.i<0?'🧊 Pole':(s.f<.5?PT[s.i]:PT[s.i+1]).n;
+$('#s2').textContent=nx?nx.n+' '+fmt(nx.t-t):'✔';
+$('#s3').textContent=v.length+'/'+C.length;
+$('#s4').textContent=Math.round(Math.min(1,Math.max(0,(t-t0)/(t1-t0)))*2.1e9).toLocaleString(lg);
+$('#s5').textContent=s.i>=0?Math.round(hv(PT[s.i],PT[s.i+1])/((PT[s.i+1].t-PT[s.i].t)/36e5)).toLocaleString(lg):'0';
+const km=s.i<0?(t>=PE?cumulativeKm[cumulativeKm.length-1]:0):
+  cumulativeKm[s.i]+s.f*(cumulativeKm[s.i+1]-cumulativeKm[s.i]);
+$('#tracker-distance').textContent=trackerKmFormat.format(km)+' km';
+$('#tracker-progress').textContent=trackerPctFormat.format(Math.min(1,Math.max(0,(t-t0)/(t1-t0))));
+if(v.length!=lastV){if(lastV>=0&&v.length>lastV)toast('🛷 '+v[v.length-1].n+': '+v[v.length-1].g);lastV=v.length;feed()}
+const dd=Math.ceil((arr(Intl.DateTimeFormat().resolvedOptions().timeZone||'UTC',Y)-now())/864e5);$('#cdn').textContent=dd>0?dd+' '+tr('cd'):'🎄🎅🎁';
+const z=$('#tz').value;if(z){const zc=C.filter(k=>k.tz==z).sort((x,y)=>x.o-y.o)[0],a=zc?zc.t:arr(z,Y),c=zc;$('#tzg').textContent=c?c.g:'Merry Christmas! 🎄';$('#tzo').innerHTML=tr('ps')+' <b>'+new Date(a).toLocaleString(lg,{timeZone:z,dateStyle:'medium',timeStyle:'short'})+'</b> – '+(a<=t?'<b>'+tr('pd')+' 🎁</b>':'<b>'+fmt(a-t)+'</b>')}
+}
+
+const zs=Intl.supportedValuesOf?Intl.supportedValuesOf('timeZone'):CITIES.map(c=>c[3]),mz=Intl.DateTimeFormat().resolvedOptions().timeZone;
+$('#tz').innerHTML=[...new Set([mz,...zs])].map(z=>`<option value="${z}">${z.replace(/_/g,' ')}</option>`).join('');$('#tz').onchange=upd;
+window.hzTimeSync=()=>{lastV=-1;all();feed();upd()};
+$('#fo').onclick=e=>{FOLLOW=!FOLLOW;USERSET=true;e.currentTarget.classList.toggle('on',FOLLOW)};
+
+/* ---------- GLOBO 3D ORIGINALE INTEGRO ---------- */
+const LAND=[[[-168,66],[-156,71],[-125,70],[-95,68],[-82,69],[-62,58],[-56,52],[-66,45],[-70,42],[-76,35],[-81,31],[-80,26],[-83,29],[-90,30],[-97,26],[-97,21],[-94,18],[-88,21],[-87,16],[-83,15],[-83,10],[-79,9],[-85,9],[-92,14],[-105,20],[-112,29],[-117,32],[-121,35],[-124,41],[-124,48],[-130,54],[-140,60],[-150,60],[-158,57],[-165,60]],[[-73,78],[-60,82],[-30,83],[-20,75],[-22,70],[-40,65],[-50,62],[-55,68],[-68,76]],[[-78,8],[-72,12],[-62,10],[-52,5],[-50,0],[-35,-5],[-39,-15],[-41,-22],[-48,-26],[-58,-35],[-65,-41],[-68,-52],[-70,-55],[-74,-50],[-73,-40],[-71,-30],[-70,-18],[-76,-14],[-81,-5],[-80,0]],[[-9,37],[-9,43],[-2,43.5],[-1,46],[-4,48],[2,51],[5,53],[9,55],[8,58],[5,62],[14,68],[25,71],[40,68],[60,69],[70,73],[100,77],[140,72],[170,70],[180,68],[180,65],[165,60],[155,58],[143,59],[135,55],[140,48],[130,42],[127,39],[129,35],[122,37],[121,31],[122,28],[110,20],[108,16],[106,10],[100,13],[100,3],[104,1],[98,8],[98,16],[94,17],[90,22],[80,15],[77,8],[73,17],[67,24],[58,25],[56,27],[50,30],[48,29],[52,24],[56,26],[59,22],[52,16],[43,13],[39,21],[35,28],[34,31],[36,36],[28,36],[26,40],[23,36],[20,40],[19,42],[13,45],[16,41],[18,40],[16,38],[15,40],[12,42],[9,44],[3,43],[0,39],[-5,36]],[[-17,21],[-10,30],[-6,36],[10,37],[11,33],[20,31],[32,31],[38,18],[43,12],[51,12],[41,-3],[40,-15],[35,-24],[32,-29],[20,-35],[18,-32],[12,-17],[13,-8],[9,-1],[9,4],[4,6],[-8,4],[-13,8],[-17,14]],[[114,-22],[122,-18],[130,-12],[136,-12],[142,-11],[146,-19],[153,-26],[150,-37],[141,-38],[135,-34],[129,-32],[115,-34]],[[130,31],[135,33],[140,35],[142,39],[142,45],[140,42],[139,38],[132,35]],[[-5,50],[1,51],[0,54],[-2,57],[-5,58],[-6,55],[-3,54],[-5,52]],[[-180,-70],[-90,-72],[0,-69],[90,-67],[180,-70],[180,-90],[-180,-90]]];
+async function initGlobe(){const T3=window.AuraThree,{OrbitControls}=T3;
+const box=$('#gl'),R=new T3.WebGLRenderer({antialias:true,alpha:true});R.setPixelRatio(Math.min(devicePixelRatio,2));box.prepend(R.domElement);
+const sc=new T3.Scene(),cam=new T3.PerspectiveCamera(45,1,.05,200);cam.position.set(1.6,.9,2.6);
+const ctl=new OrbitControls(cam,R.domElement);ctl.enableDamping=true;ctl.minDistance=1.25;ctl.maxDistance=7;ctl.autoRotate=true;ctl.autoRotateSpeed=.35;ctl.addEventListener('start',()=>{if(FOLLOW){FOLLOW=false;USERSET=true;$('#fo').classList.remove('on')}});
+const V=(la,lo,r=1)=>new T3.Vector3(r*Math.cos(la*rad)*Math.cos(lo*rad),r*Math.sin(la*rad),-r*Math.cos(la*rad)*Math.sin(lo*rad));
+/* solo mobile: visuale più ampia e inquadratura iniziale sul Polo Nord fino alla partenza */
+const MQ=window.matchMedia('(max-width:800px)'),MZ=1.15,POLED=V(82,-157);let poleHold=MQ.matches,wasPre=true;
+if(MQ.matches)cam.position.copy(POLED).multiplyScalar(cam.position.length()*MZ);
+ctl.addEventListener('start',()=>{poleHold=false});
+const ftex=n=>{const c=document.createElement('canvas');c.width=1024;c.height=512;const x=c.getContext('2d'),P=(lo,la)=>[(lo+180)/360*1024,(90-la)/180*512],path=()=>{x.beginPath();LAND.forEach(p=>{p.forEach(([lo,la],i)=>{const[a,b]=P(lo,la);i?x.lineTo(a,b):x.moveTo(a,b)});x.closePath()})};x.fillStyle=n?'#02040d':'#1b4f93';x.fillRect(0,0,1024,512);path();x.fillStyle=n?'#0a1022':'#4f8f4b';x.fill();if(n){x.save();path();x.clip();x.fillStyle='#ffd27a';for(let i=0;i<900;i++)x.fillRect(Math.random()*1024,Math.random()*512,1.5,1.5);x.restore()}const t=new T3.CanvasTexture(c);t.colorSpace=T3.SRGBColorSpace;return t};
+const UN={d:{value:ftex(0)},n:{value:ftex(1)},sun:{value:new T3.Vector3(1,0,0)}};
+const ld=new T3.TextureLoader();ld.load('art/earth-geographic.jpg',t=>{if(UN.d.value.isCanvasTexture){t.colorSpace=T3.SRGBColorSpace;UN.d.value=t}},undefined,()=>{});const UR='https://cdn.jsdelivr.net/npm/three-globe/example/img/';
+[['earth-blue-marble.jpg','d'],['earth-night.jpg','n']].forEach(([f,k])=>ld.load(UR+f,t=>{t.colorSpace=T3.SRGBColorSpace;t.anisotropy=8;UN[k].value=t},undefined,()=>{}));
+sc.add(new T3.Mesh(new T3.SphereGeometry(1,128,96),new T3.ShaderMaterial({uniforms:UN,vertexShader:'varying vec2 vU;varying vec3 vN;void main(){vU=uv;vN=normalize(position);gl_Position=projectionMatrix*modelViewMatrix*vec4(position,1.);}',fragmentShader:`uniform sampler2D d,n;uniform vec3 sun;varying vec2 vU;varying vec3 vN;
+void main(){float k=dot(normalize(vN),sun);float m=smoothstep(-.12,.2,k);vec3 dc=texture2D(d,vU).rgb,nc=texture2D(n,vU).rgb*1.5+dc*.03;vec3 c=mix(nc,dc*(.5+.65*max(k,0.)),m);c+=vec3(.95,.4,.12)*exp(-pow(k*7.,2.))*.16;gl_FragColor=vec4(c,1.);
+#include <colorspace_fragment>
+}`})));
+sc.add(new T3.Mesh(new T3.SphereGeometry(1.13,64,48),new T3.ShaderMaterial({transparent:true,side:T3.BackSide,blending:T3.AdditiveBlending,depthWrite:false,vertexShader:'varying vec3 vN;void main(){vN=normalize(normalMatrix*normal);gl_Position=projectionMatrix*modelViewMatrix*vec4(position,1.);}',fragmentShader:'varying vec3 vN;void main(){float i=pow(.72-dot(vN,vec3(0.,0.,1.)),3.);gl_FragColor=vec4(.3,.65,1.,1.)*i;}'})));
+const sg=new T3.BufferGeometry(),sp=[];for(let i=0;i<1800;i++){const v=new T3.Vector3().randomDirection().multiplyScalar(60+Math.random()*30);sp.push(v.x,v.y,v.z)}sg.setAttribute('position',new T3.Float32BufferAttribute(sp,3));sc.add(new T3.Points(sg,new T3.PointsMaterial({size:.25,color:0xffffff})));
+sc.add(new T3.AmbientLight(0xffffff,.9));const dl=new T3.DirectionalLight(0xffffff,1.6);sc.add(dl);
+
+const cg=new T3.BufferGeometry();cg.setAttribute('position',new T3.Float32BufferAttribute(C.flatMap(c=>V(c.la,c.lo,1.004).toArray()),3));cg.setAttribute('color',new T3.Float32BufferAttribute(new Array(C.length*3).fill(1),3));
+const cp=new T3.Points(cg,new T3.PointsMaterial({size:.028,vertexColors:true,sizeAttenuation:true}));sc.add(cp);
+
+const N=500,tg=new T3.BufferGeometry();tg.setAttribute('position',new T3.BufferAttribute(new Float32Array((N+1)*3),3));const trail=new T3.Line(tg,new T3.LineBasicMaterial({color:0xffc857}));trail.frustumCulled=false;sc.add(trail);
+
+const M=(c,e,r)=>new T3.MeshStandardMaterial({color:c,emissive:e||0,roughness:r??.5,metalness:.1}),sled=new T3.Group(),ad=(g,m,x,y,z,p)=>{const o=new T3.Mesh(g,m);o.position.set(x,y,z);(p||sled).add(o);return o},ro=(o,x,y,z)=>{o.rotation.set(x||0,y||0,z||0);return o},RED=M(0xc1121f,0x240004),GOLD=M(0xffc857,0x553300,.3),WH=M(0xffffff,0x222222),BR=M(0x8b5a2b),SK=M(0xffd1b0),AN=M(0xe8d8b0),legs=[];
+{const s=new T3.Shape();s.moveTo(0,.1);s.lineTo(1,.1);s.quadraticCurveTo(1.3,.1,1.3,.48);s.quadraticCurveTo(1.3,.68,1.14,.62);s.lineTo(1.12,.46);s.lineTo(.95,.3);s.lineTo(.18,.3);s.lineTo(.14,.64);s.quadraticCurveTo(0,.78,-.06,.46);s.lineTo(0,.1);
+const g=new T3.ExtrudeGeometry(s,{depth:.42,bevelEnabled:true,bevelSize:.03,bevelThickness:.03,bevelSegments:2,curveSegments:12});g.rotateY(-Math.PI/2);g.translate(.21,0,-.6);ad(g,RED,0,0,0)}
+ad(new T3.BoxGeometry(.38,.05,.7),M(0x5a1a1a),0,.31,-.15);
+[-.22,.22].forEach(x=>{ad(new T3.TubeGeometry(new T3.CatmullRomCurve3([[x,.08,-.64],[x,0,-.45],[x,0,.55],[x,.04,.78],[x,.2,.88],[x,.32,.8]].map(a=>new T3.Vector3(...a))),24,.028,8),GOLD,0,0,0);[-.3,.3].forEach(z=>ad(new T3.BoxGeometry(.04,.12,.05),GOLD,x,.07,z))});
+ad(new T3.SphereGeometry(.2,14,12),M(0x7a4a21),0,.5,-.4).scale.y=1.2;ad(new T3.ConeGeometry(.05,.14,8),BR,0,.78,-.4);
+[[.14,.42,.1,0x2a9d8f],[-.14,.42,.14,0xe76f51],[0,.5,.14,0x3a86ff]].forEach(([x,y,z,c])=>{ad(new T3.BoxGeometry(.14,.14,.14),M(c),x,y,z);ad(new T3.BoxGeometry(.15,.02,.03),GOLD,x,y+.075,z);ad(new T3.BoxGeometry(.03,.02,.15),GOLD,x,y+.075,z)});
+ro(ad(new T3.CylinderGeometry(.1,.17,.38,14),RED,0,.55,-.08),0);ro(ad(new T3.TorusGeometry(.14,.03,6,16),WH,0,.37,-.08),Math.PI/2);ad(new T3.SphereGeometry(.085,12,10),SK,0,.83,-.06);ad(new T3.SphereGeometry(.085,12,8),WH,0,.77,-.01);ro(ad(new T3.ConeGeometry(.09,.22,12),RED,0,.97,-.07),-.3);ad(new T3.SphereGeometry(.032,8,8),WH,0,1.05,-.15);ad(new T3.TorusGeometry(.085,.025,6,14),WH,0,.9,-.06).rotation.x=Math.PI/2;
+[-1,1].forEach(s=>ro(ad(new T3.CylinderGeometry(.025,.025,.3,8),RED,s*.12,.58,.1),1.2));
+function deer(x,z,lead){const g=new T3.Group();g.position.set(x,0,z);ro(ad(new T3.CapsuleGeometry(.1,.3,4,10),BR,0,.34,0,g),Math.PI/2);ro(ad(new T3.CylinderGeometry(.05,.07,.26,8),BR,0,.5,.2,g),.7);ad(new T3.BoxGeometry(.1,.1,.18),BR,0,.62,.33,g);ad(new T3.SphereGeometry(.045,8,8),lead?M(0xff0000,0xff0000):M(0x3a2410),0,.6,.43,g);ad(new T3.SphereGeometry(.04,8,8),WH,0,.36,-.26,g);
+[-1,1].forEach(s=>{ro(ad(new T3.ConeGeometry(.025,.08,6),BR,s*.06,.69,.29,g),0,0,-s*.8);ro(ad(new T3.CylinderGeometry(.011,.011,.24,5),AN,s*.08,.78,.3,g),0,0,-s*.45);ro(ad(new T3.CylinderGeometry(.009,.009,.13,5),AN,s*.15,.86,.3,g),.3,0,-s);});
+[[-.06,-.18],[.06,-.18],[-.06,.18],[.06,.18]].forEach(([lx,lz],i)=>{const p=new T3.Group();p.position.set(lx,.3,lz);p.userData.ph=i<2?0:2.4;g.add(p);ad(new T3.CylinderGeometry(.02,.014,.3,6),BR,0,-.15,0,p);legs.push(p)});sled.add(g)}
+deer(-.13,1.35,0);deer(.13,1.35,0);deer(-.13,2.2,0);deer(.13,2.2,1);ro(ad(new T3.CylinderGeometry(.016,.016,1.4,6),GOLD,0,.26,1.5),Math.PI/2);ro(ad(new T3.CylinderGeometry(.006,.006,1.95,5),GOLD,0,.47,1.2),Math.PI/2);
+const gc=document.createElement('canvas');gc.width=gc.height=64;const gx=gc.getContext('2d'),gr=gx.createRadialGradient(32,32,0,32,32,32);gr.addColorStop(0,'#ffe9a8ff');gr.addColorStop(1,'#ffc85700');gx.fillStyle=gr;gx.fillRect(0,0,64,64);
+const gs=new T3.Sprite(new T3.SpriteMaterial({map:new T3.CanvasTexture(gc),blending:T3.AdditiveBlending,depthWrite:false}));gs.scale.setScalar(3.2);gs.position.set(0,.4,.5);sled.add(gs);sled.scale.setScalar(.07);sc.add(sled);
+
+function SP(t){const s=segP(t);if(s.i<0)return V(89,-157,1.03);const a=V(PT[s.i].la,PT[s.i].lo),b=V(PT[s.i+1].la,PT[s.i+1].lo),w=a.angleTo(b)||1e-6;return a.multiplyScalar(Math.sin((1-s.f)*w)).add(b.multiplyScalar(Math.sin(s.f*w))).divideScalar(Math.sin(w)).normalize().multiplyScalar(1.03+.07*Math.sin(Math.PI*s.f))}
+const fwS=new T3.Vector3(),ZERO=new T3.Vector3(),setF=v=>{FOLLOW=v;$('#fo').classList.toggle('on',v)};let autoDone=false,autoF=false,hasF=false,lastTr=-1e18,lastMs=performance.now();
+const co=new T3.Color();
+function frame(){const t=now();if(box.clientWidth&&$('#tr').classList.contains('on')){const w=box.clientWidth,h=box.clientHeight;if(R.domElement.width!=Math.round(w*R.getPixelRatio())||R.domElement.height!=Math.round(h*R.getPixelRatio())){R.setSize(w,h,false);cam.aspect=w/h;cam.updateProjectionMatrix()}
+const d=new Date(t),doy=(Date.UTC(d.getUTCFullYear(),d.getUTCMonth(),d.getUTCDate())-Date.UTC(d.getUTCFullYear(),0,0))/864e5,dec=-23.44*Math.cos(2*Math.PI*(doy+10)/365),slo=-((t%864e5)/36e5-12)*15,sv=V(dec,slo);UN.sun.value.copy(sv);dl.position.copy(sv).multiplyScalar(6);
+const col=cp.geometry.attributes.color;C.forEach((c,i)=>{c.t<=t?co.set(0xffc857):co.set(0x70d6ff);col.setXYZ(i,co.r,co.g,co.b)});col.needsUpdate=true;
+const nw=performance.now(),dt=Math.min(.1,(nw-lastMs)/1e3);lastMs=nw;
+if(t<DEP||t>=PE){if(autoF){setF(false);autoF=false}if(t<DEP){autoDone=false;if(MQ.matches){USERSET=false;if(!wasPre)poleHold=true}}}else if(!autoDone&&!USERSET){autoDone=true;autoF=true;setF(true);toast('🛷 🎅 ✨ Horizon Tracker Running!')}
+wasPre=t<DEP;
+const tp=trail.geometry.attributes.position,te=Math.min(t,PE);let nn=0;
+if(t>DEP){if(Math.abs(t-lastTr)>15e3){for(let i=0;i<=N;i++){const q=SP(DEP+(te-DEP)*i/N);tp.setXYZ(i,q.x,q.y,q.z)}tp.needsUpdate=true;lastTr=t}nn=N+1}else lastTr=-1e18;
+trail.geometry.setDrawRange(0,nn);
+const p=SP(t),pn=p.clone().normalize(),f=SP(Math.max(t,DEP)+24e4).sub(p);f.addScaledVector(pn,-f.dot(pn));
+if(f.lengthSq()>1e-12){f.normalize();if(hasF)fwS.lerp(f,1-Math.exp(-dt*5));else fwS.copy(f);hasF=true}
+fwS.addScaledVector(pn,-fwS.dot(pn)).normalize();
+sled.position.copy(p);sled.up.copy(pn);sled.lookAt(p.clone().add(fwS));
+const tm=Date.now();legs.forEach(l=>l.rotation.x=Math.sin(tm/110+l.userData.ph)*.7);
+const kc=1-Math.exp(-dt*3);
+if(FOLLOW){ctl.autoRotate=false;ctl.minDistance=.05;const want=p.clone().addScaledVector(pn,.3).addScaledVector(fwS,-.55),cl=cam.position.length(),wl=want.length(),cd=cam.position.clone().divideScalar(cl),wd=want.divideScalar(wl),qs=new T3.Quaternion().slerp(new T3.Quaternion().setFromUnitVectors(cd,wd),kc);
+cam.position.copy(cd.applyQuaternion(qs).multiplyScalar(cl+(wl-cl)*kc));ctl.target.lerp(p.clone().addScaledVector(fwS,.35),kc)}
+else{ctl.autoRotate=true;ctl.target.lerp(ZERO,kc);const far=ctl.target.length()>.05;ctl.minDistance=far?.05:1.25;if(far||cam.position.length()<1.6){const l=cam.position.length();cam.position.setLength(l+(Math.max(MQ.matches?3*MZ:3,l)-l)*kc)}
+if(poleHold&&t<DEP&&MQ.matches){const l=cam.position.length(),cd=cam.position.clone().divideScalar(l),qs=new T3.Quaternion().slerp(new T3.Quaternion().setFromUnitVectors(cd,POLED),kc);cam.position.copy(cd.applyQuaternion(qs).multiplyScalar(l))}}
+ctl.update();R.render(sc,cam)}requestAnimationFrame(frame)}
+frame()}
+initGlobe().then(()=>{window.originalGlobeReady=true}).catch(e=>{console.warn('Globo originale non disponibile',e)});
+
+/* ---------- GESTIONE ACCESSO OBBLIGATORIO (email + password) ---------- */
+function advDay(){const d=new Date(now());return d.getMonth()==11?d.getDate():0}
+
+function buildDoors(){const a=advDay();$('#avn').textContent=a?(a>24?24:a)+' / 24':'1.12 →';$('#doors').innerHTML='';
+for(let d=1;d<=24;d++){const e=document.createElement('div');e.className='door'+(d>a?' lock':'')+(ST.g('d'+d)?' open':'')+(d==6?' sn':'');e.setAttribute('role','button');e.tabIndex=0;e.setAttribute('aria-label','Giorno '+d);e.innerHTML=`<div><b>${d}</b><span class=door-state>${d>a?'<svg viewBox="0 0 24 24"><rect x="5" y="11" width="14" height="10" rx="2"/><path d="M8 11V7a4 4 0 0 1 8 0v4"/></svg>':ST.g('d'+d)?'✓':'<svg viewBox="0 0 24 24"><rect x="3" y="9" width="18" height="12" rx="2"/><path d="M12 9v12M3 13h18M12 9c-9 0-5-9 0 0 5-9 9 0 0 0"/></svg>'}</span></div>`;e.onkeydown=x=>{if(x.key==='Enter'||x.key===' '){x.preventDefault();e.click()}};e.onclick=()=>{if(d>a){e.classList.add('shake');setTimeout(()=>e.classList.remove('shake'),400);return}
+if(!window.userId){
+  showGate(false,()=>openDoor(d));
+} else {
+  openDoor(d);
+}
+};$('#doors').append(e)}}
+
+const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+let gateCb=null,TOK=0,curDoor=0,fin=false;
+const GMSG={};
+window.onAuthed=()=>{
+  $('#gate').classList.remove('on');
+  $('#user-display').textContent=window.userNick;$('#sc-nat').textContent=window.userNation;$('#sc-user').textContent=window.userScore+' pt';
+  $('#auth-box').innerHTML=`<span style="color:var(--cy);font-size:.85rem">👤 ${esc(L('Utente'))}: <b data-nt>${esc(window.userNick)}</b></span>`;
+  buildDoors();const c=gateCb;gateCb=null;if(c){try{c()}catch(e){console.warn(e)}}
+};
+
+/* punti reali: incremento atomico su /users/{uid}, una sola volta per porta */
+function addPoints(pts,day){
+  if(!window.userId)return;
+  if(window.userGuest){window.userScore=(window.userScore||0)+pts;(window.userDone=window.userDone||{})[day]=pts;ST.s('guest-profile',JSON.stringify({score:window.userScore,done:window.userDone}));$('#sc-user').textContent=window.userScore+' pt';return}
+}
+
+function openDoor(d){
+  if(!window.userId){showGate(false,()=>openDoor(d));return}
+  curDoor=d;fin=false;const tk=++TOK,cb=p=>{if(tk===TOK)finishGame(p)};window.done=cb;
+  const b=$('#mbox');
+  b.innerHTML=`<h2>🎁 ${esc(L('Minigioco Giorno'))} ${d}</h2><div id="gm"></div><p id="gr" data-nt style="margin:12px 0;font-weight:700;color:var(--gold)"></p><button class="btn" onclick="TOK++;$('#modal').classList.remove('on');buildDoors()">✕ ${esc(tr('cl'))}</button>`;
+  $('#modal').classList.add('on');
+  const gBox = $('#gm');
+  
+  (window.GAMES[d]||window.GAMES[1])(gBox,cb);
+  trDom(b);
+}
+
+function finishGame(pts){
+  const r=$('#gr');if(fin||!r)return;fin=true;
+  const first=!(window.userDone&&window.userDone[curDoor]);
+  r.textContent=first?'🏆 '+L('Punteggio ottenuto:')+' +'+pts+' '+L('punti')+'!':'✅ '+L('Porta già completata: nessun punto extra.');
+  ST.s('d'+curDoor,1);if(first)addPoints(pts,curDoor);
+}
+
+/* MINIGIOCHI CON PUNTEGGIO DINAMICO */
+/* ===== 24 MINIGIOCHI ARCADE (tutti diversi, punteggio = bravura) ===== */
+(()=>{
+const cl=(v,a,b)=>Math.max(a,Math.min(b,v)),R=(a,b)=>a+Math.random()*(b-a),Q=(a,b)=>R(a,b)|0;
+function ARC(box,done,o){
+const W=300,H=o.H||340;
+box.innerHTML=`<p class="mut" style="margin-bottom:6px"><b style="color:var(--gold)">${o.t}</b><br>${o.h}</p><canvas width="${W}" height="${H+24}" style="width:100%;max-width:340px;border-radius:12px;background:#05112e;touch-action:none;display:block;margin:auto"></canvas><button class="btn" style="margin-top:8px;font-size:1.1rem">▶ VIA!</button>`;
+const c=box.querySelector('canvas'),x=c.getContext('2d'),bt=box.querySelector('button'),p={x:150,y:150,d:0,m:0},k={},g={W,H,x,p,k,s:0,el:0,t:o.T||0,X:150};
+let G,run=0,last=0,fin=0;
+g.e=(s,X,Y,z)=>{x.font=z+'px serif';x.textAlign='center';x.textBaseline='middle';x.fillText(s,X,Y)};
+g.tx=(s,X,Y,z,f)=>{x.fillStyle=f||'#fff';x.font='bold '+z+'px sans-serif';x.textAlign='center';x.textBaseline='middle';x.fillText(s,X,Y)};
+g.rr=(X,Y,w,h,f)=>{x.fillStyle=f;x.beginPath();x.roundRect?x.roundRect(X,Y,w,h,6):x.rect(X,Y,w,h);x.fill()};
+g.end=r=>{if(!fin)fin={r}};
+const kd=e=>{if(!run)return;if(e.key.indexOf('Arrow')==0||e.key==' ')e.preventDefault();k[e.key]=1;G.kd&&G.kd(e.key)},ku=e=>{k[e.key]=0},rm=()=>{removeEventListener('keydown',kd);removeEventListener('keyup',ku)};
+const pt=e=>{const r=c.getBoundingClientRect();p.x=(e.clientX-r.left)/r.width*W;p.y=(e.clientY-r.top)/r.height*(H+24)-24;p.m=1};
+c.onpointerdown=e=>{e.preventDefault();pt(e);p.d=1;run&&G.pd&&G.pd()};
+c.onpointermove=pt;
+c.onpointerup=c.onpointercancel=c.onpointerleave=()=>{if(p.d){p.d=0;run&&G.pu&&G.pu()}};
+const L=n=>{if(!run)return;
+if(!c.isConnected||!document.querySelector('#modal.on')){run=0;rm();return}
+const d=Math.min(.05,(n-last)/1e3);last=n;g.el+=d;
+if(o.T){g.t-=d;if(g.t<=0){g.t=0;g.end()}}
+if(k.ArrowLeft)g.X-=300*d;else if(k.ArrowRight)g.X+=300*d;else if(p.m)g.X=p.x;g.X=cl(g.X,14,286);
+x.clearRect(0,0,W,H+24);x.save();x.translate(0,24);G.u(d);G.d&&G.d();x.restore();
+x.fillStyle='#0a1634';x.fillRect(0,0,W,24);x.fillStyle='#ffc857';x.font='bold 14px sans-serif';x.textBaseline='middle';x.textAlign='left';
+x.fillText(g.m!==undefined?g.m:'⭐ '+(g.s|0),8,12);if(o.T){x.textAlign='right';x.fillText('⏱ '+Math.ceil(g.t),W-8,12)}
+if(fin){run=0;rm();let r=fin.r;if(r===undefined)r=G.r?G.r():g.s/o.tg;const pts=Math.max(1,Math.round(cl(r,0,1)*(o.M||60)));
+x.fillStyle='rgba(0,0,0,.6)';x.fillRect(0,H/2-4,W,64);g.tx('FINE!  +'+pts+' pt',W/2,H/2+28,30,'#ffc857');setTimeout(()=>done(pts),700);return}
+requestAnimationFrame(L)};
+g.tx('Pronto?',W/2,(H+24)/2,28);
+bt.onclick=()=>{bt.style.display='none';G=o.init(g,x);run=1;last=performance.now();addEventListener('keydown',kd);addEventListener('keyup',ku);requestAnimationFrame(L)};
+}
+const GM={
+1:{t:'⭐ Pesca-stelle',h:'Muovi la slitta: prendi ⭐ (+1), evita 🪨 (−3). 25s',T:25,tg:32,init(g,x){let a=0,I=[];return{u(d){a-=d;if(a<0){a=Math.max(.22,.5-g.el*.012);I.push({x:R(20,280),y:-10,b:Math.random()<.3,v:R(120,170)+g.el*5})}
+I.forEach(o=>{o.y+=o.v*d;if(!o.z&&o.y>288&&o.y<326&&Math.abs(o.x-g.X)<30){o.z=1;g.s=Math.max(0,g.s+(o.b?-3:1))}});I=I.filter(o=>!o.z&&o.y<360)},
+d(){I.forEach(o=>g.e(o.b?'🪨':'⭐',o.x,o.y,26));g.e('🛷',g.X,312,38)}}}},
+2:{t:'🃏 Memory natalizio',h:'Trova le 6 coppie: poco tempo ed errori = più punti. 70s',H:260,T:70,init(g,x){const E=['🎅','🦌','⭐','🎁','🔔','🍬'],C=[...E,...E].sort(()=>Math.random()-.5).map((e,i)=>({e,i,u:0}));let a=0,w=0,m=0,ok=0,b=[];g.m='Errori 0';
+return{r:()=>ok/6*.2,pd(){if(w>0)return;const c=C[(g.p.y/84|0)*4+(g.p.x/75|0)];if(!c||c.u)return;c.u=1;if(!a)a=c;else if(a.e==c.e){a=0;if(++ok==6)g.end(cl(1.05-g.el/50-m*.04,.15,1))}else{m++;g.m='Errori '+m;w=.7;b=[a,c];a=0}},
+u(d){if(w>0&&(w-=d)<=0)b.forEach(c=>c.u=0)},d(){C.forEach(c=>{const X=c.i%4*75+37,Y=(c.i/4|0)*84+42;g.rr(X-33,Y-38,66,76,c.u?'#1e6b4a':'#24327a');g.e(c.u?c.e:'❄️',X,Y,34)})}}}},
+3:{t:'⛄ Salta il pupazzo!',h:'Tocca (o spazio) per saltare ⛄🌲. La velocità cresce, vai il più lontano possibile!',H:220,tg:30,init(g,x){let y=0,v=0,O=[],n=1,sp=180;const J=()=>{if(y==0)v=-540};
+return{pd:J,kd:k=>(k==' '||k=='ArrowUp')&&J(),u(d){sp+=d*3;v+=1600*d;y+=v*d;if(y>=0)y=v=0;n-=d;if(n<0){n=R(.95,1.7);const t=Math.random()<.5;O.push({x:330,t});if(Math.random()<.25)O.push({x:385,t:!t})}
+O.forEach(o=>{o.x-=sp*d;if(Math.abs(o.x-60)<22&&y>-26)g.end();if(!o.z&&o.x<40){o.z=1;g.s++}});O=O.filter(o=>o.x>-30)},
+d(){x.fillStyle='#cfe8ff';x.fillRect(0,182,300,40);g.e('🎅',60,160+y,36);O.forEach(o=>g.e(o.t?'⛄':'🌲',o.x,160,38))}}}},
+4:{t:'🎁 Lancia il pacco!',h:'Trascina all\'indietro e rilascia: il pacco deve cadere nel camino (centro = 3 pt). 6 lanci',tg:14,init(g,x){let n=6,b=0,a=0,T=0,ch={x:230,y:296};const V=q=>({x:(60-q.x)*3.4,y:(110-q.y)*3.4}),A=()=>({x:cl(g.p.x,0,150),y:cl(g.p.y,40,200)});
+return{pd(){if(!b)a=1},pu(){if(a&&!b){const v=V(A());if(Math.hypot(v.x,v.y)>60){n--;b={x:60,y:110,vx:v.x,vy:v.y}}a=0}},
+u(d){T+=d;ch.x=210+60*Math.sin(T*.9*(1+g.s*.04));g.m='Lanci '+n+'   ⭐ '+g.s;
+if(b){b.vy+=520*d;b.x+=b.vx*d;b.y+=b.vy*d;if(b.vy>0&&b.y>=ch.y-4){const o=Math.abs(b.x-ch.x);if(o<17)g.s+=o<7?3:2;b=0;if(!n)g.end()}else if(b.y>340||b.x>310||b.x<-10){b=0;if(!n)g.end()}}},
+d(){x.fillStyle='#e8f1ff';x.fillRect(0,330,300,10);g.rr(ch.x-20,ch.y,40,34,'#8b3a2b');g.rr(ch.x-14,ch.y-3,28,6,'#111');g.e('🛷',60,110,34);
+if(a){const P=A(),v=V(P);g.e('🎁',P.x,P.y,22);let X=60,Y=110,vx=v.x,vy=v.y;x.fillStyle='#ffc857';for(let i=0;i<14;i++){vy+=31;X+=vx*.06;Y+=vy*.06;x.fillRect(X,Y,3,3)}}if(b)g.e('🎁',b.x,b.y,22)}}}},
+5:{t:'🛷 Consegna regali',h:'Tocca per sganciare: il pacco conserva la velocità della slitta, anticipa! Centra i camini. 30s',T:30,tg:12,init(g,x){let cd=0,sx=-20,B=[],Hs=[45,115,185,255].map(x=>({x:x+R(-8,8),h:R(36,66)}));const sp=()=>140+60*Math.sin(g.el*1.3);
+const dr=()=>{if(cd<=0&&B.length<2){cd=.9;B.push({x:sx,y:60,vx:sp(),vy:0})}};
+return{pd:dr,kd:k=>k==' '&&dr(),
+u(d){cd-=d;sx+=sp()*d;if(sx>320)sx=-20;B.forEach(o=>{o.vy+=420*d;o.x+=o.vx*d;o.y+=o.vy*d;Hs.forEach(h=>{const t=300-h.h-6;if(!o.z&&o.y>t&&Math.abs(o.x-h.x)<27){o.z=1;if(Math.abs(o.x-h.x)<12)g.s++;else g.s=Math.max(0,g.s-.5)}});if(!o.z&&o.y>=324){o.z=1;g.s=Math.max(0,g.s-.5)}});B=B.filter(o=>!o.z&&o.y<330)},
+d(){x.fillStyle='#e8f1ff';x.fillRect(0,300,300,40);Hs.forEach(h=>{g.rr(h.x-26,300-h.h,52,h.h,'#7a3b2e');g.rr(h.x-10,300-h.h-8,20,10,'#333')});g.e('🛷',sx,56,34);B.forEach(o=>g.e('🎁',o.x,o.y,20))}}}},
+6:{t:'📦 Impacchetta i regali',h:'Il primo pacco sul nastro vuole la carta del colore del bollino: tocca il tasto giusto, a raffica! 30s',H:300,T:30,tg:34,init(g,x){const C=['#e63946','#2ecc71','#ffc857'];let I=[],n=0,cb=0;
+const miss=()=>{cb=0;g.s=Math.max(0,g.s-1)};
+return{pd(){if(g.p.y<220||!I.length)return;if(I[0].c==(g.p.x/100|0)){I.shift();cb++;g.s+=1+Math.min(2,cb/6|0)}else miss()},
+u(d){const sp=70+g.el*3;n-=d;if(n<0){n=R(.7,1.1)*70/sp+.15;I.push({x:-20,c:Q(0,3)})}I.forEach(o=>o.x+=sp*d);if(I.length&&I[0].x>300){I.shift();miss()}g.m='Combo '+cb+'   ⭐ '+g.s},
+d(){g.rr(0,135,300,10,'#444');I.forEach((o,i)=>{g.e('📦',o.x,110,36);x.fillStyle=C[o.c];x.beginPath();x.arc(o.x,76,i?7:11,0,7);x.fill()});C.forEach((c,i)=>{g.rr(i*100+4,228,92,64,c);g.e('🎀',i*100+50,260,30)})}}}},
+7:{t:'🦌 Rudolph in volo',h:'Tocca (o spazio) per volare: passa tra i camini senza toccarli',tg:14,init(g,x){let y=150,v=0,P=[],n=0;const F=()=>{v=-230};
+return{pd:F,kd:k=>(k==' '||k=='ArrowUp')&&F(),u(d){v+=640*d;y+=v*d;n-=d;if(n<0){n=1.45;P.push({x:330,g:R(100,240)})}const sp=105+g.el*2.5;
+P.forEach(o=>{o.x-=sp*d;if(!o.z&&o.x<40){o.z=1;g.s++}if(Math.abs(o.x-60)<26&&(y<o.g-48||y>o.g+48))g.end()});P=P.filter(o=>o.x>-30);if(y<8||y>g.H-8)g.end()},
+d(){P.forEach(o=>{g.rr(o.x-22,-10,44,o.g-38,'#8b3a2b');g.rr(o.x-22,o.g+48,44,g.H,'#8b3a2b')});g.e('🦌',60,y,32)}}}},
+8:{t:'🧝 Elfi nei camini',h:'Tocca gli elfi 🧝 (+1) che spuntano, NON il Grinch 👹 (−3). 25s',H:300,T:25,tg:24,init(g,x){let A=[],n=0;const Hs=[...Array(9)].map((_,i)=>({x:i%3*100+50,y:(i/3|0)*95+55}));
+return{pd(){A.forEach(o=>{const h=Hs[o.i];if(!o.z&&Math.hypot(g.p.x-h.x,g.p.y-h.y)<42){o.z=1;g.s=Math.max(0,g.s+(o.b?-3:1))}})},
+u(d){n-=d;if(n<0){n=Math.max(.3,.8-g.el*.02);const i=Q(0,9);if(!A.some(o=>o.i==i))A.push({i,b:Math.random()<.25,t:Math.max(.55,1.1-g.el*.02)})}A.forEach(o=>o.t-=d);A=A.filter(o=>o.t>0&&!o.z)},
+d(){Hs.forEach(h=>{x.fillStyle='#0b1a3a';x.beginPath();x.ellipse(h.x,h.y+22,38,13,0,0,7);x.fill()});A.forEach(o=>g.e(o.b?'👹':'🧝',Hs[o.i].x,Hs[o.i].y,48))}}}},
+9:{t:'🏗️ Torre di regali',h:'Tocca per posare il pacco: ciò che sporge viene tagliato. Più alta = più punti!',tg:18,init(g,x){let L=[{x:100,w:100}],c={x:0,w:100,d:1},sp=110;
+const P=()=>{const b=L[L.length-1],dx=Math.abs(c.x-b.x),w=b.w-dx;if(w<=2)return g.end();L.push(dx<5?{x:b.x,w:b.w}:{x:Math.max(c.x,b.x),w});g.s++;c={x:c.x,w:L[L.length-1].w,d:c.d};sp+=4};
+return{pd:P,kd:k=>k==' '&&P(),u(d){c.x+=c.d*sp*d;if(c.x<0){c.x=0;c.d=1}if(c.x+c.w>300){c.x=300-c.w;c.d=-1}},
+d(){const n=L.length,o=Math.max(0,n-9)*24;L.forEach((b,i)=>g.rr(b.x,316-i*24+o,b.w,22,'hsl('+i*37+',70%,55%)'));g.rr(c.x,316-n*24+o,c.w,22,'#fff')}}}},
+10:{t:'🎯 Tiro alle palle di neve',h:'Tocca i bersagli ⛄: più sono piccoli e veloci, più valgono. Non colpire Babbo 🎅! 20 palle',T:45,tg:28,init(g,x){let n=20,T=[],a=0,ef=[],e=0;const lanes=[[90,80,40,1],[160,130,32,2],[230,190,26,3]];g.m='Palle 20';
+return{pd(){if(n<=0)return;n--;g.m='Palle '+n;ef.push({x:g.p.x,y:g.p.y,t:.25});let hit=0;T.forEach(o=>{if(!hit&&!o.z&&Math.hypot(o.x-g.p.x,o.y-g.p.y)<o.s*.6){o.z=hit=1;g.s=Math.max(0,g.s+(o.b?-2:o.p))}})},
+u(d){a-=d;if(a<0){a=.5;const l=lanes[Q(0,3)],r=Math.random()<.5;T.push({x:r?-20:320,y:l[0]+R(-5,5),v:(r?1:-1)*l[1]*(1+g.el*.01),s:l[2],p:l[3],b:Math.random()<.15})}
+T.forEach(o=>o.x+=o.v*d);T=T.filter(o=>!o.z&&o.x>-40&&o.x<340);ef.forEach(f=>f.t-=d);ef=ef.filter(f=>f.t>0);if(n<=0&&(e+=d)>.7)g.end()},
+d(){T.forEach(o=>g.e(o.b?'🎅':'⛄',o.x,o.y,o.s));x.strokeStyle='#ffc857';ef.forEach(f=>{x.beginPath();x.arc(f.x,f.y,12,0,7);x.stroke()})}}}},
+11:{t:'🔔 Campane magiche',h:'Guarda la sequenza e ripetila a memoria. Ogni giro si allunga!',H:300,tg:9,init(g,x){const col=['#e63946','#2ecc71','#3b82f6','#ffc857'];let S=[Q(0,4)],st='s',pi=0,tm=1,lit=-1,ll=0,it=0;
+return{pd(){if(st!='i')return;const q=(g.p.x>150)+2*(g.p.y>150);lit=q;ll=.25;if(q!=S[it]){st='x';tm=.5;return}if(++it==S.length){g.s++;S.push(Q(0,4));st='s';pi=0;tm=1}},
+u(d){g.m=st=='s'?'Guarda… ('+g.s+')':st=='i'?'Tocca! ('+g.s+')':'Round '+g.s;if(ll>0&&(ll-=d)<=0)lit=-1;if(st=='s'&&(tm-=d)<=0){if(pi<S.length){lit=S[pi++];ll=.4;tm=.65}else{st='i';it=0}}if(st=='x'&&(tm-=d)<=0)g.end()},
+d(){col.forEach((c,i)=>{g.rr(i%2*150+4,(i>>1)*150+4,142,142,lit==i?c:c+'55');g.e('🔔',i%2*150+75,(i>>1)*150+75,50)})}}}},
+12:{t:'🧩 Puzzle scorrevole',h:'Rimetti in ordine i numeri da 1 a 8: meno tempo e mosse = più punti. 90s',H:310,T:90,init(g,x){const b=[1,2,3,4,5,6,7,8,0];let e=8,mv=0;const nb=i=>[i-3,i+3,i%3?i-1:-1,i%3<2?i+1:-1].filter(j=>j>=0&&j<9);
+for(let i=0;i<90;i++){const l=nb(e),j=l[Q(0,l.length)];[b[e],b[j]]=[b[j],b[e]];e=j}g.m='Mosse 0';
+return{r:()=>b.filter((v,i)=>v==i+1).length/8*.15,pd(){const i=(g.p.y-30)/90|0,j=(g.p.x-15)/90|0;if(g.p.y<30||i>2||j<0||j>2)return;const t=i*3+j;if(nb(e).includes(t)){[b[e],b[t]]=[b[t],b[e]];e=t;g.m='Mosse '+ ++mv;if(b.every((v,q)=>v==(q<8?q+1:0)))g.end(cl(1.1-g.el/75-Math.max(0,mv-35)/150,.2,1))}},u(){},
+d(){b.forEach((v,i)=>{if(v){const X=15+i%3*90,Y=30+(i/3|0)*90;g.rr(X+3,Y+3,84,84,'hsl('+v*40+',60%,45%)');g.tx(v,X+45,Y+45,36)}})}}}},
+13:{t:'🍬 Serpente di zucchero',h:'Trascina (swipe) o usa le frecce per guidare il serpente: mangia 🍬, non toccare muri e coda!',H:300,tg:16,init(g,x){const N=15,Z=20;let S=[{x:7,y:7},{x:6,y:7}],dr={x:1,y:0},nd=dr,f,t=0,s0=0;
+const F=()=>{do f={x:Q(0,N),y:Q(0,N)};while(S.some(c=>c.x==f.x&&c.y==f.y))},set=(a,b)=>{if(a!=-dr.x||b!=-dr.y)nd={x:a,y:b}};F();
+return{pd(){s0={x:g.p.x,y:g.p.y}},pu(){s0=0},kd:k=>{const m={ArrowLeft:[-1,0],ArrowRight:[1,0],ArrowUp:[0,-1],ArrowDown:[0,1]}[k];m&&set(m[0],m[1])},
+u(d){if(g.p.d&&s0){const a=g.p.x-s0.x,b=g.p.y-s0.y;if(Math.hypot(a,b)>18){Math.abs(a)>Math.abs(b)?set(Math.sign(a),0):set(0,Math.sign(b));s0={x:g.p.x,y:g.p.y}}}
+t+=d;if(t>=Math.max(.07,.15-S.length*.0025)){t=0;dr=nd;const h={x:S[0].x+dr.x,y:S[0].y+dr.y};if(h.x<0||h.y<0||h.x>=N||h.y>=N||S.some(c=>c.x==h.x&&c.y==h.y)){g.end();return}S.unshift(h);if(h.x==f.x&&h.y==f.y){g.s++;F()}else S.pop()}},
+d(){x.fillStyle='#0a1a3f';x.fillRect(0,0,300,300);S.forEach((c,i)=>g.rr(c.x*Z+1,c.y*Z+1,Z-2,Z-2,i?'#2ecc71':'#b7f7d4'));g.e('🍬',f.x*Z+10,f.y*Z+10,18)}}}},
+14:{t:'🧊 Rompi il ghiaccio',h:'Muovi la slitta e rimbalza la palla: rompi tutti i blocchi. 3 vite',tg:20,init(g,x){let B=[],b,l=3,w=0;const cs=['#70d6ff','#4fb3e8','#3b82f6','#6366f1'];for(let r=0;r<4;r++)for(let c=0;c<6;c++)B.push({x:c*50+3,y:40+r*22,z:0,c:cs[r]});
+const rs=()=>{b={x:150,y:300,vx:0,vy:0};w=.8};rs();
+return{u(d){g.m='Vite '+l+'   🧊 '+g.s;if(w>0){w-=d;b.x=g.X;b.y=300;if(w<=0){const a=R(-.5,.5);b.vx=230*Math.sin(a);b.vy=-230*Math.cos(a)}return}
+const sp=1+g.s*.012;b.x+=b.vx*sp*d;b.y+=b.vy*sp*d;if(b.x<6){b.x=6;b.vx=Math.abs(b.vx)}if(b.x>294){b.x=294;b.vx=-Math.abs(b.vx)}if(b.y<6){b.y=6;b.vy=Math.abs(b.vy)}
+if(b.vy>0&&b.y>312&&b.y<324&&Math.abs(b.x-g.X)<40){const o=(b.x-g.X)/40,v=Math.hypot(b.vx,b.vy);b.vx=v*Math.sin(o);b.vy=-v*Math.cos(o)}
+let h=0;B.forEach(k=>{if(!h&&!k.z&&b.x>k.x-6&&b.x<k.x+52&&b.y>k.y-6&&b.y<k.y+24){h=k.z=1;g.s++;const ox=Math.min(b.x-k.x+6,k.x+52-b.x),oy=Math.min(b.y-k.y+6,k.y+24-b.y);ox<oy?b.vx*=-1:b.vy*=-1}});
+if(B.every(k=>k.z))g.end(1);if(b.y>345){l--;if(!l)g.end();else rs()}},
+d(){B.forEach(k=>{if(!k.z)g.rr(k.x,k.y,46,18,k.c)});g.rr(g.X-40,318,80,10,'#fff');x.fillStyle='#ffc857';x.beginPath();x.arc(b.x,b.y,6,0,7);x.fill()}}}},
+15:{t:'💡 Accendi le luci',h:'Ogni tocco inverte la luce e le 4 vicine: accendile TUTTE con meno mosse e tempo. 60s',H:310,T:60,init(g,x){const b=Array(16).fill(1);let mv=0;const tt=i=>{if(i>=0&&i<16)b[i]^=1},pr=i=>{const r=i>>2,c=i&3;tt(i);if(r>0)tt(i-4);if(r<3)tt(i+4);if(c>0)tt(i-1);if(c<3)tt(i+1)};
+do{for(let i=0;i<8;i++)pr(Q(0,16))}while(b.every(v=>v));g.m='Mosse 0';
+return{r:()=>b.filter(v=>v).length/16*.12,pd(){if(g.p.y<26)return;const r=(g.p.y-26)/70|0,c=(g.p.x-10)/70|0;if(r>3||c<0||c>3)return;pr(r*4+c);g.m='Mosse '+ ++mv;if(b.every(v=>v))g.end(cl(1.05-g.el/70-Math.max(0,mv-10)/30,.2,1))},u(){},
+d(){b.forEach((v,i)=>{const X=10+(i&3)*70,Y=26+(i>>2)*70;g.rr(X+3,Y+3,64,64,v?'#7a5c00':'#1a2448');g.e(v?'💡':'⚫',X+35,Y+35,34)})}}}},
+16:{t:'🔍 Trova l\'intruso',h:'Una sola icona è diversa: toccala! Ogni livello la griglia cresce. Errore = −3s. 35s',H:300,T:35,tg:14,init(g,x){const P=[['🎅','🤶'],['🦌','🐴'],['🎄','🌲'],['⭐','🌟'],['🍬','🍭'],['🔔','🛎️'],['🎁','📦'],['⛄','☃️'],['🧦','🧤'],['🍪','🥠']];let n,a,b,o;
+const nw=()=>{n=Math.min(7,3+(g.s/2|0));const q=P[Q(0,P.length)];[a,b]=Math.random()<.5?q:[q[1],q[0]];o=Q(0,n*n)};nw();
+return{pd(){const cs=280/n,c=(g.p.x-10)/cs|0,r=(g.p.y-10)/cs|0;if(g.p.x<10||g.p.y<10||c>=n||r>=n)return;if(r*n+c==o){g.s++;nw()}else g.t-=3},u(){},
+d(){const cs=280/n;for(let i=0;i<n*n;i++)g.e(i==o?b:a,10+(i%n)*cs+cs/2,10+(i/n|0)*cs+cs/2,cs*.7)}}}},
+17:{t:'❌ Tris contro il Grinch',h:'Sei 🎅: tre in fila per vincere. Al meglio di 3 partite (vittoria 2 pt, pareggio 1)',H:300,tg:6,init(g,x){const b=Array(9).fill(0),Ls=[[0,1,2],[3,4,5],[6,7,8],[0,3,6],[1,4,7],[2,5,8],[0,4,8],[2,4,6]],W=()=>Ls.find(l=>b[l[0]]&&b[l[0]]==b[l[1]]&&b[l[0]]==b[l[2]]);
+const mm=t=>{const w=W();if(w)return b[w[0]]==2?1:-1;if(b.every(v=>v))return 0;let r=t==2?-9:9;b.forEach((v,i)=>{if(!v){b[i]=t;const s=mm(3-t);b[i]=0;r=t==2?Math.max(r,s):Math.min(r,s)}});return r};
+const ai=()=>{const f=b.map((v,i)=>v?-1:i).filter(i=>i>=0);if(Math.random()<.15)return f[Q(0,f.length)];let be=-9,bi=f[0];f.forEach(i=>{b[i]=2;const s=mm(1);b[i]=0;if(s>be){be=s;bi=i}});return bi};
+let rd=1,wt=0,tt=0,msg='';const chk=()=>{const w=W();if(!w&&!b.every(v=>v))return;const me=w&&b[w[0]]==1;g.s+=w?(me?2:0):1;msg=w?(me?'Hai vinto!':'Ha vinto il Grinch'):'Pareggio';tt=1.2};
+return{pd(){if(tt>0||wt>0)return;const c=(g.p.x-15)/90|0,r=(g.p.y-15)/90|0;if(g.p.x<15||g.p.y<15||c>2||r>2||b[r*3+c])return;b[r*3+c]=1;chk();if(!(tt>0))wt=.5},
+u(d){g.m='Partita '+rd+'/3   ⭐ '+g.s;if(wt>0&&(wt-=d)<=0){b[ai()]=2;chk()}if(tt>0&&(tt-=d)<=0){if(rd==3)g.end();else{rd++;b.fill(0)}}},
+d(){x.strokeStyle='#70d6ff';x.lineWidth=3;[105,195].forEach(v=>{x.beginPath();x.moveTo(v,20);x.lineTo(v,280);x.moveTo(20,v);x.lineTo(280,v);x.stroke()});b.forEach((v,i)=>v&&g.e(v==1?'🎅':'👹',60+i%3*90,60+(i/3|0)*90,50));if(tt>0){g.rr(30,120,240,60,'#000c');g.tx(msg,150,150,22,'#ffc857')}}}}},
+18:{t:'🏠 Atterraggio sul camino',h:'Tieni premuto (o ↑/spazio) per la spinta, muovi per centrare il camino. Atterra piano! 3 consegne',tg:1,init(g,x){let n=0,tot=0,s,pad,fuel=1,tm=0,msg='',th=0;const nw=()=>{s={x:R(40,260),y:20,vy:0};pad={x:R(50,250),w:64-n*10};fuel=1};nw();
+return{r:()=>tot/3,u(d){g.m='Consegna '+Math.min(n+1,3)+'/3   ⛽ '+(fuel*100|0)+'%';if(tm>0){if((tm-=d)<=0){if(n==3)g.end();else nw()}return}
+th=(g.p.d||g.k.ArrowUp||g.k[' '])&&fuel>0;s.vy+=(90-(th?170:0))*d;if(th)fuel-=.2*d;s.x+=cl(g.X-s.x,-130*d,130*d);s.y+=s.vy*d;if(s.y<0){s.y=0;s.vy=0}
+if(s.y>=290){s.y=290;const ok=Math.abs(s.x-pad.x)<pad.w/2&&s.vy<95;const sc=ok?cl(.45+.35*(1-s.vy/95)+.2*fuel,0,1):0;tot+=sc;msg=ok?'Atterrato! +'+Math.round(sc*100)+'%':(Math.abs(s.x-pad.x)<pad.w/2?'Troppo veloce!':'Fuori bersaglio!');s.vy=0;n++;tm=1.3}},
+d(){x.fillStyle='#e8f1ff';x.fillRect(0,306,300,34);g.rr(pad.x-pad.w/2,300,pad.w,8,'#e63946');g.e('🛷',s.x,s.y,34);if(th)g.e('🔥',s.x,s.y+24,20);if(tm>0){g.rr(30,120,240,50,'#000c');g.tx(msg,150,145,20,'#ffc857')}}}}},
+19:{t:'🏒 Hockey sul ghiaccio',h:'Muovi la racchetta in basso: segna oltre l\'elfo 🧝 in alto e non farti segnare. 45s',T:45,init(g,x){let b,ax=150,me=0,ai=0,w=0,off=0;const rs=dir=>{b={x:150,y:170,vx:R(-90,90),vy:160*dir};w=.7};rs(1);
+return{r:()=>cl(.3+(me-ai)*.15,0,1),u(d){g.m='Tu '+me+' - '+ai+' Elfo';if(w>0){w-=d;return}
+ax+=cl(b.x+off-ax,-150*d,150*d);b.x+=b.vx*d;b.y+=b.vy*d;if(b.x<7){b.x=7;b.vx=Math.abs(b.vx)}if(b.x>293){b.x=293;b.vx=-Math.abs(b.vx)}
+const v=Math.hypot(b.vx,b.vy);
+if(b.vy>0&&b.y>=311&&b.y<=324&&Math.abs(b.x-g.X)<38){const o=(b.x-g.X)/38,n=Math.min(390,v*1.06);b.vx=n*o*.8;b.vy=-Math.sqrt(Math.max(n*n-b.vx*b.vx,n*n*.25));off=R(-28,28)}
+if(b.vy<0&&b.y<=29&&Math.abs(b.x-ax)<36){b.vy=Math.abs(b.vy);b.vx+=R(-60,60)}
+if(b.y<-10){me++;rs(-1)}else if(b.y>350){ai++;rs(1)}},
+d(){g.rr(g.X-38,318,76,10,'#fff');g.rr(ax-36,22,72,10,'#e63946');g.e('🧝',ax,12,24);x.fillStyle='#ffc857';x.beginPath();x.arc(b.x,b.y,7,0,7);x.fill()}}}},
+20:{t:'⛷️ Slalom tra i pali',h:'Passa nel varco tra le bandierine 🚩 (+1). Sbagli = −1 vita (3 vite). Il varco si stringe!',T:45,tg:15,init(g,x){let X=150,Gt=[],n=0,l=3;
+return{u(d){X+=cl(g.X-X,-230*d,230*d);const sp=150+g.el*4;n-=d;if(n<0){n=R(.9,1.3);Gt.push({y:-10,c:R(70,230),w:Math.max(56,100-g.el*1.3)})}
+Gt.forEach(o=>{o.y+=sp*d;if(!o.z&&o.y>270){o.z=1;if(Math.abs(X-o.c)<o.w/2-4)g.s++;else l--}});Gt=Gt.filter(o=>o.y<350);g.m='Vite '+l+'   ⭐ '+g.s;if(l<=0)g.end()},
+d(){x.fillStyle='#eaf4ff';x.fillRect(0,0,300,340);Gt.forEach(o=>{x.fillStyle='#ffc85755';x.fillRect(o.c-o.w/2,o.y-4,o.w,8);g.e('🚩',o.c-o.w/2,o.y,28);g.e('🚩',o.c+o.w/2,o.y,28)});g.e('⛷️',X,270,34)}}}},
+21:{t:'📮 Sigilla il pacco',h:'Ferma il cursore dentro la zona dorata: più al centro = più punti. 6 pacchi, zona sempre più piccola!',H:200,init(g,x){let m=R(30,270),dir=1,n=0,sc=0,w=0,msg='',c=R(90,210);
+return{r:()=>sc/6,pd(){if(w>0)return;const z=60-n*8,q=cl(1-Math.abs(m-c)/z,0,1);sc+=q;msg=q>.85?'PERFETTO!':q>0?'Buono':'Fuori!';w=.9},
+u(d){g.m='Pacco '+Math.min(n+1,6)+'/6   ⭐ '+sc.toFixed(1);if(w>0){if((w-=d)<=0){if(++n==6)g.end();else c=R(90,210)}return}m+=dir*(240+n*55)*d;if(m<20){m=20;dir=1}if(m>280){m=280;dir=-1}},
+d(){const z=60-n*8;g.rr(20,90,260,30,'#1a2448');g.rr(c-z,90,z*2,30,'#ffc85777');g.rr(c-2,90,4,30,'#ffc857');g.rr(m-4,82,8,46,'#fff');g.e('🎁',m,60,30);if(w>0)g.tx(msg,150,160,24,'#ffc857')}}}},
+22:{t:'🎩 Dov\'è il regalo?',h:'Segui il 🎁 sotto i cappelli che si scambiano, poi tocca quello giusto. 5 round, sempre più veloci!',H:260,tg:5,init(g,x){const C=[0,1,2].map(i=>({x:60+i*90,y:150}));let n=0,gi,st,tm,sw,k,msg='';
+const nr=()=>{gi=Q(0,3);st='show';tm=1.1;k=4+n*2;sw=0;C.forEach((c,i)=>{c.x=60+i*90;c.y=150})};nr();
+return{pd(){if(st!='pick')return;const i=C.findIndex(c=>Math.abs(c.x-g.p.x)<40&&Math.abs(g.p.y-c.y)<45);if(i<0)return;st='res';tm=1.1;const ok=i==gi;if(ok)g.s++;msg=ok?'Esatto!':'Sbagliato…';C[i].y=100;C[gi].y=100},
+u(d){g.m='Round '+Math.min(n+1,5)+'/5   ⭐ '+g.s;
+if(st=='show'){C[gi].y=100;if((tm-=d)<=0){C[gi].y=150;st='swap'}}
+else if(st=='swap'){if(!sw){if(k<=0){st='pick';return}const a=Q(0,3),b=(a+1+Q(0,2))%3;sw={a,b,t:0,ax:C[a].x,bx:C[b].x,du:Math.max(.16,.5-n*.07)};k--}
+else{sw.t+=d/sw.du;const f=Math.min(1,sw.t);C[sw.a].x=sw.ax+(sw.bx-sw.ax)*f;C[sw.b].x=sw.bx+(sw.ax-sw.bx)*f;if(f>=1)sw=0}}
+else if(st=='res'&&(tm-=d)<=0){if(++n==5)g.end();else nr()}},
+d(){if(st=='show'||st=='res')g.e('🎁',C[gi].x,165,34);C.forEach(c=>g.e('🎩',c.x,c.y,60));if(st=='pick')g.tx('Dov\'è?',150,235,22);if(st=='res')g.tx(msg,150,235,22,'#ffc857')}}}},
+23:{t:'❄️ Difendi la slitta',h:'Muovi la slitta: spara da sola. Distruggi i 👹 prima che arrivino giù. 3 vite, 40s',T:40,tg:44,init(g,x){let B=[],E=[],a=0,n=0,l=3;
+return{u(d){a-=d;if(a<0){a=.22;B.push({x:g.X,y:300})}n-=d;if(n<0){n=Math.max(.35,1-g.el*.02);const h=Math.random()<.25?3:1;E.push({x:R(20,280),y:-20,hp:h,v:R(45,80)+g.el*1.5,s:h>1?44:32})}
+B.forEach(o=>o.y-=380*d);E.forEach(e=>{e.y+=e.v*d;B.forEach(o=>{if(!o.z&&!e.z&&Math.abs(o.x-e.x)<e.s*.5&&Math.abs(o.y-e.y)<e.s*.5){o.z=1;if(--e.hp<=0){e.z=1;g.s+=e.s>40?2:1}}});if(!e.z&&(e.y>310||(e.y>285&&Math.abs(e.x-g.X)<24))){e.z=1;l--}});
+B=B.filter(o=>!o.z&&o.y>-10);E=E.filter(e=>!e.z);g.m='Vite '+l+'   ⭐ '+g.s;if(l<=0)g.end()},
+d(){x.fillStyle='#fff';B.forEach(o=>x.fillRect(o.x-2,o.y,4,10));E.forEach(e=>g.e(e.s>40?'🧌':'👹',e.x,e.y,e.s));g.e('🛷',g.X,300,34)}}}},
+24:{t:'🎶 Gran finale: Ritmo di Natale',h:'Tocca la corsia (o D F J K) quando le note ❄️ toccano la linea. Più sei preciso e in combo, più punti!',T:36,M:100,tg:190,init(g,x){let N=[],n=.5,cb=0,fl=0;const K={d:0,f:1,j:2,k:3,ArrowLeft:0,ArrowDown:1,ArrowUp:2,ArrowRight:3};
+const hit=ln=>{let b,bd=40;N.forEach(o=>{const q=Math.abs(o.y-290);if(o.l==ln&&!o.z&&q<bd){b=o;bd=q}});if(!b){cb=0;g.s=Math.max(0,g.s-1);return}b.z=1;cb++;fl=.15;g.s+=(bd<14?2:1)*(1+Math.min(1,cb/30))};
+return{pd(){hit(Math.min(3,g.p.x/75|0))},kd:k=>K[k]!==undefined&&hit(K[k]),u(d){fl-=d;n-=d;if(n<0){n=Math.max(.28,.5-g.el*.005);N.push({l:Q(0,4),y:-10})}N.forEach(o=>{o.y+=250*d;if(!o.z&&o.y>325){o.z=1;cb=0}});N=N.filter(o=>!o.z);g.m='Combo '+cb+'   ⭐ '+(g.s|0)},
+d(){for(let i=0;i<4;i++)g.rr(i*75+2,0,71,340,i%2?'#0d1b3f':'#102452');g.rr(0,284,300,8,fl>0?'#fff':'#ffc857');N.forEach(o=>g.e('❄️',o.l*75+37,o.y,34))}}}}
+};
+window.GAMES=Object.fromEntries(Object.entries(GM).map(([n,o])=>[n,(b,d)=>ARC(b,d,o)]));
+})();
+
+
+/* ---------- MAPPA TERRA SANTA: Nazaret -> Betlemme (viaggio dal 1 al 24 dicembre, ora locale) ---------- */
+const JTZ='Asia/Hebron'; /* null = fuso orario reale del dispositivo; es. 'Asia/Jerusalem' per ancorare l'orario alla Terra Santa */
+const ZLOC=Intl.DateTimeFormat().resolvedOptions().timeZone||'UTC',jtz=()=>JTZ||ZLOC,ZF={};
+function zP(tz,ms){const f=ZF[tz]||(ZF[tz]=new Intl.DateTimeFormat('en-US',{timeZone:tz,hourCycle:'h23',year:'numeric',month:'numeric',day:'numeric',hour:'numeric',minute:'numeric'})),p={};f.formatToParts(ms).forEach(x=>p[x.type]=+x.value);return p}
+const zT=(tz,y,m,d,h)=>{const g=Date.UTC(y,m,d,h),a=g-off(tz,g);return g-off(tz,a)};
+let JWc=null,JT=null;
+function jT(){
+  if(JT&&Date.now()>=JT.at&&Date.now()-JT.at<250)return JT.v;
+  const tz=jtz(),ms=now(),p=zP(tz,ms),y=p.month===1?p.year-1:p.year;
+  if(!JWc||JWc.y!==y||JWc.tz!==tz)JWc={y,tz,s:zT(tz,y,11,1,0),e:zT(tz,y,11,24,22),n:zT(tz,y,11,25,0)};
+  const s=JWc.s,e=JWc.e,v={ms,tz,y,s,e,n:JWc.n,hr:p.hour+p.minute/60,p:Math.min(1,Math.max(0,(ms-s)/(e-s))),st:ms<s?'wait':ms>=e?'done':'go'};
+  JT={at:Date.now(),v};return v}
+
+const JS=[
+  ["Nazaret",32.70,35.30,"village","Il villaggio di Galilea da cui parte il viaggio."],
+  ["Jenin",32.46,35.22,"camp","Ai margini della piana di Esdrelon, sosta di carovane."],
+  ["Sebaste",32.30,35.12,"walls","La città voluta da Erode, con presidio romano."],
+  ["Sichem",32.19,35.30,"inn","Il pozzo di Giacobbe e il mercato dei Samaritani."],
+  ["Silo",32.05,35.36,"camp","Antico santuario, notte tra gli ulivi."],
+  ["Betel",31.93,35.24,"village","Il luogo del sogno di Giacobbe."],
+  ["Gerusalemme",31.80,35.14,"walls","Le grandi mura e il Tempio."],
+  ["Betlemme",31.66,35.27,"stable","La città di Davide: una stalla, una mangiatoia."]
+];
+const VIA=[[[35.34,32.62],[35.27,32.54]],[[35.18,32.40],[35.15,32.34]],[[35.15,32.25],[35.23,32.22]],[[35.34,32.12]],[[35.33,32.0],[35.28,31.96]],[[35.19,31.88],[35.16,31.84]],[[35.18,31.74],[35.23,31.70]],[]];
+const RP=[],SI=[];
+{const cp=[];JS.forEach((s,i)=>{cp.push([s[1],s[2]]);VIA[i].forEach(v=>cp.push([v[1],v[0]]))});
+ let k=0;JS.forEach((s,i)=>{SI.push(k*10);k+=1+VIA[i].length});
+ for(let i=0;i<cp.length-1;i++){const p0=cp[Math.max(0,i-1)],p1=cp[i],p2=cp[i+1],p3=cp[Math.min(cp.length-1,i+2)];
+  for(let n=0;n<10;n++){const t=n/10,t2=t*t,t3=t2*t;RP.push([0,1].map(j=>.5*(2*p1[j]+(p2[j]-p0[j])*t+(2*p0[j]-5*p1[j]+4*p2[j]-p3[j])*t2+(3*p1[j]-p0[j]-3*p2[j]+p3[j])*t3)))}}
+ RP.push(cp[cp.length-1])}
+const rpAt=x=>{x=Math.max(0,Math.min(RP.length-1.001,x));const i=Math.floor(x),u=x-i;return{la:RP[i][0]+(RP[i+1][0]-RP[i][0])*u,lo:RP[i][1]+(RP[i+1][1]-RP[i][1])*u,idx:x}};
+function posAt(T){T=Math.max(0,Math.min(7,T));const s=Math.min(6,T|0);let f=T-s;f=f<.12?0:f>.88?1:(f-.12)/.76;return rpAt(SI[s]+(SI[s+1]-SI[s])*f)}
+
+/* Cronaca: T = tappa (0 = Nazaret, 7 = Betlemme); l'orario reale si ricava da 24/12 00:00 -> 22:00 locali */
+const EV=[
+[0,"Nazaret · Giuseppe carica le sacche sull'asinello. Il decreto di Cesare Augusto impone il censimento: ognuno deve tornare alla città dei padri. Le vicine salutano Maria con pane e olive."],
+[.35,"Valle di Esdrelon · Il sentiero scende nella pianura fertile. I contadini al lavoro offrono acqua fresca e guardano con rispetto Maria, ormai prossima al parto."],
+[.8,"Verso Jenin · Una carovana di cammellieri supera i viandanti: porta spezie e lana verso la costa e consiglia di non viaggiare dopo il tramonto."],
+[1,"Jenin · Sosta al margine del villaggio. Giuseppe riempie l'otre alla fonte mentre Maria riposa all'ombra di un fico."],
+[1.5,"Colline di Samaria · La via più breve attraversa terre di antichi attriti. Giuseppe procede con prudenza, ma gli abitanti sono ospitali e scambiano un po' di latte di capra."],
+[2,"Sebaste · Alle porte della città di Erode i soldati romani controllano i viaggiatori per il censimento. Giuseppe dichiara la sua discendenza davidica e passa senza difficoltà."],
+[2.5,"Strada di Sichem · Un mercante samaritano si unisce al gruppo e divide con loro una pagnotta calda: racconta che le notti sulle alture sono gelide."],
+[3,"Sichem · Al pozzo di Giacobbe una donna attinge acqua e ne offre un sorso. Il mercato è vivace: fichi secchi, lenticchie, stoffe colorate. Il cugino Eli saluta e si ferma dai parenti."],
+[3.5,"Verso Silo · Cielo limpido e pietre fredde. L'asinello rallenta sui sentieri sassosi; Giuseppe lo guida a mano, passo dopo passo."],
+[4,"Silo · Accampamento tra gli ulivi: una piccola fiamma, pane azzimo e un grande silenzio. Un pastore fa passare il gregge. Maria posa la mano sul ventre e sorride alle stelle."],
+[4.5,"Tra Silo e Betel · Una pattuglia romana in marcia verso nord annuncia nuovi posti di controllo: la strada è piena di famiglie dirette ai villaggi d'origine."],
+[5,"Betel · Il villaggio del sogno di Giacobbe. Giuseppe prega presso le pietre antiche; un locandiere offre un angolo di paglia al riparo dal vento."],
+[5.5,"Strada di Gerusalemme · Carri, mercanti e mandrie rallentano il cammino. I viandanti si fermano ogni poche miglia perché Maria possa riposare."],
+[6,"Gerusalemme · Le mura dorate al tramonto e il Tempio che domina la città. Il frastuono del mercato è assordante; una guardia indica la via del sud verso Betlemme."],
+[6.5,"Ultimo tratto · Pochi chilometri, ma il vento si fa freddo. In lontananza brillano i fuochi dei pastori sui pascoli."],
+[7,"Betlemme · Le locande sono piene per il censimento. Un locandiere indica una stalla-grotta con bue e asinello: lì nascerà il Salvatore. ⭐"]
+];
+const NATX="Mezzanotte a Betlemme · Nella grotta, tra il bue e l'asinello, nasce Gesù. I pastori accorrono, una stella nuova brilla sopra la stalla: pace in terra agli uomini di buona volontà. ⭐";
+
+/* Compagni di viaggio e incontri: compaiono SOLO mentre il viaggio è in corso (1–24 dicembre) */
+const CAST=[
+{a:0,b:3.1,m:'r',p0:-10,p1:-10,n:'Eli, cugino di Giuseppe',t:"«Anch'io devo farmi registrare a Betlemme, ma prima mi fermo da un parente a Sichem. Fino a lì camminiamo insieme: un viaggio è più leggero in compagnia.»",pp:[{o:0,r:'#8a5a2b',c:'#e9d9b0',st:1}]},
+{a:0,b:1.25,m:'r',p0:-22,p1:-50,n:'Rut, la vicina di Nazaret',t:"«Vi accompagno fino al limite del villaggio, poi torno dai miei figli. Che il Signore vi protegga, e vi tenga compagnia anche questo pane.»",pp:[{o:0,r:'#8e3f6b',c:'#f1e4d0'}]},
+{a:.9,b:5.7,m:'r',p0:32,p1:32,n:'Una famiglia di pellegrini',t:"«Veniamo da Cana. Anche noi andiamo a farci censire a Betlemme: siamo discendenti di Davide, come voi. Se Maria è stanca, fermiamoci insieme.»",pp:[{o:0,r:'#3f6a8a',c:'#eadfc4',st:1},{o:-7,r:'#a24b3a',c:'#d7e0e8'},{o:-12,k:'c',r:'#c9a24b',c:'#f1e4d0'}]},
+{a:.5,b:2.9,m:'r',p0:-80,p1:90,n:'Carovana di cammellieri',t:"«Portiamo spezie, balsamo e lana verso la costa. Voi siete fortunati: la piana, di giorno, è sicura. Fermatevi prima del tramonto!»",pp:[{o:0,k:'a',e:'🐪'},{o:-10,k:'a',e:'🐪'},{o:-20,r:'#2f6f6a',c:'#e9d9b0',st:1}]},
+{a:2.5,b:4.6,m:'r',p0:24,p1:9,n:'Un mercante samaritano',t:"«Fichi secchi, lenticchie e stoffe! Ho riempito l'otre al pozzo di Giacobbe: ne offro un sorso a Maria. La strada per Gerusalemme è piena di gente.»",pp:[{o:0,r:'#7a3a2a',c:'#e8d6a8',st:1},{o:-9,k:'a',e:'🐐'}]},
+{a:3.5,b:4.9,m:'a',p0:SI[4]-14,p1:SI[4]+26,n:'Un pastore col gregge',t:"«Quassù le notti sono gelide: tenete l'asinello vicino al fuoco. Se serve latte per Maria, le mie pecore ne hanno in abbondanza.»",pp:[{o:0,r:'#6b4a2a',c:'#cbb98a',st:1},{o:-6,k:'a',e:'🐑'},{o:-11,k:'a',e:'🐑'},{o:-16,k:'a',e:'🐑'}]},
+{a:4.4,b:6.2,m:'a',p0:SI[6]+6,p1:SI[3]+4,n:'Pattuglia romana',t:"«Strada controllata per ordine del governatore. Nome e città d'origine per il censimento di Cesare Augusto! Avanti, il prossimo!»",pp:[{o:0,k:'s'},{o:5,k:'s'},{o:10,k:'s'}]},
+{a:4.8,b:6.5,m:'r',p0:20,p1:-6,n:'Famiglie in cammino per il censimento',t:"«Tutta la Giudea è in strada: chi va a Betlemme, chi a Ebron, chi a Gerico. Stringetevi nei tratti stretti, i carri non si fermano!»",pp:[{o:0,r:'#5a7a4a',c:'#e9dcc0',st:1},{o:-6,r:'#9a5a3a',c:'#d7e0e8'},{o:-11,k:'c',r:'#4a6a9a',c:'#f1e4d0'},{o:-17,r:'#7a6a3a',c:'#eadfc4'}]},
+{a:6.2,b:6.97,m:'a',p0:RP.length-31,p1:RP.length-10,n:'Pastori di Betlemme',t:"«Questa notte il cielo sembra più vicino... ci sono luci che non avevamo mai visto. Venite, vi mostriamo dove riposare: c'è una grotta con un bue e un asinello.»",pp:[{o:0,r:'#5e4a32',c:'#cbb98a',st:1},{o:-6,r:'#6b4a2a',c:'#d9c9a0'},{o:-12,k:'a',e:'🐑'}]}
+];
+
+let MW=0,MH=0,K=1,SC=1,MB=null,HIT=[],LW=0,LH=0,CEN=true,UST=false,FACE=1,CK=-1,CT='';
+const LA0=32.32,LO0=35.2,CY=.84;
+const prj=(la,lo)=>[MW/2+(LA0-la)*K,MH/2-(lo-LO0)*K*CY];
+const COAST=[[35.12,33.2],[35.10,33.09],[35.07,32.92],[34.99,32.82],[34.95,32.65],[34.89,32.50],[34.85,32.33],[34.76,32.08],[34.64,31.80],[34.45,31.50],[34.3,31.2]];
+const coastLo=la=>{for(let i=0;i<COAST.length-1;i++){const a=COAST[i],b=COAST[i+1];if(la<=a[1]&&la>=b[1])return a[0]+(b[0]-a[0])*(a[1]-la)/(a[1]-b[1])}return 34.3};
+const DEAD=[[35.54,31.77],[35.46,31.72],[35.45,31.58],[35.43,31.38],[35.53,31.38],[35.57,31.55]];
+const inWater=(la,lo)=>lo<coastLo(la)+.02||(Math.hypot((lo-35.59)/.08,(la-32.82)/.1)<1)||(lo>35.42&&lo<35.58&&la<31.78);
+const spc=s=>s.toUpperCase().split(' ').map(w=>[...w].join(' ')).join('   ');
+function buildTerrain(){
+  const d=Math.min(devicePixelRatio||1,2);MB=document.createElement('canvas');MB.width=MW*d;MB.height=MH*d;const g=MB.getContext('2d');g.scale(d,d);
+  g.fillStyle='#d5c398';g.fillRect(0,0,MW,MH);
+  const blob=(la,lo,r,c,a)=>{const[x,y]=prj(la,lo),R=r*K,gr=g.createRadialGradient(x,y,0,x,y,R);gr.addColorStop(0,c);gr.addColorStop(1,'rgba(232,219,178,0)');g.globalAlpha=a;g.fillStyle=gr;g.fillRect(x-R,y-R,2*R,2*R);g.globalAlpha=1};
+  [[32.85,35.3,.4,'#bcae78',.8],[32.6,35.25,.28,'#cddb95',.9],[32.2,35.0,.3,'#d2df9f',.8],[32.2,35.3,.32,'#b8a870',.8],[31.7,35.15,.32,'#b4a46d',.8],[31.65,35.4,.22,'#e5c88a',.9],[32.3,36.0,.5,'#d0b57e',.8],[33.0,35.6,.3,'#c6b480',.6]].forEach(a=>blob(...a));
+  const sea=()=>{COAST.forEach((c,i)=>{const[x,y]=prj(c[1],c[0]);i?g.lineTo(x,y):g.moveTo(x,y)})};
+  g.beginPath();sea();g.lineTo(MW+90,MH+90);g.lineTo(-90,MH+90);g.closePath();
+  const sg=g.createLinearGradient(0,MH*.45,0,MH);sg.addColorStop(0,'#8bc0d8');sg.addColorStop(1,'#3f86ad');g.fillStyle=sg;g.fill();
+  g.beginPath();sea();g.strokeStyle='rgba(255,255,255,.6)';g.lineWidth=5;g.stroke();g.strokeStyle='#6b5a3a';g.lineWidth=1.2;g.stroke();
+  const wat='#5a9dbf';g.fillStyle=wat;
+  {const[x,y]=prj(32.82,35.59);g.beginPath();g.ellipse(x,y,.095*K,.075*K*CY,0,0,7);g.fill();g.strokeStyle='#6b5a3a';g.lineWidth=1;g.stroke()}
+  g.beginPath();DEAD.forEach((c,i)=>{const[x,y]=prj(c[1],c[0]);i?g.lineTo(x,y):g.moveTo(x,y)});g.closePath();g.fill();g.stroke();
+  g.strokeStyle=wat;g.lineWidth=3;g.beginPath();[[32.72,35.57],[32.5,35.55],[32.3,35.54],[32.05,35.55],[31.85,35.56],[31.77,35.54]].forEach((c,i)=>{const[x,y]=prj(c[0],c[1]);i?g.lineTo(x,y):g.moveTo(x,y)});g.stroke();
+  let s=7;const R=()=>(s=s*16807%2147483647)/2147483647;
+  g.strokeStyle='rgba(110,90,50,.55)';g.lineWidth=1.2;
+  for(let n=0;n<460;n++){const la=31.4+R()*1.8,lo=34.7+R()*1.1;if(inWater(la,lo))continue;const hill=(la>32.7&&la<33.15&&lo>35.0&&lo<35.5)||(la>32.0&&la<32.5&&lo>35.05&&lo<35.45)||(la>31.4&&la<32.0&&lo>35.0&&lo<35.35)||(lo>35.65)||(la>32.6&&la<32.8&&lo>34.9&&lo<35.1);if(!hill||R()<.2)continue;const[x,y]=prj(la,lo),w=(5+R()*6)*SC;g.beginPath();g.moveTo(x-w,y);g.quadraticCurveTo(x,y-w*1.1,x+w,y);g.stroke()}
+  g.fillStyle='rgba(70,110,50,.45)';for(let n=0;n<200;n++){const la=32.5+R()*.2,lo=35.05+R()*.4;if(R()<.5)continue;const[x,y]=prj(la,lo);g.beginPath();g.arc(x,y,1.6,0,7);g.fill()}
+  const lab=(t,la,lo,c,sz,it,sp)=>{const[x,y]=prj(la,lo);g.font=(it?'italic ':'bold ')+Math.round(sz*Math.min(1.15,Math.max(.95,SC)))+'px Georgia,serif';g.fillStyle=c;g.textAlign='center';g.fillText(sp?spc(L(t)):L(t),x,y)};
+  const mtn=(la,lo,w,t)=>{const[x,y]=prj(la,lo);w*=SC;g.fillStyle='#a4916a';g.beginPath();g.moveTo(x-w,y);g.lineTo(x,y-w*.9);g.lineTo(x+w,y);g.closePath();g.fill();g.fillStyle='#7d6c4a';g.beginPath();g.moveTo(x,y-w*.9);g.lineTo(x+w,y);g.lineTo(x+w*.15,y);g.closePath();g.fill();g.font='italic 10px Georgia,serif';g.fillStyle='#6b5a3a';g.textAlign='center';g.fillText(L(t),x,y+13)};
+  lab('Mar Mediterraneo',32.5,34.78,'#e8f4fa',12,1,1);lab('Galilea',32.93,35.2,'#6b5a3a',13,0,1);lab('Samaria',32.38,35.43,'#6b5a3a',13,0,1);lab('Giudea',31.62,35.02,'#6b5a3a',13,0,1);
+  lab('Mare di Galilea',32.82,35.47,'#2c5f7c',10,1);lab('Mar Morto',31.58,35.55,'#2c5f7c',10,1);lab('Fiume Giordano',32.15,35.66,'#2c5f7c',10,1);lab('Valle di Esdrelon',32.56,35.08,'#4f6b2c',9,1);lab('Deserto di Giuda',31.62,35.42,'#8a6a3a',9,1);
+  mtn(32.69,35.43,16,'Monte Tabor');mtn(32.74,35.0,18,'Carmelo');mtn(32.47,35.41,12,'Gilboa');
+  g.strokeStyle='#8a6a3a';g.lineWidth=3;g.strokeRect(4,4,MW-8,MH-8);g.lineWidth=1;g.strokeRect(9,9,MW-18,MH-18);
+  const lw=Math.min(260,MW*.3);g.fillStyle='rgba(255,246,220,.92)';g.fillRect(16,MH-62,lw,46);g.strokeStyle='#8a6a3a';g.strokeRect(16,MH-62,lw,46);g.fillStyle='#5a3b17';g.textAlign='left';g.font='bold 13px Georgia,serif';g.fillText(L('TERRA SANTA · ANNO 0'),26,MH-42,lw-20);g.font='italic 11px Georgia,serif';g.fillText(L('Il cammino da Nazaret a Betlemme'),26,MH-26,lw-20);
+  /* bussola: il Nord è a sinistra, la mappa scorre da Nord (sinistra) a Sud (destra) */
+  const cx=MW-56,cy=58;g.save();g.translate(cx,cy);g.rotate(-Math.PI/2);g.fillStyle='#5a3b17';g.beginPath();g.moveTo(0,-26);g.lineTo(6,0);g.lineTo(0,26);g.lineTo(-6,0);g.fill();g.fillStyle='#c0392b';g.beginPath();g.moveTo(0,-26);g.lineTo(6,0);g.lineTo(-6,0);g.fill();g.restore();
+  g.fillStyle='#5a3b17';g.font='bold 11px Georgia,serif';g.textAlign='center';g.fillText('N',cx-37,cy+4);g.fillText('S',cx+37,cy+4);
+}
+function resizeMap(){const sc=$('#mapscroll'),box=$('#static-map-container'),c=$('#map-canvas'),d=Math.min(devicePixelRatio||1,2),w=sc.clientWidth;if(!w)return;
+  MW=Math.max(w,880);MH=Math.round(Math.min(MW/1.8,Math.max(340,innerHeight*.78)));K=MW/1.65;SC=Math.max(.8,Math.min(1.35,MW/1000));
+  box.style.width=MW+'px';box.style.height=MH+'px';c.width=MW*d;c.height=MH*d;c.style.width=MW+'px';c.style.height=MH+'px';LW=w;LH=innerHeight;buildTerrain()}
+
+function bld(g,t,x,y,on,tm,nat){
+  g.save();g.translate(x,y);g.scale(SC,SC);g.globalAlpha=on?1:.75;g.fillStyle='rgba(60,40,10,.28)';g.beginPath();g.ellipse(4,3,28,9,0,0,7);g.fill();
+  const bx=(a,b,w,h,f,s,r)=>{g.fillStyle=f;g.fillRect(a,b-h,w,h);g.fillStyle=s;g.beginPath();g.moveTo(a+w,b-h);g.lineTo(a+w+7,b-h-5);g.lineTo(a+w+7,b-5);g.lineTo(a+w,b);g.fill();g.fillStyle=r;g.beginPath();g.moveTo(a,b-h);g.lineTo(a+7,b-h-5);g.lineTo(a+w+7,b-h-5);g.lineTo(a+w,b-h);g.fill()};
+  const tent=(a,b,w,h,c)=>{g.fillStyle=c;g.beginPath();g.moveTo(a,b);g.lineTo(a+w/2,b-h);g.lineTo(a+w,b);g.fill();g.fillStyle='rgba(0,0,0,.25)';g.beginPath();g.moveTo(a+w/2,b-h);g.lineTo(a+w,b);g.lineTo(a+w/2,b);g.fill()};
+  if(t=='village'){bx(-26,0,16,12,'#efe0b6','#cdb98a','#a8643a');bx(-5,6,18,15,'#f4e7c2','#d3bf90','#b5703f');bx(18,-1,13,10,'#e8d7aa','#c8b383','#9c5b34')}
+  if(t=='inn'){bx(-22,5,36,20,'#f3e4bb','#d2bd8c','#a8503a');g.fillStyle='#5b3a1a';g.fillRect(-6,-5,10,10);g.fillStyle='#ffd35c';g.fillRect(-18,-14,6,6);g.fillRect(6,-14,6,6);g.fillStyle='#7b4a1d';g.fillRect(19,-24,2,20);g.fillStyle='#d9a441';g.fillRect(21,-23,13,9)}
+  if(t=='camp'){tent(-28,2,26,20,'#c9a46a');tent(0,6,28,22,'#b88a52');tent(-12,-4,22,16,'#d8b57a');g.fillStyle='rgba(255,140,30,'+(.75+.25*Math.sin(tm/90))+')';g.beginPath();g.ellipse(30,5,4,7+Math.sin(tm/70)*2,0,0,7);g.fill();g.fillStyle='rgba(90,80,70,.3)';for(let i=0;i<3;i++){g.beginPath();g.arc(30+Math.sin(tm/500+i)*4,-4-((tm/40+i*14)%34),3+i,0,7);g.fill()}}
+  if(t=='walls'){g.fillStyle='#dccb9c';g.fillRect(-34,-6,68,16);g.fillStyle='#bba878';g.fillRect(-34,10,68,3);for(let i=0;i<8;i++){g.fillStyle='#dccb9c';g.fillRect(-34+i*9,-11,6,6)}[-38,26].forEach(a=>{bx(a,13,14,34,'#e6d6a8','#c5b280','#b09a68');for(let i=0;i<3;i++)g.fillRect(a+i*5,-26,3,4)});g.fillStyle='#4a331a';g.beginPath();g.moveTo(-7,13);g.lineTo(-7,2);g.quadraticCurveTo(0,-8,7,2);g.lineTo(7,13);g.fill();g.fillStyle='#c0392b';g.fillRect(31,-48,2,22);g.beginPath();g.moveTo(33,-48);g.lineTo(45+Math.sin(tm/200)*3,-44);g.lineTo(33,-39);g.fill()}
+  if(t=='stable'){bx(-20,6,32,18,'#a8835a','#8a6a44','#d9b86a');g.fillStyle='#2a1a0a';g.fillRect(-12,-4,16,10);g.fillStyle='#c8a15a';g.fillRect(-9,3,10,3);const k=.6+.4*Math.sin(tm/300);g.fillStyle='rgba(255,230,120,'+((nat?.45:.25)*k)+')';g.beginPath();g.arc(-6,-42,nat?36:22,0,7);g.fill();g.fillStyle='#ffd84a';g.font=(nat?28:20)+'px serif';g.fillText('⭐',nat?-23:-17,nat?-32:-34)}
+  g.restore();
+}
+function person(g,x,y,o,s,tm,mv,ph){
+  g.save();g.translate(x,y);g.scale(s,s);const sw=mv?Math.sin(tm/130+ph)*3:0,bob=mv?Math.abs(Math.sin(tm/130+ph))*1.2:0,so=o.k==='s';
+  g.fillStyle='rgba(60,40,10,.28)';g.beginPath();g.ellipse(0,1,7,2.4,0,0,7);g.fill();g.translate(0,-bob);
+  if(so){g.strokeStyle='#caa24b';g.lineWidth=1.4;g.beginPath();g.moveTo(8,3);g.lineTo(8,-30);g.stroke();g.fillStyle='#d8dde2';g.beginPath();g.moveTo(8,-34);g.lineTo(6.4,-29);g.lineTo(9.6,-29);g.fill()}
+  g.strokeStyle='#4b3320';g.lineWidth=2.2;g.lineCap='round';g.beginPath();g.moveTo(-2,-8);g.lineTo(-2+sw,0);g.moveTo(2,-8);g.lineTo(2-sw,0);g.stroke();
+  g.fillStyle=so?'#a9242c':o.r;g.beginPath();g.moveTo(-5.5,-8);g.lineTo(-3.5,-21);g.lineTo(3.5,-21);g.lineTo(5.5,-8);g.closePath();g.fill();
+  g.fillStyle='rgba(0,0,0,.2)';g.fillRect(-5,-12,10,1.6);
+  g.fillStyle='#f0c9a0';g.beginPath();g.arc(0,-24.5,3.6,0,7);g.fill();
+  g.fillStyle=so?'#b9c0c8':o.c;g.beginPath();g.arc(0,-25,4.2,Math.PI*1.02,Math.PI*1.98);g.fill();
+  if(so){g.fillStyle='#8b1a1a';g.strokeStyle='#caa24b';g.lineWidth=1;g.beginPath();g.ellipse(-6.5,-14,3.4,5.2,0,0,7);g.fill();g.stroke()}
+  else if(o.st){g.strokeStyle='#6b4a22';g.lineWidth=1.6;g.beginPath();g.moveTo(7,1);g.lineTo(6,-29);g.stroke()}
+  g.restore()}
+function donkey(g,x,y,s,tm,face,mv){
+  g.save();g.translate(x,y);g.scale(face*s,s);
+  const ph=tm/140,sw=a=>mv?Math.sin(ph+a)*4.5:0,bob=mv?Math.abs(Math.sin(ph))*1.6:0;
+  g.fillStyle='rgba(255,210,80,'+(.16+.1*Math.sin(tm/300))+')';g.beginPath();g.arc(14,-22,38,0,7);g.fill();
+  g.fillStyle='rgba(60,40,10,.3)';g.beginPath();g.ellipse(6,1,26,5,0,0,7);g.fill();
+  person(g,48,0,{r:'#7a4b24',c:'#e6d8ad',st:1},1.05,tm,mv,0);
+  g.strokeStyle='#7a5a2a';g.lineWidth=1;g.beginPath();g.moveTo(30,-26);g.lineTo(45,-15);g.stroke();
+  g.translate(0,-bob);
+  g.strokeStyle='#4f3d2e';g.lineWidth=3.2;g.lineCap='round';
+  [[-12,0],[-6,Math.PI],[9,Math.PI],[15,0]].forEach(([lx,p])=>{g.beginPath();g.moveTo(lx,-9);g.lineTo(lx+sw(p),bob);g.stroke()});
+  g.fillStyle='#8f7860';g.beginPath();g.ellipse(2,-16,18,9,0,0,7);g.fill();
+  g.fillStyle='#b9a58b';g.beginPath();g.ellipse(4,-12,13,4,0,0,7);g.fill();
+  g.fillStyle='#8f7860';g.beginPath();g.moveTo(14,-20);g.lineTo(22,-34);g.lineTo(28,-31);g.lineTo(21,-15);g.closePath();g.fill();
+  g.beginPath();g.ellipse(27,-32,7.5,4.6,.55,0,7);g.fill();
+  g.fillStyle='#c9b79e';g.beginPath();g.ellipse(32,-29,3.6,3,.55,0,7);g.fill();
+  g.fillStyle='#6f5a46';[[22,-38,-.3],[25.5,-38.5,.1]].forEach(([ex,ey,r])=>{g.beginPath();g.ellipse(ex,ey,1.8,5,r,0,7);g.fill()});
+  g.fillStyle='#1b120a';g.beginPath();g.arc(28,-33,.9,0,7);g.fill();
+  g.strokeStyle='#6f5a46';g.lineWidth=1.6;g.beginPath();g.moveTo(-16,-18);g.quadraticCurveTo(-21,-14,-20,-8);g.stroke();
+  g.fillStyle='#b5452d';g.beginPath();g.moveTo(-8,-23);g.lineTo(10,-23);g.lineTo(11,-12);g.lineTo(-9,-12);g.closePath();g.fill();g.fillStyle='#e8c15a';g.fillRect(-9,-17,20,2);
+  g.fillStyle='#2b5fb4';g.beginPath();g.moveTo(-9,-23);g.quadraticCurveTo(-8,-40,1,-43);g.quadraticCurveTo(10,-40,11,-23);g.closePath();g.fill();
+  g.fillStyle='#f0c9a0';g.beginPath();g.arc(1,-45,3.6,0,7);g.fill();
+  g.fillStyle='#eaf1fb';g.beginPath();g.arc(1,-45.6,4.3,Math.PI*.95,Math.PI*2.05);g.fill();
+  g.restore()}
+
+const CB=()=>'<button class="btn" onclick="$(\'#modal\').classList.remove(\'on\')">✕ '+tr('cl')+'</button>';
+function placeNow(T){const i=Math.round(T);if(Math.abs(T-i)<.13){const n=JS[i][0],a=L('Sono fermi a');return[a+' '+n+'.',a+' <b>'+n+'</b>.']}
+  const a=Math.floor(T),A=JS[a][0],B=JS[Math.min(7,a+1)][0],c=L('In cammino da'),v=L('verso');return[c+' '+A+' '+v+' '+B+'.',c+' <b>'+A+'</b> '+v+' <b>'+B+'</b>.']}
+
+function mapFrame(){
+  requestAnimationFrame(mapFrame);if(!$('#vi').classList.contains('on'))return;
+  const sc=$('#mapscroll');if(!MB||sc.clientWidth!=LW||innerHeight!=LH)resizeMap();if(!MB)return;
+  const c=$('#map-canvas'),g=c.getContext('2d'),d=c.width/MW,tm=performance.now();g.setTransform(d,0,0,d,0,0);g.drawImage(MB,0,0,MW,MH);HIT=[];
+  const J=jT(),T=J.p*7,P=posAt(T),go=J.st==='go',line=(a,b)=>{g.beginPath();for(let i=a;i<=b;i++){const[x,y]=prj(RP[i][0],RP[i][1]);i==a?g.moveTo(x,y):g.lineTo(x,y)}};
+  /* notte/giorno secondo l'ora locale reale */
+  const hr=J.hr,na=hr<5?.5:hr<7?.5*(7-hr)/2:hr<17.5?0:hr<19.5?.5*(hr-17.5)/2:.5;
+  if(na>0){g.fillStyle='rgba(6,12,44,'+na+')';g.fillRect(0,0,MW,MH)}
+  g.lineCap='round';g.lineJoin='round';g.setLineDash([7,6]);g.strokeStyle='rgba(110,60,20,.7)';g.lineWidth=3;line(0,RP.length-1);g.stroke();g.setLineDash([]);
+  const k=Math.floor(P.idx);if(k>0){line(0,k);const[px,py]=prj(P.la,P.lo);g.lineTo(px,py);g.strokeStyle='rgba(255,255,255,.85)';g.lineWidth=7;g.stroke();g.strokeStyle='#d4a017';g.lineWidth=4;g.stroke()}
+  const fs=Math.round(12*Math.min(1.2,Math.max(.95,SC)));
+  JS.forEach((s,i)=>{const[x,y]=prj(s[1],s[2]),on=J.st!=='wait'&&T>=i-.12;bld(g,s[3],x,y,on,tm,i==7&&J.ms>=J.n);
+    g.font='bold '+fs+'px Georgia,serif';g.textAlign='center';g.lineWidth=4;g.strokeStyle='rgba(255,248,225,.95)';g.strokeText(s[0],x,y+22*SC);g.fillStyle=on?'#5a1f0a':'#6b5a3a';g.fillText(s[0],x,y+22*SC);
+    HIT.push({x,y:y-8*SC,r:30*SC,t:()=>'<h2>📍 '+esc(s[0])+'</h2><p style="margin:10px 0">'+esc(L(s[4]))+'</p><p class="mut">'+esc(L(on?'Maria e Giuseppe sono già passati di qui.':'Tappa non ancora raggiunta.'))+'</p>'})});
+  /* famiglia + compagni, ordinati per profondità */
+  const DL=[],add=(y,fn)=>DL.push([y,fn]),[fx,fy]=prj(P.la,P.lo),a1=rpAt(P.idx-2),a2=rpAt(P.idx+2),[ax]=prj(a1.la,a1.lo),[bx]=prj(a2.la,a2.lo);
+  if(Math.abs(bx-ax)>.6)FACE=bx>ax?1:-1;
+  const mv=go&&T%1>.12&&T%1<.88;
+  add(fy,()=>donkey(g,fx,fy,SC*1.15,tm,FACE,mv));
+  HIT.push({x:fx+12*SC*FACE,y:fy-20*SC,r:36*SC,t:()=>'<h2>Maria · Giuseppe</h2><p style="margin:12px 0;line-height:1.6">'+placeNow(T)[1]+(J.st==='wait'?'<br>'+esc(L('Partiranno il 1° dicembre alle 00:00, ora locale.')):'')+'</p>'});
+  if(go)CAST.forEach((q,ci)=>{if(T<q.a||T>q.b)return;
+    const u=(T-q.a)/(q.b-q.a),al=Math.min(1,(T-q.a)/.12,(q.b-T)/.12),base=q.m==='r'?P.idx+q.p0+(q.p1-q.p0)*u:q.p0+(q.p1-q.p0)*u,wk=q.m==='a'||mv;let sx=0,sy=0;
+    q.pp.forEach((o,j)=>{const ps=rpAt(base+o.o),[x,y0]=prj(ps.la,ps.lo),y=y0+(j%2?5:-5)*SC,ph=ci*1.7+j;sx+=x;sy+=y;
+      add(y,()=>{g.globalAlpha=al;if(o.k==='a'){g.font=Math.round(20*SC)+'px serif';g.textAlign='center';g.fillStyle='#000';g.fillText(o.e,x,y-(wk?Math.abs(Math.sin(tm/160+ph))*2:0))}else person(g,x,y,o,SC*(o.k==='c'?.75:1.1),tm,wk,ph);g.globalAlpha=1})});
+    HIT.push({x:sx/q.pp.length,y:sy/q.pp.length-12*SC,r:24*SC+q.pp.length*5,t:()=>'<h2>'+esc(L(q.n))+'</h2><p style="margin:12px 0;line-height:1.6;font-style:italic">'+esc(L(q.t))+'</p>'})});
+  DL.sort((a,b)=>a[0]-b[0]).forEach(x=>x[1]());
+  /* orologio locale */
+  const mn=Math.floor(J.ms/6e4);if(mn!==CK){CK=mn;CT=new Date(J.ms).toLocaleTimeString(lg,{timeZone:J.tz,hour:'2-digit',minute:'2-digit'})}
+  const tx=(na>.3?'🌙 ':'☀️ ')+CT+' · '+J.tz.replace(/_/g,' ');g.font='bold 12px ui-monospace,Menlo,monospace';g.textAlign='right';const tw=Math.min(MW-40,g.measureText(tx).width+18);
+  g.fillStyle='rgba(10,20,50,.78)';g.fillRect(MW-14-tw,MH-40,tw,26);g.fillStyle='#ffc857';g.fillText(tx,MW-23,MH-22,tw-14);
+  /* scorrimento orizzontale su mobile: segue la famiglia finché l'utente non tocca la mappa */
+  if(sc.scrollWidth>sc.clientWidth+4&&!UST){const want=Math.max(0,Math.min(sc.scrollWidth-sc.clientWidth,fx-sc.clientWidth/2));if(Math.abs(want-sc.scrollLeft)>2)sc.scrollLeft+=(want-sc.scrollLeft)*(CEN?1:.05);CEN=false}
+}
+$('#map-canvas').onclick=e=>{const r=e.target.getBoundingClientRect(),x=e.clientX-r.left,y=e.clientY-r.top;let best=null,bd=1e9;HIT.forEach(h=>{const q=Math.hypot(h.x-x,h.y-y);if(q<h.r&&q<bd){bd=q;best=h}});if(best){$('#mbox').innerHTML=best.t()+CB();$('#modal').classList.add('on')}};
+$('#map-canvas').onmousemove=e=>{const r=e.target.getBoundingClientRect(),x=e.clientX-r.left,y=e.clientY-r.top;e.target.style.cursor=HIT.some(h=>Math.hypot(h.x-x,h.y-y)<h.r)?'pointer':'default'};
+['touchstart','wheel'].forEach(ev=>$('#mapscroll').addEventListener(ev,()=>{UST=true},{passive:true}));
+function renderFeed(){
+  const J=jT(),T=J.p*7,f=$('#jfd');if(!f)return;
+  const ft=ms=>new Date(ms).toLocaleString(lg,{timeZone:J.tz,day:'numeric',month:'long',hour:'2-digit',minute:'2-digit'}),fe=(s,x)=>'<div class="fe"><small>'+esc(s)+'</small><p>'+esc(x)+'</p></div>';let h,chip;
+  if(J.st==='wait'){const dd=Math.max(1,Math.ceil((J.s-J.ms)/864e5));
+    h=fe(L('PRIMA DEL VIAGGIO'),L('Maria e Giuseppe sono a Nazaret e si preparano a partire.')+' '+L('Il viaggio verso Betlemme inizia il 1° dicembre alle 00:00, ora locale, e da lì il cammino andrà avanti da solo, giorno dopo giorno, fino alla sera del 24 dicembre.')+' ('+L('mancano')+' '+dd+' '+L('giorni')+')');
+    chip='📍 Nazaret · '+L('partenza il 1° dicembre, ore 00:00')}
+  else{h=(J.ms>=J.n?fe(ft(J.n),L(NATX)):'')+EV.filter(e=>e[0]<=T+1e-9).reverse().map(e=>fe(ft(J.s+e[0]/7*(J.e-J.s)),L(e[1]))).join('');
+    chip='📍 '+(J.st==='done'?'Betlemme · '+L('arrivati a destinazione'):placeNow(T)[0])}
+  $('#jst').textContent=chip;if(f.dataset.h!=h){f.dataset.h=h;f.innerHTML=h}
+  const cur=go2(J)&&Math.abs(T-Math.round(T))<.13?Math.round(T):-1,
+  sh=JS.map((s,i)=>'<div class="stn'+(J.st!=='wait'&&T>=i-.12?' ok':'')+(i===cur?' cur':'')+'"><b>'+esc(s[0])+'</b><span>'+new Date(J.s+i/7*(J.e-J.s)).toLocaleString(lg,{timeZone:J.tz,day:'numeric',month:'short',hour:'2-digit',minute:'2-digit'})+'</span></div>').join(''),sb=$('#jstr');
+  if(sb.dataset.h!=sh){sb.dataset.h=sh;sb.innerHTML=sh}}
+const go2=J=>J.st==='go';
+function drawStaticMap(){MB=null;renderFeed()}
+$('#nb').onclick=()=>{const J=jT(),ok=J.ms>=J.n;$('#mbox').innerHTML=(ok?'<h2>⭐ Betlemme · '+esc(L('Natività'))+'</h2><p style="margin:12px 0">'+esc(L('Nella notte di Betlemme nasce Gesù. Pace in terra e gioia a tutti!'))+'</p>':'<h2>⭐ Betlemme</h2><p style="margin:12px 0">'+esc(L('Maria e Giuseppe non sono ancora nella grotta: la Natività si compirà a Betlemme a mezzanotte, tra il 24 e il 25 dicembre.'))+'</p>')+CB();$('#modal').classList.add('on')};
+setInterval(renderFeed,15000);
+
+/* ---------- BLOG NATALIZIO DINAMICO (date reali o tempo simulato) ---------- */
+const ART=(e,c1,c2,seed)=>[14,23,25].includes(seed)?'art/judea.jpg':'art/winter.svg';
+const BLD=[ /* giorno, titolo, testo, emoji, colore1, colore2 — un articolo per ogni giorno, dal 1 al 25 dicembre */
+[1,"Aperti i cancelli del laboratorio al Polo Nord","Gli elfi hanno aperto il laboratorio: i primi due milioni di pacchi sono già confezionati e sigillati con nastro argentato.",'🏭','#0b1d3d','#1c4a7a'],
+[2,"Si accende la fucina dei giocattoli","Le macchine a vapore sbuffano fin dalle prime ore: trenini di legno, bambole di pezza e un esercito di soldatini escono dalla catena di montaggio.",'🚂','#1a1f4d','#3a5fa8'],
+[3,"Le renne tornano in pista","Dasher, Dancer e Rudolph riprendono gli allenamenti serali sul ghiaccio: l'orientamento magnetico dev'essere perfetto.",'🦌','#10264d','#2f6ea5'],
+[4,"Lettere in cento lingue","Gli elfi traduttori lavorano a turni per non perdere nemmeno una richiesta: dal giapponese al romeno, ogni desiderio trova la sua strada.",'🌍','#0d2a4a','#2a7a8a'],
+[5,"La vigilia di San Nicola","Domani è San Nicola: i bambini lucidano le scarpe e le mettono accanto alla finestra, in attesa di noci, mandarini e dolci speziati.",'👞','#2a1250','#6a3fa0'],
+[6,"San Nicola: la tradizione del dono","Oggi si ricorda San Nicola di Myra. Le scarpe lasciate sul davanzale ricevono la prima dolcezza dell'Avvento.",'🎅','#2a1250','#6a3fa0'],
+[7,"Il profumo dei biscotti di zenzero","Cannella, miele e zenzero invadono le cucine: Babbo Natale assaggia ogni infornata e dichiara, serissimo, che serve un'altra prova.",'🍪','#3a1f10','#a0602a'],
+[8,"Ripasso delle rotte: si parte dal Pacifico","Gli elfi cartografi rivedono il percorso: si inizia da Kiritimati, il primo fuso a incontrare la mezzanotte, e si segue il Natale verso ovest.",'🗺️','#0b2350','#2a6fb0'],
+[9,"Aurora boreale sul villaggio","Cieli verdi e viola sul Polo: la luce magica viene incanalata nella lanterna della slitta.",'🌌','#04122e','#0f6b5a'],
+[10,"Bardature nuove per le otto renne","Cuoio fresco, campanelli lucidati e zoccoli oliati: lo stalliere passa in rassegna le renne una per una, senza dimenticare Rudolph.",'🔔','#10264d','#3a6aa5'],
+[11,"Gli elfi programmatori collaudano il tracker","Nella sala server il tracker viene messo alla prova con milioni di visitatori simulati: nessun ritardo, nessun errore, solo luci dorate.",'💻','#0a1d3a','#2b5f94'],
+[12,"Collaudo della slitta","Pattini affilati, bardature lucidate e una prova di volo sulle distese di ghiaccio: tutto pronto per la grande notte.",'🛷','#0b2350','#2a6fb0'],
+[13,"Santa Lucia: la luce nel giorno più corto","Corone di candele e canti nelle strade del Nord: oggi si festeggia Santa Lucia, simbolo di luce nel cuore dell'inverno.",'🕯️','#2a1a3a','#8a5a2a'],
+[14,"Nazaret si prepara al grande viaggio","Dal 1° dicembre Giuseppe e Maria avanzano a piedi con l'asinello da Nazaret: il censimento di Cesare Augusto chiama tutti alla città dei padri. La mappa del Viaggio segue il loro cammino giorno dopo giorno.",'🏘️','#3a2a1a','#a07a3a'],
+[15,"La posta di Babbo Natale","Sacchi di lettere da ogni continente: ogni desiderio finisce nel Registro d'Oro, custodito nel cuore della fortezza di ghiaccio.",'✉️','#1a1f4d','#3a5fa8'],
+[16,"Il collaudo dei sacchi magici","I sacchi vengono incantati uno a uno: dentro c'è più spazio di quanto sembri, abbastanza per ogni regalo del mondo.",'🎒','#12234a','#2f5f9a'],
+[17,"Tempesta di neve al Polo","Un vento gelido attraversa il villaggio, ma il naso di Rudolph taglia il buio come un faro: la pista resta ben visibile.",'🌨️','#0a1a38','#4a6a9a'],
+[18,"Verifica della lista dei buoni","Milioni di buone azioni registrate. La lista è quasi chiusa e le rotte orarie sono definite.",'📜','#0d2142','#2c5f94'],
+[19,"I camini del mondo sono pronti","Gli spazzacamino controllano i condotti da Roma a Tokyo: nessun camino resterà ostruito nella notte più attesa dell'anno.",'🏠','#2a1a1a','#8a3a2a'],
+[20,"Dalle sedi Horizon arrivano le conferme","Alfianello, Stănești e San Gervasio Bresciano comunicano che i server sono sincronizzati: il tracker è pronto a seguire la slitta.",'📡','#0a2a4a','#1a6a8a'],
+[21,"Solstizio d'inverno al Polo","La notte più lunga dell'anno: le renne riposano, gli elfi controllano i sacchi dei regali.",'❄️','#071a3a','#1b4a82'],
+[22,"La benedizione del viaggio","Il villaggio si riunisce in cerchio attorno alla slitta: una mano sul legno, un desiderio sussurrato e un lungo applauso.",'🙏','#1a2a4a','#5a6aa0'],
+[23,"Ultima notte prima della Vigilia","Nessuno dorme: gli elfi ripassano la lista, le renne battono gli zoccoli. Domani sera Maria e Giuseppe arriveranno a Betlemme, al termine del lungo cammino iniziato il 1° dicembre.",'🌙','#0a1233','#2a3a7a'],
+[24,"Vigilia di Natale: decollo imminente","La slitta è carica. Si parte da Kiritimati e si segue la mezzanotte di città in città attorno al mondo! Questa sera, nell'ora locale del tuo dispositivo, Maria e Giuseppe completano il Viaggio verso Betlemme.",'🎄','#0a2a2a','#1a6b4a'],
+[25,"Buon Natale da tutto il Polo Nord","Missione compiuta: ogni camino visitato, ogni stella al suo posto. Pace e gioia a tutti!",'🎁','#3a0f1f','#a02a3a']
+];
+const BLP=[ /* prima di dicembre: giorni fa, titolo (con {n}= giorni al 1° dic), testo, immagine */
+[0,"Mancano {n} giorni all'apertura dell'Avvento","Al Polo Nord il conto alla rovescia è iniziato: gli elfi di Horizon Games Studio ricontrollano mappe, rotte e calendari.",ART('⏳','#0b1d3d','#1c4a7a',31)],
+[2,"Le renne iniziano a ripassare le rotte","Rudolph guida il primo giro di orientamento sopra la banchisa: precisione e passo regolare, in vista della grande notte.",ART('🦌','#10264d','#2f6ea5',32)],
+[5,"La fucina dei giocattoli si scalda","Le macchine a vapore ricominciano a girare: trenini di legno, bambole di pezza e tanta pazienza artigiana.",ART('🏭','#1a1f4d','#3a5fa8',33)],
+[9,"Prima neve sul villaggio polare","Una nevicata leggera ricopre i tetti: gli elfi spalano i sentieri e accendono le prime lanterne.",ART('🏔️','#0d2142','#2c5f94',34)],
+[14,"Aurora boreale d'autunno","Le luci del Nord anticipano la stagione: la lanterna della slitta si ricarica sotto cieli verdi e viola.",ART('🌌','#04122e','#0f6b5a',35)]
+];
+function blogNow(){return new Date(now())}
+function buildB(){
+  const n=blogNow(),yr=n.getFullYear(),dec=n.getMonth()==11,fd=d=>d.toLocaleDateString(lg,{day:'numeric',month:'long',year:'numeric'});let P;
+  if(dec)P=BLD.filter(p=>p[0]<=n.getDate()).map(p=>({d:new Date(yr,11,p[0],9,30),t:L(p[1]),x:L(p[2]),i:ART(p[3],p[4],p[5],p[0])}));
+  else{const dd=Math.ceil((new Date(yr,11,1)-n)/864e5);P=BLP.map(p=>({d:new Date(yr,n.getMonth(),n.getDate()-p[0],p[0]?9:n.getHours(),p[0]?15:n.getMinutes()),t:L(p[1].replace('{n}',dd)),x:L(p[2]),i:p[3]}))}
+  P.sort((a,b)=>b.d-a.d);
+  $('#bdt').textContent='📅 '+tr('tdy')+' '+n.toLocaleDateString(lg,{weekday:'long',day:'numeric',month:'long',year:'numeric'});
+  const h=P.map(p=>`<div class="card"><img class="bimg" src="${p.i}" alt="" loading="lazy"><small class="mut">${esc(fd(p.d))}</small><h3 style="text-transform:none;color:var(--tx);font-size:1.15rem;margin:4px 0">${esc(p.t)}</h3><p style="line-height:1.5">${esc(p.x)}</p></div>`).join('');
+  const b=$('#bp');if(b.dataset.h!=h){b.dataset.h=h;b.innerHTML=h}
+}
+setInterval(buildB,60000);
+
+/* ---------- LIBRO STORIE COMPLETO (25 PAGINE PIENE) ---------- */
+let currBookPage = 1;
+const bookPages = [
+  { day: 1, title: "Capitolo 1: Il Risveglio del Polo Nord", text: "La grande campana del villaggio polare ha risuonato al sorgere dell'alba. Gli elfi di Horizon Games Studio si sono riuniti nella sala principale per srotolare la mappa cartografica del pianeta. Le rotte per oltre cinquanta metropoli sono state ricalibrate per garantire la massima velocità durante la notte di Vigilia." },
+  { day: 2, title: "Capitolo 2: La Fucina dei Giocattoli", text: "I macchinari a vapore di legno di abete hanno ripreso a girare a pieno ritmo. I trenini incisi a mano, le bambole di pezza e le tavolette digitali avanzate vengono disposti in grandi ceste di vimini destinate a viaggiare nel fuso orario dell'Oceania." },
+  { day: 3, title: "Capitolo 3: Il Volo di Prova di Rudolph", text: "Rudolph si è posizionato sulla pista illuminata dalle torce di neve. Con un balzo aggraziato ha fenduto l'aria gelida sopra la Groenlandia, lasciando una scia luminosa dorata che ha incantato tutti gli abitanti del villaggio." },
+  { day: 4, title: "Capitolo 4: Le Lettere dai Continenti", text: "Gli elfi postini hanno smistato sacchi provenienti dall'Asia, dall'Europa e dalle Americhe. Ogni disegno e ogni piccolo pensiero viene annotato nel Registro d'Oro custodito nel cuore della fortezza di ghiaccio." },
+  { day: 5, title: "Capitolo 5: La Notte delle Scarpe Pulite", text: "I bambini nei Paesi Bassi e in Germania mettono le loro calzature vicino alla finestra. La figura di San Nicola sfreccia nel cielo notturno per depositare i primi dolciumi di marzapane e spezie." },
+  { day: 6, title: "Capitolo 6: San Nicola di Myra", text: "Il vescovo che donava in segreto ai bisognosi rimane la guida spirituale e l'ispirazione primordiale di ogni gesto d'amore del Natale. La sua memoria viene onorata con grandi lanterne accese." },
+  { day: 7, title: "Capitolo 7: La Ricetta dei Biscotti di Zenzero", text: "Cucina in grande fermento: cannella, miele di montagna e farina bianca vengono impastati in grandi recipienti di rame. Babbo Natale assaggia personalmente ogni infornata." },
+  { day: 8, title: "Capitolo 8: L'Aurora Boreale Magica", text: "I cieli del Nord si tingono di verde smeraldo e viola intenso. Questa luce magica viene incanalata nella lanterna della slitta per fendere le nebbie più fitte." },
+  { day: 9, title: "Capitolo 9: La Mappa Cartografica di Nazaret", text: "Mentre al Nord ci si prepara al volo, lungo le colline della Giudea un piccolo asinello muove i suoi passi portando Maria e Giuseppe verso Betlemme per il censimento." },
+  { day: 10, title: "Capitolo 10: La Stalla delle Renne", text: "Ogni renna riceve una pettinatura speciale e una bardatura in cuoio cucita dai mastri sellai di Horizon. Gli zoccoli vengono lucidati con olio d'oliva." },
+  { day: 11, title: "Capitolo 11: I Segreti degli Elfi di Horizon", text: "Nella sezione ricerca e sviluppo, gli elfi programmatori mettono a punto il sistema PWA ad alte prestazioni per permettere a milioni di bambini di seguire la rotazione della terra." },
+  { day: 12, title: "Capitolo 12: Il Mezzogiorno sulle Isole Pacifiche", text: "Le prime isole dell'est iniziano i preparativi d'allestimento. Le palme vengono decorate con conchiglie luccicanti in attesa della traversata." },
+  { day: 13, title: "Capitolo 13: La Notte di Santa Lucia", text: "In molte regioni d'Italia e della Scandinavia risuona il canto di Santa Lucia, che porta luce nel giorno più corto dell'anno guidando i passi dei viandanti." },
+  { day: 14, title: "Capitolo 14: Il Grande Orologio del Polo", text: "Il meccanismo a ingranaggi dorati batte i secondi con precisione atomica. Mancano meno di dieci giorni alla grande partenza transoceanica." },
+  { day: 15, title: "Capitolo 15: Il Presepe di Greccio", text: "Si ricorda la stalla allestita da San Francesco nel 1223: la mangiatoia, il bue e l'asinello che scaldano la notte invernale con il loro respiro." },
+  { day: 16, title: "Capitolo 16: La Preparazione dei Sacchi Spaziali", text: "I sacchi magici vengono incantati per contenere milioni di pacchi senza mai appesantire la slitta durante le manovre di decollo." },
+  { day: 17, title: "Capitolo 17: La Tempesta di Neve Polare", text: "Una forte nevicata avvolge la fortezza, ma il naso di Rudolph brilla così intensamente da illuminare la pista a oltre cinque chilometri di distanza." },
+  { day: 18, title: "Capitolo 18: Il Canto dei Cori di Natale", text: "I canti tradizionali risuonano nelle piazze delle grandi metropoli mondiali, creando un'onda di calore umano che riscalda le notti gelide." },
+  { day: 19, title: "Capitolo 19: Il Controllo dei Camini del Mondo", text: "Gli elfi spazzacamino verificano che i condotti di fumo di New York, Parigi e Tokyo siano liberi e pronti per la discesa notturna." },
+  { day: 20, title: "Capitolo 20: Il Sostegno delle Sedi Horizon", text: "Dai centri di Alfianello, Stănești e San Gervasio Bresciano arrivano le conferme della perfetta sincronizzazione dei server mondiali di Horizon Santa Tracker." },
+  { day: 21, title: "Capitolo 21: Gli Ultimi Ritocchi alla Slitta", text: "I pattini d'acciaio della slitta vengono affilati per scivolare con grazia sul ghiaccio dei tetti di tutto il mondo." },
+  { day: 22, title: "Capitolo 22: La Benedizione del Viaggio", text: "Tutti gli abitanti del villaggio si uniscono in cerchio per augurare buon viaggio a Babbo Natale e alle sue otto renne fedeli." },
+  { day: 23, title: "Capitolo 23: La Notte di Vigilia Imminente", text: "La tensione e la gioia raggiungono il punto più alto. I motori orbitali della simulazione 3D sono pronti all'aggancio sul fuso UTC." },
+  { day: 24, title: "Capitolo 24: Il Decollo della Slitta", text: "Con un ruggito d'entusiasmo e un tintinnio di campane, la slitta stacca le ombre dal suolo e sfreccia verso la prima stella del mattino." },
+  { day: 25, title: "Capitolo 25: La Gloria di Betlemme e la Pace", text: "Nella notte santa si compie la promessa: nasce Gesù nella stalla di Betlemme. Pace in terra a tutti gli uomini di buona volontà e gioia infinita in ogni casa!" }
+];
+
+const BX=[
+"Per giorni la neve era scesa in silenzio, e ora il villaggio brillava come un cristallo. Il capo degli elfi lesse ad alta voce la lista dei compiti: ognuno ebbe il suo posto, e nessuno si sentì dimenticato.",
+"Tra il profumo di legno e vernice, un elfo giovane dipinse con cura gli occhi di un soldatino. «Ogni giocattolo», disse, «deve avere un'anima, altrimenti è solo un oggetto».",
+"Quella sera i bambini del villaggio salutarono la scia dorata dal balcone. Rudolph, un po' imbarazzato dagli applausi, strofinò il naso luminoso sulla neve e promise di fare ancora meglio.",
+"Una lettera, tra le altre, era scritta con una calligrafia incerta: non chiedeva doni, ma che un nonno lontano tornasse a casa per Natale. Babbo Natale la mise nella tasca vicino al cuore.",
+"Al mattino i bambini trovarono nelle scarpe noci, mandarini e un biscotto speziato. Qualcuno giurò di aver sentito un tintinnio di campanelli oltre i tetti innevati.",
+"Si racconta che Nicola, giovane vescovo, lasciasse monete nelle case dei poveri senza farsi vedere. Da allora il vero dono è quello che si fa in silenzio, senza aspettarsi un grazie.",
+"Il profumo dei biscotti arrivò fino alle stalle e le renne alzarono il muso. Un elfo ne nascose uno nella tasca per Rudolph, che in cambio gli regalò un lungo, caldo respiro.",
+"Gli elfi spalancarono le finestre per ammirare le ombre luminose che danzavano. Nessuno parlò per un lungo momento: certe meraviglie chiedono solo di essere guardate.",
+"Lungo il sentiero sassoso Giuseppe sorreggeva Maria nei tratti più ripidi. L'asinello avanzava paziente, come se sapesse di portare un tesoro più prezioso di ogni carico.",
+"Il vecchio stalliere pettinò a lungo il manto di ogni renna, parlando a bassa voce. «La fiducia», diceva, «si costruisce con le mani e con la pazienza, più che con le parole».",
+"In una sala piena di schermi e di lanterne di carta, gli elfi programmatori sistemavano i dettagli finali. Il loro motto, scritto in lettere d'oro sopra la porta, era: «Rendere la magia affidabile».",
+"Dall'altra parte del mondo il sole stava già calando. Gli abitanti delle isole appesero ghirlande di fiori e lanterne sulle spiagge, certi che prima o poi sarebbe arrivata la slitta.",
+"Le ragazze del villaggio, con una corona di candele sul capo, cantarono tra le strade buie. I vicini aprirono le finestre e risposero con una tazza calda e un sorriso.",
+"Gli elfi controllavano le lancette una per una. «Nove giorni», sussurrò il più anziano, «sono pochi per chi deve consegnare un mondo intero, ma bastano per chi ha cura di ogni dettaglio».",
+"Quella notte, nella stalla, il bue e l'asinello scaldavano il fieno con il fiato. Francesco guardò la mangiatoia e capì che la semplicità è il modo più bello di celebrare una nascita.",
+"Ogni sacco veniva sfiorato da un elfo con una bacchetta di betulla. Dentro, lo spazio si apriva come una stanza senza muri: c'era posto per ogni regalo, anche il più piccolo.",
+"Il vento portò fiocchi larghi come foglie. Rudolph si mise in testa alla fila e il suo naso illuminò la pista come un faro: tutti capirono che, nel buio, serve qualcuno che faccia luce.",
+"Nelle piazze, sotto le luminarie, i cori intonarono canzoni antiche. Perfino chi passava di fretta rallentò il passo e, per un istante, ritrovò il gusto di fermarsi ad ascoltare.",
+"Gli spazzacamino salirono sui tetti con spazzole lunghe e lanterne. Controllarono ogni condotto con cura: nessun camino doveva restare ostruito nella notte più attesa dell'anno.",
+"Dai tre centri del gruppo arrivarono messaggi di conferma uno dopo l'altro. Gli elfi segnarono le caselle sul grande tabellone: ogni spunta era un piccolo applauso silenzioso.",
+"Con una pietra levigata e un panno di lana, gli elfi lucidarono i pattini fino a vedervisi riflessi. «Una slitta bella», disse uno, «è una slitta di cui ci si prende cura».",
+"Il cerchio dei villaggi si strinse intorno alla slitta. Ognuno mise una mano sul legno e formulò un desiderio sottovoce; poi, tutti insieme, auguri e un lungo, caldo applauso.",
+"Nessuno riuscì a dormire davvero. Gli elfi ripassarono la lista una volta ancora e le renne, impazienti, battevano gli zoccoli sul ghiaccio, ansiose di spiccare il volo.",
+"Le campane suonarono tre volte, e al terzo rintocco la slitta si sollevò. Dal basso, il villaggio sembrò farsi piccolo e luminoso come un presepe sotto un cielo immenso.",
+"Si dice che, quella notte, il silenzio sulla terra fosse diverso: più profondo, più dolce. Pastori, viandanti e bambini alzarono gli occhi, e ciascuno vide una luce che gli parlava piano."];
+function renderBook(){
+  const page=bookPages[currBookPage-1];
+  $('#bk-title').textContent=tr('pg')+' '+page.day+' / 25';
+  $('#bk-date').textContent=new Date(new Date().getFullYear(),11,page.day).toLocaleDateString(lg,{day:'numeric',month:'long'});
+  $('#bk-text').innerHTML=`<h3 style="color:var(--gold);margin-bottom:12px;font-size:1.15rem">${esc(L(page.title))}</h3><p style="text-align:justify;line-height:1.75">${esc(L(page.text))}</p><p style="text-align:justify;line-height:1.75;margin-top:12px">${esc(L(BX[page.day-1]))}</p>`;
+  $('#bk-prev').textContent='◄ '+tr('pv');$('#bk-next').textContent=tr('nt')+' ►';
+}
+$('#bk-prev').onclick=()=>{if(currBookPage>1){currBookPage--;renderBook()}};
+$('#bk-next').onclick=()=>{if(currBookPage<25){currBookPage++;renderBook()}};
+
+/* ---------- STARTUP ---------- */
+function all(){buildDoors();drawStaticMap();buildB();renderBook()}
+$$('#rail button').forEach(b=>b.onclick=()=>{$$('#rail button,.view').forEach(e=>e.classList.remove('on'));b.classList.add('on');$('#'+b.dataset.t).classList.add('on');$('#gate').classList.remove('on');if(b.dataset.t=='av'&&!window.userId)showGate(false);if(b.dataset.t=='vi'){CEN=true;UST=false;setTimeout(drawStaticMap,100)}});
+window.addEventListener('resize', drawStaticMap);
+/* blocchi dinamici da non tradurre in automatico (già gestiti da tr/L) */
+$$('#hud b,#cdn,#tzg,#tzo,#fl,#user-display,#sc-user,#sc-nat,#avn,#bp,#bdt,#bk-title,#bk-date,#bk-text,#jfd,#jst,#jstr,#doors,#toast,#gr,#utc').forEach(e=>e.setAttribute('data-nt',''));
+new MutationObserver(()=>trDom($('#horizon-adv-card'))).observe($('#horizon-adv-card'),{childList:true});
+window.addEventListener('languagechange',()=>location.reload());
+let profile={};try{profile=JSON.parse(ST.g("guest-profile")||"{}")}catch{};Object.assign(window,{userGuest:true,userId:"local-guest",userNick:"Ospite",userNation:"Locale",userScore:profile.score||0,userDone:profile.done||{}});window.onAuthed();
+applyLang();renderFeed();setInterval(upd,1000);
+</script><script src="desktop-ui.js"></script><script src="journey-data.js"></script><script src="journey-live.js"></script><script src="journey-integration.js"></script><script src="mobile-adapter.js"></script></body></html>
