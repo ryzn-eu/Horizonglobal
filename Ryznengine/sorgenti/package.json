@@ -1,0 +1,1 @@
+{"name":"@ryzn-eu/ryzn-engine-core","version":"1.0.0","type":"module","license":"MIT","private":true,"exports":{".":"./engine/src/Three.js","./webgpu":"./engine/src/Three.WebGPU.js"},"scripts":{"test":"node test.mjs"}}

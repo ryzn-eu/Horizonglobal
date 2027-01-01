@@ -1,0 +1,4 @@
+07e9ff6847acadd188158474679e1919d5c24eb822f80bd065e3f18b3efeeb2e  Ryzn-Engine-1.0.0-Windows-x64.exe
+a0c3ef2c24f942f6714caf488c993ddaaec529affc789fc52e5f95dcd4b7b2eb  Ryzn-Engine-1.0.0-linux-x86_64.tar.gz
+095131c2d12aff930428a02e5d0ae29570ccb65b00ebe4e78fc8acc023f5ed5a  Ryzn-Engine_1.0.0_amd64.deb
+095131c2d12aff930428a02e5d0ae29570ccb65b00ebe4e78fc8acc023f5ed5a  Ryzn-Engine_1.0.0_amd64.oex

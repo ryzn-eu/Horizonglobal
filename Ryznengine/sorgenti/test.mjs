@@ -1,0 +1,10 @@
+import assert from 'node:assert/strict';
+import { Scene, BoxGeometry, Mesh, MeshStandardMaterial, RYZN_VERSION } from './engine/src/Three.js';
+const scene=new Scene();
+const mesh=new Mesh(new BoxGeometry(),new MeshStandardMaterial());
+scene.add(mesh);
+scene.ryzn={tick(ms){mesh.rotation.y=ms/1000}};
+scene.ryzn.tick(500);
+assert.equal(mesh.rotation.y,0.5);
+assert.equal(RYZN_VERSION,'1.0.0');
+console.log('Ryzn Engine Core',RYZN_VERSION,'OK');
