@@ -1,0 +1,25 @@
+// Orbita · sistema di satelliti
+sky #05091d #36457d 0.012
+camera 2 5 10 0 1 0
+surface vetro #89ffeb 0.57 0.2 0.18
+surface fuoco #ff8653 0.1 0.21 1.8
+surface linea #6ba4fa 0 0.5 0.74
+group Sistema 0 1 0
+set Sistema rz 0.35
+drive Sistema ry t*0.28
+mesh Centro sphere fuoco 0 0 0 2.6 2.6 2.6 Sistema
+repeat i 3
+ let r 2.2+i*0.92
+ group Piano$i 0 0 0 Sistema
+ set Piano$i rx i*0.42
+ drive Piano$i ry t*(0.6+i*0.1)
+ mesh Via$i ring linea 0 0 0 2*r 2*r 2*r Piano$i
+ set Via$i rx pi/2
+ repeat j 5
+  let a tau*j/5+i
+  mesh Luna$i_$j gem vetro r*cos(a) 0 r*sin(a) 0.6 0.85 0.6 Piano$i
+ end
+end
+light Stella point #ffce80 50 0 0 0
+light Sole sun #fff7db 4 -5 7 5
+light Cielo ambient #c1eaff 1.8 0 5 0

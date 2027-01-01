@@ -1,0 +1,15 @@
+// Elica · torsione di una pila di lastre
+sky #2f1e4a #e89182 0.05
+camera 5 4 8 0 2.4 0
+surface marmo #f9cbab 0.4 0.25 0.06
+surface metallo #513f68 0.6 0.24 0
+surface ambra #ff9064 0 0.6 1.5
+mesh Base plane metallo 0 0 0 150 1 150
+mesh Asse disc ambra 0 2.4 0 0.45 4.8 0.45
+repeat i 22
+ mesh Lastra$i box marmo 0 0.25+i*0.21 0 3.8 0.13 1.3
+ drive Lastra$i ry i*0.17+sin(t+i*0.13)*0.6
+end
+light Chiave sun #ffdec1 4 4 6 2
+light Retro point #fb6aaf 45 -3 4 0
+light Aria ambient #bfd9ff 1 0 4 0

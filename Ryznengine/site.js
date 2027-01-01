@@ -1,13 +1,3 @@
-'use strict';
-const byId=id=>document.getElementById(id);
-const mobile=byId('mobile'),nav=byId('links');
-function toggle(open){
- nav.classList.toggle('open',open);mobile.setAttribute('aria-expanded',String(open));
- mobile.querySelector('use').setAttribute('href',open?'#close':'#menu');
-}
-mobile.onclick=()=>toggle(!nav.classList.contains('open'));
-document.addEventListener('click',event=>{if(!event.target.closest('#mobile'))toggle(false)});
-window.addEventListener('keydown',e=>{if(e.key==='Escape')toggle(false)});
 const links=[...nav.querySelectorAll('a')];
 function highlight(){
  const current=links.filter(link=>document.querySelector(link.hash).getBoundingClientRect().top<=135).at(-1);
@@ -15,7 +5,7 @@ function highlight(){
 }
 window.addEventListener('scroll',highlight,{passive:true});highlight();
 const slides=[
- ['Meridiano','meridiano','Un cristallo azzurro sospeso sopra un lago al tramonto'],
+ ['The Last Moichan','moichan','Un arciere osserva il fiume e le cascate tra i monti'],
  ['Onda','Onda','Una matrice di cubi azzurri si muove in un paesaggio marino'],
  ['Studio','Studio','Una scultura blu metallizzata illuminata in studio']
 ];
@@ -25,7 +15,7 @@ function slide(direction){
  const next=index,[name,file,alt]=slides[index],pic=new Image();
  pic.onload=()=>{
   if(next!==index)return;
-  scene.src=pic.src;scene.alt=alt;byId('num').textContent='0'+(index+1);
+  scene.src=pic.src;scene.alt=tr(alt);byId('kind').textContent=index?tr('SCENA DEMO'):tr('COMPOSIZIONE 8K');byId('num').textContent='0'+(index+1);
   byId('sceneName').textContent=name;
   document.querySelector('.progress div').style.width=(index+1)*100/slides.length+'%';
   if(!matchMedia('(prefers-reduced-motion: reduce)').matches)scene.animate([{opacity:.32},{opacity:1}],{duration:420,easing:'ease-out'});
@@ -37,7 +27,7 @@ document.querySelector('.next').onclick=()=>slide(1);
 const shot=byId('shot'),lightbox=byId('lightbox');
 function enlarge(node){byId('fullImage').src=node.src;byId('fullImage').alt=node.alt;lightbox.showModal()}
 byId('enlarge').onclick=()=>enlarge(shot);
-byId('expandScene').onclick=()=>enlarge(scene);
+byId('expandScene').onclick=()=>openZoom(byId('sceneName').textContent);
 lightbox.onclick=e=>{if(e.target!==byId('fullImage'))lightbox.close()};
 const panels=[...document.querySelectorAll('.tab')];
 for(const btn of panels)btn.onclick=()=>{
@@ -49,7 +39,7 @@ const notes={rotazione:'La variabile t misura il tempo in secondi. Cambia il coe
 const picker=byId('example'),code=byId('exampleCode');
 function sample(){
  const id=picker.value;
- byId('exampleNote').textContent=notes[id];byId('exampleDownload').href='examples/'+id+'.rzs';
+ byId('exampleNote').textContent=tr(notes[id]);byId('exampleDownload').href='examples/'+id+'.rzs';
  code.replaceChildren();
  scripts[id].trimEnd().split('\n').forEach((line,i)=>{
   const n=document.createElement('span');n.className='ln';n.setAttribute('aria-hidden','true');n.textContent=i+1;code.append(n);
@@ -65,15 +55,6 @@ function sample(){
  code.parentElement.scrollLeft=0;
 }
 picker.onchange=sample;sample();
-let timer;
-async function copy(value,success){
- let done=false;
- try{await navigator.clipboard.writeText(value);done=true}catch{
-  const area=document.createElement('textarea');area.value=value;document.body.append(area);area.select();
-  try{done=document.execCommand('copy')}finally{area.remove()}
- }
- const feedback=byId('feedback');feedback.textContent=done?success:'Seleziona e copia il testo manualmente';feedback.hidden=false;
- clearTimeout(timer);timer=setTimeout(()=>feedback.hidden=true,2800);
-}
+
 byId('copyExample').onclick=()=>copy(scripts[picker.value],'Codice copiato');
 document.querySelectorAll('[data-hash]').forEach(btn=>btn.onclick=()=>copy(btn.dataset.hash,'Impronta SHA-256 copiata'));

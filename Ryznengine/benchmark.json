@@ -1,0 +1,21 @@
+{
+  "allocated_bytes": 35385279,
+  "cpu": "AMD EPYC 9V74 80-Core Processor",
+  "first_frame_ms": 2699,
+  "fps": 2.66035032989591,
+  "frames": 32,
+  "gpu": "llvmpipe (LLVM 19.1.7, 256 bits)",
+  "os": "Linux",
+  "p99_ms": 796.492,
+  "profile": "Bilanciato · compatibilità",
+  "renderer": "gl_compatibility",
+  "sample_seconds": 12.028491,
+  "scale": 1.0,
+  "scene": "Meridiano",
+  "viewport": [
+    1280,
+    720
+  ],
+  "vram_reported_bytes": 23824671,
+  "peak_rss_bytes": 308301824
+}

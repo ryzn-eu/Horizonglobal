@@ -1,0 +1,19 @@
+// Prisma · arcipelago esagonale
+sky #19264e #fc9778 0.034
+camera 4 5 9 0 1 0
+surface zaffiro #2c6998 0.56 0.2 0.05
+surface mare #21405d 0.5 0.22 0
+surface luce #ffb56e 0.25 0.4 1.35
+mesh Acqua plane mare 0 0 0 180 1 180
+repeat i 11
+ repeat j 9
+  let x (i-5)*0.91+(j%2)*0.455
+  let z (j-4)*0.79
+  let h 1.3+0.9*cos(x*1.1+z*0.8)+0.4*sin(z*1.6)
+  mesh Roccia$i_$j prism zaffiro x h/2 z 1 h 1
+  mesh Vetta$i_$j prism luce x h z 0.95 0.04 0.95
+  drive Vetta$i_$j glow 0.8+0.72*sin(t*2+x+z)
+ end
+end
+light Alba sun #ffdfba 4 7 4 3
+light Aria ambient #96ceff 1.5 0 4 0

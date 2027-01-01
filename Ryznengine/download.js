@@ -1,3 +1,15 @@
+if(document.getElementById('ryzn-home') && window.HZ_LANG){
+ const ryznLinks=[...document.querySelectorAll('a[href^="/Ryznengine/"]')];
+ function syncRyzn(){
+  ryznLinks.forEach(link=>{
+   const url=new URL(link.href);
+   if(url.origin!==location.origin)return;
+   url.searchParams.set('lang',window.HZ_LANG);
+   link.href=url.href;
+  })
+ }
+ document.addEventListener('hz:lang',syncRyzn);syncRyzn();
+}
 (() => {
   'use strict';
   const base = 'https://github.com/ryzn-eu/Horizonglobal/raw/ba69901063e4ad8c8d540d49868ea3d4ca7da2d2/Ryznengine/download/';
@@ -17,14 +29,17 @@
     /Linux/i.test(info) ? 'Linux' : null;
   if (!os) return;
   function enable() {
+    if(window.tr && !document.documentElement.dataset.locale){
+      document.addEventListener('ryznready',enable,{once:true});return
+    }
     const file = files[os];
     for (const link of document.querySelectorAll('[data-ryzn-download]')) {
       link.href = base + file;
       link.download = file;
       link.title = 'Ryzn Engine · ' + os + ' x86-64 · ' + file;
-      link.setAttribute('aria-label','Scarica Ryzn Engine per ' + os + ' x86-64');
+      link.setAttribute('aria-label',(window.tr?tr('Scarica Ryzn Engine per'):'Scarica Ryzn Engine per')+' ' + os + ' x86-64');
       const label = link.querySelector('[data-ryzn-label]');
-      if (label) label.textContent = 'Scarica per ' + os;
+      if (label) label.textContent = (window.tr?tr('Scarica per'):'Scarica per')+' ' + os;
     }
   }
   if (hints?.getHighEntropyValues) {
